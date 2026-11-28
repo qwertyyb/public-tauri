@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T01:24:56.934Z",
+  "generatedAt": "2026-11-28T23:39:14.817Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "87a6d3d0ff3a30d28f1dd6effc1074a49868d6e6"
+    "commit": "97f8181cf080bd18e9151ffbe423b7dfe21c3f10"
   },
   "count": 3677,
   "extensions": [
