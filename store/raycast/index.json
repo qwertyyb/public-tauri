@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T00:01:19.982Z",
+  "generatedAt": "2026-12-01T08:33:13.020Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "97f8181cf080bd18e9151ffbe423b7dfe21c3f10"
+    "commit": "9a94eca6879a62f536c5a8596cd67654a4485d47"
   },
-  "count": 3677,
+  "count": 3698,
   "extensions": [
     {
       "name": "0x0",
@@ -492,7 +492,52 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "cancelBehavior",
+          "title": "Cancel Task",
+          "description": "What the Cancel Task action does.",
+          "type": "dropdown",
+          "required": false,
+          "default": "complete-and-tag",
+          "data": [
+            {
+              "title": "Complete and Tag",
+              "value": "complete-and-tag"
+            },
+            {
+              "title": "Tag Only",
+              "value": "tag"
+            },
+            {
+              "title": "Move to List and Complete",
+              "value": "move"
+            },
+            {
+              "title": "Delete",
+              "value": "delete"
+            }
+          ]
+        },
+        {
+          "name": "cancelTag",
+          "title": "Cancel Tag",
+          "description": "The 2Do tag that marks a cancelled task. It must already exist in 2Do.",
+          "type": "textfield",
+          "required": false,
+          "default": "Cancelled",
+          "placeholder": "Cancelled"
+        },
+        {
+          "name": "cancelList",
+          "title": "Cancel List",
+          "description": "The 2Do list cancelled tasks move to, for \"Move to List and Complete\".",
+          "type": "textfield",
+          "required": false,
+          "default": "",
+          "placeholder": "Cancelled Tasks"
+        }
+      ]
     },
     {
       "name": "2fa-directory",
@@ -1904,6 +1949,15 @@
           "title": "Search Posts",
           "subtitle": "AdaptlyPost",
           "description": "Find drafts, scheduled posts and published posts, and act on them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-drafts",
+          "title": "Search Drafts",
+          "subtitle": "AdaptlyPost",
+          "description": "Browse your drafts, then edit, publish or delete one.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -6865,7 +6919,7 @@
         {
           "name": "deleteAfter",
           "title": "Delete After",
-          "description": "Default for Upload Clipboard, Upload Selected Files, and the Upload File form. Aktar deletes the uploaded file from your bucket after this many days. Needs Aktar 0.5.0 or later for Mac, or 0.1.2 or later for Windows.",
+          "description": "Default for Upload Clipboard, Upload Selected Files, and the Upload File form. Aktar deletes the uploaded file from your bucket after this many days. Needs Aktar 0.5.0 or later for Mac, or 0.1.2 or later for Windows; 3, 60, 90, 180 and 365 days need Aktar 0.25.0 for Mac or 0.19.0 for Windows.",
           "type": "dropdown",
           "required": false,
           "default": "0",
@@ -6879,6 +6933,10 @@
               "value": "1"
             },
             {
+              "title": "3 Days",
+              "value": "3"
+            },
+            {
               "title": "7 Days",
               "value": "7"
             },
@@ -6889,6 +6947,22 @@
             {
               "title": "30 Days",
               "value": "30"
+            },
+            {
+              "title": "60 Days",
+              "value": "60"
+            },
+            {
+              "title": "90 Days",
+              "value": "90"
+            },
+            {
+              "title": "180 Days",
+              "value": "180"
+            },
+            {
+              "title": "365 Days",
+              "value": "365"
             }
           ]
         },
@@ -11829,7 +11903,7 @@
     {
       "name": "app-folders",
       "title": "App Folders",
-      "description": "Group apps into smartphone-like folders and launch them instantly with dedicated shortcuts.",
+      "description": "Launch your workspace in one keystroke—group apps, links, and folders in one place, then open them one by one or launch and quit everything at once.",
       "icon": "icon.png",
       "author": "infovore28",
       "contributors": [],
@@ -11852,7 +11926,7 @@
         {
           "name": "folder-1",
           "title": "App Folder 1",
-          "description": "Open App Folder 1 directly via dedicated shortcut.",
+          "description": "Open App Folder 1 directly with its own shortcut.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11860,7 +11934,7 @@
         {
           "name": "folder-2",
           "title": "App Folder 2",
-          "description": "Open App Folder 2 directly via dedicated shortcut.",
+          "description": "Open App Folder 2 directly with its own shortcut.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11868,7 +11942,7 @@
         {
           "name": "folder-3",
           "title": "App Folder 3",
-          "description": "Open App Folder 3 directly via dedicated shortcut.",
+          "description": "Open App Folder 3 directly with its own shortcut.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11876,7 +11950,7 @@
         {
           "name": "folder-4",
           "title": "App Folder 4",
-          "description": "Open App Folder 4 directly via dedicated shortcut.",
+          "description": "Open App Folder 4 directly with its own shortcut.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11884,7 +11958,7 @@
         {
           "name": "folder-5",
           "title": "App Folder 5",
-          "description": "Open App Folder 5 directly via dedicated shortcut.",
+          "description": "Open App Folder 5 directly with its own shortcut.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11892,7 +11966,7 @@
         {
           "name": "open-app-folder",
           "title": "All App Folders",
-          "description": "Browse and open all app folders in a unified grid.",
+          "description": "Browse and open all of your app folders in one grid.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11900,7 +11974,7 @@
         {
           "name": "manage-folders",
           "title": "Manage App Folders",
-          "description": "Manage, create, rename, and delete app folders.",
+          "description": "Create, rename, reorder, and organize your app folders.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -11913,7 +11987,7 @@
           "required": false,
           "title": "Shortcuts",
           "label": "Show ⌘1–⌘9 shortcuts under items",
-          "description": "Displays ⌘1–⌘9 hotkey badges beneath the first 9 folders and apps.",
+          "description": "Show ⌘1–⌘9 shortcut hints under the first 9 folders and items.",
           "default": true
         }
       ]
@@ -22753,7 +22827,8 @@
       "contributors": [
         "pernielsentikaer",
         "clins1994",
-        "gareth_price"
+        "gareth_price",
+        "itsdanielsultan"
       ],
       "categories": [
         "Communication"
@@ -22797,6 +22872,86 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "awaiting-reply",
+          "title": "Awaiting Reply",
+          "description": "Find direct conversations where the other person sent the last message, read the context, mark them handled, or hand off a draft to Beeper.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "lookbackDays",
+              "type": "dropdown",
+              "title": "Conversation Activity Window",
+              "description": "Scan direct conversations in the primary inbox active within this period.",
+              "default": "14",
+              "required": false,
+              "data": [
+                {
+                  "title": "7 days",
+                  "value": "7"
+                },
+                {
+                  "title": "14 days",
+                  "value": "14"
+                },
+                {
+                  "title": "30 days",
+                  "value": "30"
+                }
+              ]
+            },
+            {
+              "name": "includeMuted",
+              "type": "checkbox",
+              "title": "Muted Conversations",
+              "description": "Include muted conversations in the reply queue.",
+              "label": "Include muted direct conversations",
+              "default": false,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "awaiting-reply-menu-bar",
+          "title": "Awaiting Reply Count",
+          "description": "Show how many conversations are waiting for your reply in the menu bar (macOS only).",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "lookbackDays",
+              "type": "dropdown",
+              "title": "Conversation Activity Window",
+              "description": "Scan direct conversations in the primary inbox active within this period.",
+              "default": "14",
+              "required": false,
+              "data": [
+                {
+                  "title": "7 days",
+                  "value": "7"
+                },
+                {
+                  "title": "14 days",
+                  "value": "14"
+                },
+                {
+                  "title": "30 days",
+                  "value": "30"
+                }
+              ]
+            },
+            {
+              "name": "includeMuted",
+              "type": "checkbox",
+              "title": "Muted Conversations",
+              "description": "Include muted conversations in the reply queue.",
+              "label": "Include muted direct conversations",
+              "default": false,
+              "required": false
+            }
+          ]
         },
         {
           "name": "contacts",
@@ -25487,7 +25642,9 @@
         "Web"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/maver1ck/bing-search",
       "source": {
         "type": "github-monorepo",
@@ -33269,39 +33426,6 @@
       ]
     },
     {
-      "name": "bugmenot",
-      "title": "BugMeNot",
-      "description": "Find shared usernames and passwords for websites on BugMeNot, then copy or paste the login.",
-      "icon": "icon.png",
-      "author": "Yukai",
-      "contributors": [],
-      "categories": [],
-      "license": "MIT",
-      "platforms": [
-        "macOS"
-      ],
-      "version": "1.0.0",
-      "storeUrl": "https://www.raycast.com/Yukai/bugmenot",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/bugmenot",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "find-login",
-          "title": "Find Login",
-          "subtitle": "BugMeNot",
-          "description": "Find login on BugMeNot",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": []
-    },
-    {
       "name": "buildinpublic",
       "title": "Build in Public",
       "description": "Manage your Build in Public projects, find member deals and search the maker directory from Raycast. Requires a Build in Public account.",
@@ -35740,7 +35864,7 @@
     {
       "name": "canary",
       "title": "PR Canary",
-      "description": "List your open GitHub pull requests and open the preview environment URL that CI posts in the PR description or a PR comment.",
+      "description": "List your open GitHub pull requests and open the preview environment URL that CI writes in the PR description.",
       "icon": "extension-icon.png",
       "author": "liran_mizrahi",
       "contributors": [],
@@ -35780,7 +35904,7 @@
         {
           "name": "urlPrefix",
           "title": "Canary URL Prefix",
-          "description": "Use the URL that starts with this, from the PR description first, else the newest PR comment. Empty = the URL labelled Canary",
+          "description": "Use the URL in the PR description that starts with this. Empty = the first URL under /pr-<number> of the PR",
           "type": "textfield",
           "required": false,
           "placeholder": "https://dashboard."
@@ -35788,18 +35912,10 @@
         {
           "name": "extraUrlPrefix",
           "title": "Extra Link URL Prefix",
-          "description": "Optional second link from the PR description or comments, e.g. your deploy dashboard",
+          "description": "Optional second link from the PR description, e.g. your deploy dashboard",
           "type": "textfield",
           "required": false,
           "placeholder": "https://argocd."
-        },
-        {
-          "name": "commentAuthor",
-          "title": "CI Comment Author",
-          "description": "Optional. GitHub login of the account that posts the preview URL, e.g. your CI bot. Only its comments are trusted. If empty, comments from bot accounts and from repository owners, members and collaborators are used.",
-          "type": "textfield",
-          "required": false,
-          "placeholder": "platform-handler"
         },
         {
           "name": "personalAccessToken",
@@ -38791,6 +38907,115 @@
       "preferences": []
     },
     {
+      "name": "champions-league",
+      "title": "Champions League",
+      "description": "Check UEFA Champions League standings, live matches, fixtures and results, and browse clubs, squads, players, stat leaders and every final since 1956.",
+      "icon": "icon.png",
+      "author": "kikks",
+      "contributors": [],
+      "categories": [
+        "Data",
+        "Fun"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/kikks/champions-league",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/champions-league",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "standings",
+          "title": "Standings",
+          "subtitle": "Champions League",
+          "description": "View the league phase table (or group tables for past seasons) with form, qualification zones and next fixtures.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "fixtures",
+          "title": "Fixtures",
+          "subtitle": "Champions League",
+          "description": "Follow live matches and browse upcoming Champions League fixtures.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "results",
+          "title": "Results",
+          "subtitle": "Champions League",
+          "description": "Look back over completed matches, working back through the season.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clubs",
+          "title": "Clubs",
+          "subtitle": "Champions League",
+          "description": "Explore club profiles, squads, coaches, season stats and Champions League titles.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "players",
+          "title": "Players",
+          "subtitle": "Champions League",
+          "description": "Search registered players and view their profiles and Champions League statistics.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stats",
+          "title": "Stats",
+          "subtitle": "Champions League",
+          "description": "See season leaderboards for goals, assists, clean sheets, top speed and more.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "champions",
+          "title": "Champions",
+          "subtitle": "Champions League",
+          "description": "Browse every European Cup and Champions League final, and the clubs with the most titles.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "filter",
+          "title": "Search Bar Filter",
+          "description": "Choose how to filter Fixtures and Results from the search bar.",
+          "required": false,
+          "type": "dropdown",
+          "default": "club",
+          "data": [
+            {
+              "title": "Filter by Club",
+              "value": "club"
+            },
+            {
+              "title": "Filter by Round",
+              "value": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "change-case",
       "title": "Change Case",
       "description": "Convert text between camelCase, snake_case, kebab-case, CONSTANT_CASE, PascalCase, Title Case and more, from selected text or clipboard.",
@@ -39774,7 +39999,8 @@
         "iamEvan",
         "alex925",
         "nocdn",
-        "edin"
+        "edin",
+        "skomik"
       ],
       "categories": [
         "Productivity",
@@ -50793,6 +51019,14 @@
           "label": "Prevent display sleep"
         },
         {
+          "name": "allowScreenSaver",
+          "description": "Start the screen saver after the delay set in System Settings > Lock Screen, even though the display is kept awake. Only applies with Prevent display sleep. This option is not supported on Windows and will have no effect",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "label": "Allow screen saver"
+        },
+        {
           "name": "preventSystem",
           "description": "Prevent the system from sleeping",
           "type": "checkbox",
@@ -60635,6 +60869,49 @@
           "placeholder": "Can be found at https://curto.io/profile/developer"
         }
       ]
+    },
+    {
+      "name": "cushn",
+      "title": "Cushn",
+      "description": "Log expenses and browse your Cushn budgets without opening the app.",
+      "icon": "extension-icon.png",
+      "author": "anuarshaidenov",
+      "contributors": [],
+      "categories": [
+        "Finance"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/anuarshaidenov/cushn",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cushn",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "log-expense",
+          "title": "Log Expense",
+          "subtitle": "Cushn",
+          "description": "Choose a budget and an allocation, then add expenses to it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-budgets",
+          "title": "Browse Budgets",
+          "subtitle": "Cushn",
+          "description": "See what's left in each budget and allocation, what's overspent, and every expense.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "custom-folder",
@@ -81517,10 +81794,19 @@
           "preferences": []
         },
         {
+          "name": "search-selected-text",
+          "title": "Search Selected Text",
+          "subtitle": "Easydict",
+          "description": "Query the selected text, replacing any search that is still open. Assign it a hotkey for looking up one word after another.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "manage-providers",
           "title": "Manage Providers",
           "subtitle": "Easydict",
-          "description": "Order built-in providers and configure AI providers.",
+          "description": "Configure translation and dictionary providers.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -82523,6 +82809,146 @@
       ]
     },
     {
+      "name": "easyverein",
+      "title": "easyVerein",
+      "description": "Search easyVerein pages, settings, members, invoices, and other records.",
+      "icon": "icon.png",
+      "author": "software-design",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/software-design/easyverein",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/easyverein",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search easyVerein",
+          "description": "Search pages, settings, actions, and records in easyVerein.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "title": "API Key",
+          "description": "Your easyVerein API key (Settings → easyVerein API).",
+          "type": "password",
+          "placeholder": "Enter your easyVerein API key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ebay-search",
+      "title": "eBay Search",
+      "description": "Search active and sold eBay listings in your browser using typed queries or selected text.",
+      "icon": "extension-icon.png",
+      "author": "alexi.build",
+      "contributors": [],
+      "categories": [
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/alexi.build/ebay-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ebay-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "index",
+          "title": "Search eBay",
+          "subtitle": "eBay",
+          "description": "Search your eBay marketplace in the browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-sold",
+          "title": "Search Sold Items on eBay",
+          "subtitle": "eBay",
+          "description": "Search sold listings in your eBay marketplace",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-select-text",
+          "title": "Search Selected Text on eBay",
+          "subtitle": "eBay",
+          "description": "Search eBay for text selected in the frontmost app",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "useClipboardFallback",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "label": "Use Clipboard Fallback",
+              "description": "Use clipboard text when there is no selected text."
+            }
+          ]
+        },
+        {
+          "name": "search-sold-selected-text",
+          "title": "Search Sold Items on eBay for Selected Text",
+          "subtitle": "eBay",
+          "description": "Search eBay sold listings for text selected in the frontmost app",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "useClipboardFallback",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "label": "Use Clipboard Fallback",
+              "description": "Use clipboard text when there is no selected text."
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "marketplace",
+          "title": "Marketplace",
+          "description": "Choose the eBay site to search.",
+          "type": "dropdown",
+          "required": false,
+          "default": "US",
+          "data": [
+            {
+              "title": "United States",
+              "value": "US"
+            },
+            {
+              "title": "Canada",
+              "value": "CA"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "ebird",
       "title": "eBird",
       "description": "Search bird species from the eBird taxonomy, copy common names, and open species pages on eBird.",
@@ -82895,6 +83321,88 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "eject-disk-images",
+      "title": "Eject Disk Images",
+      "description": "Eject every mounted disk image at once, so leftover DMG installers stop cluttering Finder and your desktop.",
+      "icon": "extension-icon.png",
+      "author": "dimik",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dimik/eject-disk-images",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/eject-disk-images",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "eject-all-disk-images",
+          "title": "Eject All Disk Images",
+          "description": "Eject all mounted disk images at once without touching physical drives.",
+          "mode": "no-view",
+          "keywords": [
+            "dmg",
+            "unmount",
+            "detach",
+            "jettison",
+            "eject",
+            "iso"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "manage-disk-images",
+          "title": "Manage Disk Images",
+          "description": "Browse mounted disk images and eject them one at a time or all together.",
+          "mode": "view",
+          "keywords": [
+            "dmg",
+            "unmount",
+            "detach",
+            "list",
+            "iso"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "forceEject",
+          "title": "Force Eject",
+          "label": "Force-eject images that are busy",
+          "description": "If a normal eject fails (e.g. a file from the image is still open), retry with hdiutil -force. Unsaved data on the image may be lost.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "skipBackups",
+          "title": "Skip Backups",
+          "label": "Never eject Time Machine / backup bundles",
+          "description": "Leave .backupbundle and Time Machine sparsebundles mounted so network backups are not interrupted.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "excludePatterns",
+          "title": "Exclude Images",
+          "description": "Comma-separated text fragments. Any image whose file path or volume name contains one of them is left mounted.",
+          "type": "textfield",
+          "placeholder": "My Image, Archive.dmg, Libraries/",
+          "default": "",
+          "required": false
+        }
+      ]
     },
     {
       "name": "ejection-seat",
@@ -87684,6 +88192,40 @@
       ]
     },
     {
+      "name": "explainshell",
+      "title": "Shell Command Explainer",
+      "description": "Match each argument of a shell command to its man page help text, using explainshell.com.",
+      "icon": "icon.png",
+      "author": "benjaminkifle",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/benjaminkifle/explainshell",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/explainshell",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "explain",
+          "title": "Explain Command",
+          "subtitle": "explainshell.com",
+          "description": "Type a shell command and see the help text for each of its arguments",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "expo",
       "title": "Expo",
       "description": "Manage your Expo (expo.dev) projects: builds, submissions and updates, Apple devices, environment variables and push notifications.",
@@ -88027,7 +88569,8 @@
         "sxn",
         "qeude",
         "chetan_goti",
-        "drillprop"
+        "drillprop",
+        "swist666"
       ],
       "categories": [
         "Fun"
@@ -89866,6 +90409,69 @@
           "title": "Fastly API Token",
           "description": "Your Fastly API token from https://manage.fastly.com/account/tokens",
           "placeholder": "Enter your Fastly API token"
+        }
+      ]
+    },
+    {
+      "name": "fastmail",
+      "title": "Fastmail",
+      "description": "Search Fastmail email, manage messages, and copy login codes from a hotkey or the menu bar with your Fastmail account.",
+      "icon": "command-icon.png",
+      "author": "marckohlbrugge",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/marckohlbrugge/fastmail",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/fastmail",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Email",
+          "subtitle": "Fastmail",
+          "description": "Show your latest inbox emails, or search across all mail.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-latest-code",
+          "title": "Copy Latest Login Code",
+          "subtitle": "Fastmail",
+          "description": "Copy the code from the newest login email of the last 15 minutes. Prefers the site open in your browser. Assign it a hotkey.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "login-codes",
+          "title": "Login Codes",
+          "subtitle": "Fastmail",
+          "description": "Show fresh login codes in the menu bar. Click one to copy it.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "useAI",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Raycast AI",
+          "label": "Use Raycast AI to find login codes",
+          "description": "Off by default. When on, the subject, sender and text of recent emails that look like login or verification emails are sent to Raycast AI to find the code or link. These emails contain live login codes. When off, codes are found on your Mac with pattern matching only. Requires Raycast Pro."
         }
       ]
     },
@@ -122096,7 +122702,8 @@
       "contributors": [
         "GastroGeek",
         "itsnwa",
-        "russellyeo"
+        "russellyeo",
+        "paul_fitzgerald"
       ],
       "categories": [
         "News"
@@ -153896,6 +154503,59 @@
       ]
     },
     {
+      "name": "launchos-layout-search",
+      "title": "LaunchOS Layout Search",
+      "description": "Search the apps, custom aliases, folders, and pages in your LaunchOS layout without changing it.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/launchos-layout-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/launchos-layout-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-layout",
+          "title": "Search LaunchOS Layout",
+          "subtitle": "LaunchOS",
+          "description": "Find apps by their LaunchOS name or alias, filter by folder or page, and open the chosen app.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "databasePath",
+          "type": "textfield",
+          "placeholder": "/path/to/LaunchOS.sqlite",
+          "title": "LaunchOS Layout Database",
+          "description": "Optional path to LaunchOS.sqlite. Leave blank to use LaunchOS’s standard local database.",
+          "required": false
+        },
+        {
+          "name": "includeHidden",
+          "type": "checkbox",
+          "title": "Hidden Apps",
+          "label": "Include apps hidden in LaunchOS",
+          "default": false,
+          "required": false,
+          "description": "Show entries hidden in LaunchOS without changing their hidden state."
+        }
+      ]
+    },
+    {
       "name": "launchpad-plus",
       "title": "Launchpad+",
       "description": "Browse, search and launch your Mac apps, and organize them with custom color-coded tags, as a Launchpad replacement.",
@@ -160195,6 +160855,265 @@
           "required": false,
           "placeholder": "https://api.logbook.acrosaas.com",
           "default": "https://api.logbook.acrosaas.com"
+        }
+      ]
+    },
+    {
+      "name": "logic-project-manager",
+      "title": "Logic Project Manager",
+      "description": "Browse, tag and listen to your Logic Pro projects and bounces, and organize them into collections on your Mac.",
+      "icon": "icon.png",
+      "author": "iyek",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/iyek/logic-project-manager",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/logic-project-manager",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-projects",
+          "title": "Search Projects",
+          "subtitle": "Logic Pro",
+          "description": "Search, play, and organize your Logic Pro projects and collections",
+          "mode": "view",
+          "keywords": [
+            "logic",
+            "logic pro",
+            "logicx",
+            "daw",
+            "music",
+            "music production",
+            "producer",
+            "projects",
+            "sets",
+            "bounce"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-bounces",
+          "title": "Search Bounces",
+          "subtitle": "Logic Pro",
+          "description": "Search the bounces of all your projects",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-categories",
+          "title": "Manage Tags",
+          "subtitle": "Logic Pro",
+          "description": "Create and manage Stages, Genres, and Track Roles",
+          "mode": "view",
+          "keywords": [
+            "logic",
+            "logic pro",
+            "tags",
+            "stages",
+            "genres",
+            "track roles",
+            "music production"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "export-data",
+          "title": "Export Data",
+          "subtitle": "Logic Pro",
+          "description": "Save your tags, collections and other extension data to a file",
+          "mode": "view",
+          "keywords": [
+            "export",
+            "backup",
+            "data",
+            "tags",
+            "collections"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "import-data",
+          "title": "Import Data",
+          "subtitle": "Logic Pro",
+          "description": "Restore extension data from an exported file",
+          "mode": "view",
+          "keywords": [
+            "import",
+            "restore",
+            "backup",
+            "data",
+            "tags",
+            "collections"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "dawApp",
+          "title": "Logic Pro Version",
+          "description": "Which Logic Pro opens your projects.",
+          "type": "dropdown",
+          "required": false,
+          "default": "com.apple.logic10",
+          "data": [
+            {
+              "title": "Logic Pro",
+              "value": "com.apple.logic10"
+            },
+            {
+              "title": "Logic Pro (Creator Studio)",
+              "value": "com.apple.mobilelogic"
+            }
+          ]
+        },
+        {
+          "name": "projectsFolder",
+          "title": "Projects Folder",
+          "description": "The folder containing your Logic Pro projects.",
+          "type": "directory",
+          "required": true
+        },
+        {
+          "name": "sharedBouncesFolder",
+          "title": "Shared Bounces Folder",
+          "description": "One folder for bounces from all your projects. Files are matched to projects by name.",
+          "type": "directory",
+          "required": false
+        },
+        {
+          "name": "bouncesFolderName",
+          "title": "Bounces Subfolder",
+          "description": "The subfolder inside each project folder that holds its bounces. Leave empty to use the project folder itself.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. Bounces"
+        },
+        {
+          "name": "notesFolder",
+          "title": "Notes Folder",
+          "description": "The folder where notes are saved as .md files (e.g. an Obsidian vault). Leave empty to save Notes.md in each project folder.",
+          "type": "directory",
+          "required": false
+        },
+        {
+          "name": "lyricsFolder",
+          "title": "Lyrics Folder",
+          "description": "The folder where lyrics are saved as .md files. Leave empty to save Lyrics.md in each project folder.",
+          "type": "directory",
+          "required": false
+        },
+        {
+          "name": "notesTemplateFile",
+          "title": "Notes Template",
+          "description": "Optional .md file used as the starting point for new notes. Supports {{title}}, {{date}}, and {{time}}.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "lyricsTemplateFile",
+          "title": "Lyrics Template",
+          "description": "Optional .md file used as the starting point for new lyrics. Supports {{title}}, {{date}}, and {{time}}.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "strictLineBreaks",
+          "title": "Strict Line Breaks",
+          "label": "Strict line breaks",
+          "description": "Off: preserve single line breaks. On: follow standard Markdown line breaks (two trailing spaces or a blank line). Affects the preview only; your files aren’t changed.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "weightCrest",
+          "title": "Energy: Density",
+          "description": "How much density (crest factor) affects the energy score. Only the ratio between the three weights matters.",
+          "type": "dropdown",
+          "required": false,
+          "default": "1",
+          "data": [
+            {
+              "title": "Off",
+              "value": "0"
+            },
+            {
+              "title": "Low",
+              "value": "0.5"
+            },
+            {
+              "title": "Normal",
+              "value": "1"
+            },
+            {
+              "title": "High",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "weightBrightness",
+          "title": "Energy: Brightness",
+          "description": "How much brightness (spectral centroid) affects the energy score.",
+          "type": "dropdown",
+          "required": false,
+          "default": "1",
+          "data": [
+            {
+              "title": "Off",
+              "value": "0"
+            },
+            {
+              "title": "Low",
+              "value": "0.5"
+            },
+            {
+              "title": "Normal",
+              "value": "1"
+            },
+            {
+              "title": "High",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "weightActivity",
+          "title": "Energy: Movement",
+          "description": "How much movement (spectral flux) affects the energy score.",
+          "type": "dropdown",
+          "required": false,
+          "default": "1",
+          "data": [
+            {
+              "title": "Off",
+              "value": "0"
+            },
+            {
+              "title": "Low",
+              "value": "0.5"
+            },
+            {
+              "title": "Normal",
+              "value": "1"
+            },
+            {
+              "title": "High",
+              "value": "2"
+            }
+          ]
         }
       ]
     },
@@ -167478,6 +168397,84 @@
       ]
     },
     {
+      "name": "mash",
+      "title": "Mash",
+      "description": "Search your coding agents' chats and the decisions and notes Mash remembers from them, using the Mash command-line tool.",
+      "icon": "mash.png",
+      "author": "james_ko",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/james_ko/mash",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mash",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Mash",
+          "subtitle": "Mash",
+          "description": "Find past chats with your coding agents on this machine, as you type.",
+          "mode": "view",
+          "keywords": [
+            "search",
+            "history",
+            "chats",
+            "agents",
+            "claude",
+            "codex",
+            "copilot",
+            "cursor",
+            "opencode",
+            "antigravity"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "memory",
+          "title": "Search Memory",
+          "subtitle": "Mash",
+          "description": "Find the decisions, preferences and notes Mash remembers from your chats, with the quotes behind them.",
+          "mode": "view",
+          "keywords": [
+            "memory",
+            "decisions",
+            "preferences",
+            "remember",
+            "why"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "mashPath",
+          "title": "Mash Executable",
+          "description": "Choose the mash program if it is somewhere unusual. Leave it unset to look in the usual install locations.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "subagentMatches",
+          "title": "Subagent Chats",
+          "label": "Include matches in subagent chats",
+          "description": "Also show search matches in chats your agents started for their own subtasks. They are left out otherwise, and the recent chats list never shows them.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "masked-link-generator",
       "title": "Masked Link Generator",
       "description": "Turn a URL and title into a Markdown masked link, [title](<url>), and copy it to the clipboard.",
@@ -173419,6 +174416,67 @@
       ]
     },
     {
+      "name": "microsoft-word",
+      "title": "Microsoft Word",
+      "description": "Inspect the active Word document, copy text, control Track Changes, and create a document from text.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/microsoft-word",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/microsoft-word",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "recent-documents",
+          "title": "Recent Word Documents",
+          "subtitle": "Microsoft Word",
+          "description": "Search Word documents you've used in the last 90 days and open, preview or reveal them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "active-document",
+          "title": "Active Document",
+          "subtitle": "Microsoft Word",
+          "description": "Inspect Word document status, copy text, and control Track Changes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-document",
+          "title": "New Document from Text",
+          "subtitle": "Microsoft Word",
+          "description": "Create an unsaved Word document from clipboard text or typed content.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-track-changes",
+          "title": "Toggle Track Changes",
+          "subtitle": "Microsoft Word",
+          "description": "Toggle Track Changes on the active Word document and read back its state.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "mictape",
       "title": "MicTape",
       "description": "Record your Mac microphone to .m4a files in folders you choose, with a menu bar timer, mic test and custom file naming, for lectures and meetings.",
@@ -176008,6 +177066,75 @@
           "type": "textfield",
           "required": true,
           "title": "Mite API key"
+        }
+      ]
+    },
+    {
+      "name": "mitm-cli",
+      "title": "MITM Proxy",
+      "description": "Toggle a local mitmproxy intercept, browse captured HTTP/HTTPS flows, and install the mitmproxy root CA.",
+      "icon": "icon.png",
+      "author": "triuzzi",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/triuzzi/mitm-cli",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mitm-cli",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "setup",
+          "title": "Set up MITM Proxy",
+          "subtitle": "MITM Proxy",
+          "description": "Install mitmproxy and jq with Homebrew",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle",
+          "title": "Toggle Proxy",
+          "subtitle": "MITM Proxy",
+          "description": "Start or stop mitmproxy and the system proxy",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "status",
+          "title": "Proxy Status",
+          "subtitle": "MITM Proxy",
+          "description": "Process, service, proxy and CA state",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "flows",
+          "title": "Recent Flows",
+          "subtitle": "MITM Proxy",
+          "description": "Browse the requests mitmproxy captured",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "mitmPath",
+          "title": "mitm CLI Path",
+          "description": "Optional. Defaults to the script bundled with the extension.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -181125,7 +182252,8 @@
       "icon": "extension-icon.png",
       "author": "wrick17",
       "contributors": [
-        "tim_gailey"
+        "tim_gailey",
+        "alexi.build"
       ],
       "categories": [
         "Productivity"
@@ -186582,6 +187710,94 @@
           "description": "Create a Github Personal Access Token and paste it here.",
           "type": "password",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "next-term",
+      "title": "Next Term",
+      "description": "Search Next Term tabs and projects, start coding agents, and see waiting agents in the menu bar, with Next Term 0.11.80 or later.",
+      "icon": "icon.png",
+      "author": "mishuk_adhikari",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/mishuk_adhikari/next-term",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/next-term",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "Next Term",
+          "description": "Every Next Term tab by name, project and what runs in it; Return brings it forward.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-projects",
+          "title": "Search Projects",
+          "subtitle": "Next Term",
+          "description": "Next Term projects and matching folders in your home folder; type part of a name and Return opens it in Next Term.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-agent",
+          "title": "Start Agent",
+          "subtitle": "Next Term",
+          "description": "Start Claude Code, Codex, OpenCode, Gemini CLI or Command Code in a project, in a new tab.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "waiting-agents",
+          "title": "Agents Waiting",
+          "subtitle": "Next Term",
+          "description": "In the menu bar: how many agents wait for your decision; click one to answer it.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "go-to-waiting-agent",
+          "title": "Go to Waiting Agent",
+          "subtitle": "Next Term",
+          "description": "Brings forward the tab whose agent waits for you.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "go-to-anything",
+          "title": "Go to Anything",
+          "subtitle": "Next Term",
+          "description": "Opens Next Term's Go to Anything over the window in front.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "nxtrm",
+          "title": "nxtrm Path",
+          "description": "Next Term's command line tool, nxtrm. Leave empty to use the one inside Next Term.app.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -201208,6 +202424,177 @@
       ]
     },
     {
+      "name": "openwrt",
+      "title": "OpenWrt",
+      "description": "Monitor OpenWrt status, search clients, manage DHCP/DNS, Wi-Fi QR codes, services, WireGuard, logs, connections, processes, and firewall/UPnP via ubus.",
+      "icon": "extension-icon.png",
+      "author": "ooodnakov",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ooodnakov/openwrt",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/openwrt",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "router-status",
+          "title": "Router Status",
+          "subtitle": "OpenWrt",
+          "description": "View router uptime, load average, memory, storage, temperatures, interfaces, and Wi-Fi radios",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-clients",
+          "title": "Search Clients",
+          "subtitle": "OpenWrt",
+          "description": "Search connected DHCP leases and Wi-Fi clients and copy IP or MAC addresses",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-services",
+          "title": "Manage Services",
+          "subtitle": "OpenWrt",
+          "description": "Inspect and control OpenWrt init.d services and VPN / WireGuard network interfaces",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-status-check",
+          "title": "Quick Status Check",
+          "subtitle": "OpenWrt",
+          "description": "Run quick WAN, DNS, ping, Wi-Fi, and service health checks from your router",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dhcp-dns",
+          "title": "DHCP & Local DNS",
+          "subtitle": "OpenWrt",
+          "description": "View, add, and delete OpenWrt static DHCP reservations and local DNS records",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "wifi-manager",
+          "title": "Wi-Fi & QR Code",
+          "subtitle": "OpenWrt",
+          "description": "View Wi-Fi SSIDs, generate scannable Wi-Fi QR codes, toggle SSIDs and radios, and scan nearby channels",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "system-logs",
+          "title": "System Logs",
+          "subtitle": "OpenWrt",
+          "description": "Search and filter live OpenWrt syslog entries by severity, daemon, and line limit",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "connections-processes",
+          "title": "Connections & Processes",
+          "subtitle": "OpenWrt",
+          "description": "Inspect active NAT connections (conntrack) and monitor or signal router processes",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "firewall-upnp",
+          "title": "Firewall & UPnP",
+          "subtitle": "OpenWrt",
+          "description": "View, add, toggle, and delete UCI port forwards and manage active UPnP / NAT-PMP leases",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "routerUrl",
+          "type": "textfield",
+          "required": false,
+          "default": "http://192.168.1.1",
+          "title": "Router URL",
+          "placeholder": "http://192.168.1.1",
+          "description": "Base URL or IP/hostname of your OpenWrt router. /ubus is appended automatically."
+        },
+        {
+          "name": "username",
+          "type": "textfield",
+          "required": false,
+          "default": "root",
+          "title": "Username",
+          "placeholder": "root",
+          "description": "OpenWrt LuCI / ubus login username (defaults to root)."
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "required": false,
+          "title": "Password",
+          "placeholder": "Router password (leave empty if none)",
+          "description": "OpenWrt LuCI / ubus password."
+        },
+        {
+          "name": "allowInsecureTls",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Self-Signed HTTPS",
+          "label": "Accept self-signed router TLS certificates",
+          "description": "Allow uhttpd's default self-signed HTTPS certificate when connecting to your LAN router."
+        },
+        {
+          "name": "pingTargets",
+          "type": "textfield",
+          "required": false,
+          "default": "1.1.1.1, 8.8.8.8",
+          "title": "Quick Check Ping Targets",
+          "placeholder": "1.1.1.1, 8.8.8.8, 192.168.1.10",
+          "description": "Comma-separated IPs or hostnames probed during Quick Status Check."
+        },
+        {
+          "name": "dnsTestDomain",
+          "type": "textfield",
+          "required": false,
+          "default": "cloudflare.com",
+          "title": "DNS Check Domain",
+          "placeholder": "cloudflare.com",
+          "description": "Domain queried via the router's local resolver (127.0.0.1) during Quick Status Check."
+        },
+        {
+          "name": "pinnedServices",
+          "type": "textfield",
+          "required": false,
+          "default": "dnsmasq, firewall, uhttpd, dropbear, wireguard",
+          "title": "Pinned Services",
+          "placeholder": "sing-box, wireguard, dnsmasq, tailscale",
+          "description": "Comma-separated service or interface names highlighted in Manage Services and verified in Quick Status Check."
+        }
+      ]
+    },
+    {
       "name": "opera",
       "title": "Opera",
       "description": "Search Opera browser tabs, bookmarks and history, and open new tabs.",
@@ -203790,7 +205177,7 @@
     {
       "name": "owndrop",
       "title": "OwnDrop",
-      "description": "Send and receive text, links, screenshots, and files across macOS and Windows using your self-hosted or Cloudflare-hosted OwnDrop instance.",
+      "description": "Send text, links, and files between your devices with your own OwnDrop inbox on macOS and Windows.",
       "icon": "extension-icon.png",
       "author": "Logan-8f",
       "contributors": [],
@@ -203813,19 +205200,28 @@
       "commands": [
         {
           "name": "drop-clipboard",
-          "title": "Drop",
+          "title": "Drop Clipboard",
           "subtitle": "OwnDrop",
-          "description": "Automatically send clipboard text, links, or files, then browse your drops",
+          "description": "Send what you already copied to OwnDrop",
           "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "browse-drops",
-          "title": "Browse",
+          "title": "Browse Drops",
           "subtitle": "OwnDrop",
-          "description": "See your newest drops, copy, download, and manage them",
+          "description": "Find, copy, open, or download your drops",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-and-share",
+          "title": "Copy & Drop",
+          "subtitle": "OwnDrop",
+          "description": "Copy your selection and send it to OwnDrop",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -216371,6 +217767,59 @@
           "required": false,
           "title": "Obsidian Subfolder",
           "description": "Subfolder/symlink name within vault (leave empty if vault root is your data folder)"
+        }
+      ]
+    },
+    {
+      "name": "plasticity",
+      "title": "Plasticity",
+      "description": "Find your Plasticity models and inspect the open model through Plasticity’s Blender bridge.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Design Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/plasticity",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/plasticity",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-files",
+          "title": "Search Plasticity Files",
+          "subtitle": "Plasticity",
+          "description": "Find .plasticity models on your Mac and open, preview or reveal them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "inspect-model",
+          "title": "Inspect Model Objects",
+          "subtitle": "Plasticity",
+          "description": "Search model objects and copy a model inventory, including geometry counts, through the local Blender bridge.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "bridgePort",
+          "type": "textfield",
+          "required": false,
+          "default": "8980",
+          "placeholder": "8980",
+          "title": "Bridge Port",
+          "description": "Local Plasticity Blender bridge port. Default is 8980."
         }
       ]
     },
@@ -229041,6 +230490,114 @@
       ]
     },
     {
+      "name": "qrdx-raycast",
+      "title": "QRdx",
+      "description": "Create styled QR codes on your Mac and manage the dynamic codes in your QRdx account: change where they point and see their scans.",
+      "icon": "extension-icon.png",
+      "author": "ritesh_bucha",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Design Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ritesh_bucha/qrdx-raycast",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/qrdx-raycast",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "generate-qr",
+          "title": "Generate QR",
+          "subtitle": "QRdx",
+          "description": "Generate a QR code with your choice of body pattern, corner style, colors, frame and logo.",
+          "mode": "view",
+          "keywords": [
+            "qr",
+            "qrcode",
+            "generator",
+            "barcode"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "saved-qrs",
+          "title": "Saved QR Codes",
+          "subtitle": "QRdx",
+          "description": "Browse, preview, edit and export your saved QR code configurations.",
+          "mode": "view",
+          "keywords": [
+            "qr",
+            "saved",
+            "library",
+            "qrcode"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "ai-generate",
+          "title": "Generate QR with AI",
+          "subtitle": "QRdx",
+          "description": "Describe the QR code you want and let Raycast AI configure it for you.",
+          "mode": "view",
+          "keywords": [
+            "qr",
+            "ai",
+            "generate",
+            "qrcode"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "dynamic-codes",
+          "title": "Dynamic QR Codes",
+          "subtitle": "QRdx",
+          "description": "Browse the dynamic codes in your QRdx account, see their scans, change where they point and export them.",
+          "mode": "view",
+          "keywords": [
+            "qr",
+            "dynamic",
+            "short link",
+            "scans",
+            "analytics",
+            "qrcode"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create-dynamic-code",
+          "title": "Create Dynamic QR Code",
+          "subtitle": "QRdx",
+          "description": "Create a dynamic code in your QRdx account: a short link you can point somewhere else later, with scan counts.",
+          "mode": "view",
+          "keywords": [
+            "qr",
+            "dynamic",
+            "new",
+            "short link",
+            "qrcode"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "QRdx API Key",
+          "type": "password",
+          "required": false,
+          "description": "Only for the dynamic-code commands and AI tools. Create a key in QRdx under Settings → API keys & apps; every plan has them.",
+          "placeholder": "qrdx_…"
+        }
+      ]
+    },
+    {
       "name": "qrz-lookup",
       "title": "QRZ Lookup",
       "description": "Look up amateur ham radio callsigns on QRZ.com to see name, location, grid locator and QSL details.",
@@ -231243,6 +232800,777 @@
               "description": "Comma-separated list of applications to exclude from the list. For example: \"Safari,Finder\""
             }
           ]
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "quite-handy",
+      "title": "Quite Handy",
+      "description": "Draw on your screen, take screenshots & screencasts, pick colors and scribble with any pointer – requires the Mac app Quite Handy 2.4 or later.",
+      "icon": "icon.png",
+      "author": "schmeric",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/schmeric/quite-handy",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/quite-handy",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "scribble",
+          "title": "Start Scribble",
+          "subtitle": "Quite Handy",
+          "description": "Point, tap & draw on your screen",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "flashlight",
+          "title": "Start Flashlight",
+          "subtitle": "Quite Handy",
+          "description": "Darken the screen around the pointer",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clear",
+          "title": "Clear Scribble",
+          "subtitle": "Quite Handy",
+          "description": "Remove everything drawn",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "end",
+          "title": "End Session",
+          "subtitle": "Quite Handy",
+          "description": "End scribble or flashlight",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "presentation",
+          "title": "Toggle Presentation",
+          "subtitle": "Quite Handy",
+          "description": "Get your Mac ready to show your screen",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "simple-pointers",
+          "title": "Toggle Simple Pointers",
+          "subtitle": "Quite Handy",
+          "description": "Simple pointers instead of hands",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sounds",
+          "title": "Toggle Sounds",
+          "subtitle": "Quite Handy",
+          "description": "Tap sounds on or off",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pick-color",
+          "title": "Pick Color",
+          "subtitle": "Quite Handy",
+          "description": "Copy the color under the pointer",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-text",
+          "title": "Copy Text from Area",
+          "subtitle": "Quite Handy",
+          "description": "Copy text from an area of the screen (OCR)",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-full",
+          "title": "Screenshot Full Screen",
+          "subtitle": "Quite Handy",
+          "description": "Take a screenshot of the whole screen",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-area",
+          "title": "Screenshot Area or Window and Save",
+          "subtitle": "Quite Handy",
+          "description": "Save a screenshot of an area or a window",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-clipboard",
+          "title": "Screenshot Area or Window to Clipboard",
+          "subtitle": "Quite Handy",
+          "description": "Copy a screenshot of an area or a window",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-whiteboard",
+          "title": "Screenshot Area or Window to Whiteboard",
+          "subtitle": "Quite Handy",
+          "description": "Open a screenshot on a whiteboard to draw on",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-precise",
+          "title": "Precise Screenshot",
+          "subtitle": "Quite Handy",
+          "description": "Adjust the area before you take it",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "scrolling-screenshot",
+          "title": "Scrolling Screenshot",
+          "subtitle": "Quite Handy",
+          "description": "One long screenshot of a scrolling page",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screencast",
+          "title": "Screencast",
+          "subtitle": "Quite Handy",
+          "description": "Record the screen with voice & webcam",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "restore-sessions",
+          "title": "Restore Last Sessions",
+          "subtitle": "Quite Handy",
+          "description": "Bring back what you drew before",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "settings",
+          "title": "Open Settings",
+          "subtitle": "Quite Handy",
+          "description": "Quite Handy's settings",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "scribble-with-pointer",
+          "title": "Search Pointers",
+          "subtitle": "Quite Handy",
+          "description": "Search all pointers, including your custom pointers, and scribble with one. Create a Quicklink to launch it by name later.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pointer-lavender",
+          "title": "Scribble With: Lavender Toy",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Lavender Toy pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Lavender Toy",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/lavender.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-glove",
+          "title": "Scribble With: Glove",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Glove pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Glove",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/glove.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-coral",
+          "title": "Scribble With: Coral Vinyl",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Coral Vinyl pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Coral Vinyl",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/coral.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-plush",
+          "title": "Scribble With: Plush",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Plush pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Plush",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/plush.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-robot",
+          "title": "Scribble With: Robot",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Robot pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Robot",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/robot.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-pink",
+          "title": "Scribble With: Bubblegum",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Bubblegum pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Bubblegum",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/pink.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-blue",
+          "title": "Scribble With: Sky",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Sky pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Sky",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/blue.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-mint",
+          "title": "Scribble With: Mint",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Mint pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Mint",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/mint.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-lemon",
+          "title": "Scribble With: Lemon",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Lemon pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Lemon",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/lemon.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-black",
+          "title": "Scribble With: Midnight",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Midnight pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Midnight",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/black.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-chrome",
+          "title": "Scribble With: Chrome",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Chrome pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Chrome",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/chrome.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-holo",
+          "title": "Scribble With: Holo",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Holo pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Holo",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/holo.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-fuzzy",
+          "title": "Scribble With: Fuzzy",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Fuzzy pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Fuzzy",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/fuzzy.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-wood",
+          "title": "Scribble With: Wood",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Wood pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Wood",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/wood.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-marble",
+          "title": "Scribble With: Marble",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Marble pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Marble",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/marble.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-terrazzo",
+          "title": "Scribble With: Terrazzo",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Terrazzo pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Terrazzo",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/terrazzo.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-glass",
+          "title": "Scribble With: Glass",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Glass pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Glass",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/glass.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-jelly",
+          "title": "Scribble With: Jelly",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Jelly pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Jelly",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/jelly.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-pastel",
+          "title": "Scribble With: Pastel",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Pastel pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Pastel",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/pastel.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-lowpoly",
+          "title": "Scribble With: Low Poly",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Low Poly pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Low Poly",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/lowpoly.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-knit",
+          "title": "Scribble With: Knit",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Knit pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Knit",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/knit.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-skeleton",
+          "title": "Scribble With: Skeleton",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Skeleton pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Skeleton",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/skeleton.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-astro",
+          "title": "Scribble With: Astronaut",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Astronaut pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Astronaut",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/astro.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-water",
+          "title": "Scribble With: Water",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Water pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Water",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/water.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-lava",
+          "title": "Scribble With: Lava",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Lava pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Lava",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/lava.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-grass",
+          "title": "Scribble With: Grass",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Grass pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Grass",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/grass.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-cactus",
+          "title": "Scribble With: Cactus",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Cactus pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Cactus",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/cactus.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-choco",
+          "title": "Scribble With: Chocolate",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Chocolate pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Chocolate",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/choco.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-mech",
+          "title": "Scribble With: Mech",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Mech pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Mech",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/mech.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-leaf",
+          "title": "Scribble With: Leaf",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Leaf pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Leaf",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/leaf.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-cookie",
+          "title": "Scribble With: Gingerbread",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Gingerbread pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Gingerbread",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/cookie.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-magicwand",
+          "title": "Scribble With: Magic Wand",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Magic Wand pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Magic Wand",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/magicwand.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-boxer",
+          "title": "Scribble With: Boxer",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Boxer pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Boxer",
+            "The Boxer",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/boxer.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-wesanderson",
+          "title": "Scribble With: Wes Anderson",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Wes Anderson pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Wes Anderson",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/wesanderson.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-raphael",
+          "title": "Scribble With: Raphael",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Raphael pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Raphael",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/raphael.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-blueberry",
+          "title": "Scribble With: Blueberry Lollipop",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Blueberry Lollipop pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Blueberry Lollipop",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/blueberry.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-caramelstar",
+          "title": "Scribble With: Caramel Star",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Caramel Star pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Caramel Star",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/caramelstar.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-fairytalestar",
+          "title": "Scribble With: Fairytale Star",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Fairytale Star pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Fairytale Star",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/fairytalestar.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-bone",
+          "title": "Scribble With: Bone",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Bone pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Bone",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/bone.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-pointerrr",
+          "title": "Scribble With: Pointerrr",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Pointerrr pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Pointerrr",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/pointerrr.png",
+          "preferences": []
+        },
+        {
+          "name": "pointer-matcha",
+          "title": "Scribble With: Matcha",
+          "subtitle": "Quite Handy",
+          "description": "Start a session with the Matcha pointer on your first drawing tool.",
+          "mode": "no-view",
+          "keywords": [
+            "Matcha",
+            "pointer",
+            "hand"
+          ],
+          "icon": "pointers/matcha.png",
+          "preferences": []
         }
       ],
       "preferences": []
@@ -248232,7 +250560,7 @@
     {
       "name": "rom-launcher",
       "title": "ROM Launcher",
-      "description": "Browse and launch your retro game ROM library with cover art, play stats and RetroAchievements, using RetroArch, MAME, DuckStation and other emulators.",
+      "description": "Launch your retro game collection with cover art, achievements, and play stats - supports RetroArch, MAME, DuckStation, and more.",
       "icon": "rllogo.png",
       "author": "glct26",
       "contributors": [],
@@ -252498,6 +254826,116 @@
           "description": "The project will be compressed into ZIP format and copied to the clipboard.",
           "mode": "no-view",
           "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "screendrop",
+      "title": "Screendrop",
+      "description": "Capture screenshots, copy text from the screen, and record your screen with the required Screendrop app.",
+      "icon": "command-icon.png",
+      "author": "fayaz",
+      "contributors": [
+        "kikobeats"
+      ],
+      "categories": [
+        "Applications",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/fayaz/screendrop",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/screendrop",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "capture-area",
+          "title": "Capture Area",
+          "subtitle": "Screendrop",
+          "description": "Capture a region you drag out",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-area.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-fullscreen",
+          "title": "Capture Fullscreen",
+          "subtitle": "Screendrop",
+          "description": "Capture the entire screen",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-fullscreen.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-window",
+          "title": "Capture Window",
+          "subtitle": "Screendrop",
+          "description": "Capture a window you click",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-window.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-text",
+          "title": "Capture Text (OCR)",
+          "subtitle": "Screendrop",
+          "description": "Copy the text inside a region you drag out",
+          "mode": "no-view",
+          "keywords": [
+            "ocr"
+          ],
+          "icon": "capture-text.png",
+          "preferences": []
+        },
+        {
+          "name": "record-screen",
+          "title": "Record Screen",
+          "subtitle": "Screendrop",
+          "description": "Choose a display, window, or area and start recording, or stop the current recording",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "record-screen.png",
+          "preferences": []
+        },
+        {
+          "name": "stop-recording",
+          "title": "Stop Recording",
+          "subtitle": "Screendrop",
+          "description": "Stop the current screen recording",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "stop-recording.png",
+          "preferences": []
+        },
+        {
+          "name": "open-library",
+          "title": "Open Library",
+          "subtitle": "Screendrop",
+          "description": "Show captured screenshots and recordings",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "open-library.png",
+          "preferences": []
+        },
+        {
+          "name": "open-settings",
+          "title": "Open Settings",
+          "subtitle": "Screendrop",
+          "description": "Open Screendrop settings",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "open-settings.png",
           "preferences": []
         }
       ],
@@ -280431,6 +282869,58 @@
       "preferences": []
     },
     {
+      "name": "sunflower",
+      "title": "Sunflower",
+      "description": "Control Sunflower's disk analysis views, rescan the current disk, and navigate a completed scan.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/sunflower",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/sunflower",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "control-sunflower",
+          "title": "Control Sunflower",
+          "description": "Switch disk analysis views, rescan, and navigate the current Sunflower scan using its native menus",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "show-largest-files",
+          "title": "Show Largest Files",
+          "subtitle": "Sunflower",
+          "description": "Show Sunflower's Largest view for the folder currently selected in its disk scan",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "rescan-disk",
+          "title": "Rescan Disk",
+          "subtitle": "Sunflower",
+          "description": "Request a new scan of the disk currently selected in Sunflower",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "sunsama",
       "title": "Sunsama",
       "description": "Create, view, edit and delete Sunsama tasks and subtasks, set a default channel, and manage tasks and timers with AI.",
@@ -291669,6 +294159,134 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "texthyper",
+      "title": "Texthyper",
+      "description": "Save pages to Texthyper, search your library and highlights, and pick what to read next. Requires a Texthyper account.",
+      "icon": "icon.png",
+      "author": "marckohlbrugge",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web",
+        "News"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/marckohlbrugge/texthyper",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/texthyper",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "save",
+          "title": "Save to Texthyper",
+          "subtitle": "Texthyper",
+          "description": "Saves the URL you type, else the page in your browser (as you see it, paywalls included), else a link you selected or copied.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "sendPageContent",
+              "type": "checkbox",
+              "title": "Browser Tabs",
+              "label": "Send the page as the browser shows it",
+              "description": "With Raycast's browser extension, the page's HTML goes along with the URL, so paywalled and logged-in pages are saved as you see them. Off, Texthyper fetches the URL itself.",
+              "default": true,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "library",
+          "title": "Search Library",
+          "subtitle": "Texthyper",
+          "description": "Browse your unread, liked and archived articles, folders and tags, and search the full text of everything you saved.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "highlights",
+          "title": "Search Highlights",
+          "subtitle": "Texthyper",
+          "description": "Search every passage you highlighted and every note you wrote, then copy, paste or share it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "read-next",
+          "title": "Read Next",
+          "subtitle": "Texthyper",
+          "description": "Opens something to read that fits the minutes you have, the article you were in the middle of first.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Unread in Menu Bar",
+          "subtitle": "Texthyper",
+          "description": "Shows your unread count in the menu bar, with what you were reading and what you saved last.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showCount",
+              "type": "checkbox",
+              "title": "Menu Bar",
+              "label": "Show the unread count next to the icon",
+              "default": true,
+              "required": false,
+              "description": "Off, only the icon shows in the menu bar."
+            }
+          ]
+        },
+        {
+          "name": "account",
+          "title": "Texthyper Account",
+          "subtitle": "Texthyper",
+          "description": "Sign in with your email address and a six-digit code, see your counts, or sign out.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "openIn",
+          "type": "dropdown",
+          "title": "Open Articles",
+          "description": "What Enter does on an article in Search Library.",
+          "default": "texthyper",
+          "required": false,
+          "data": [
+            {
+              "title": "In Texthyper",
+              "value": "texthyper"
+            },
+            {
+              "title": "On the original site",
+              "value": "original"
+            }
+          ]
+        },
+        {
+          "name": "server",
+          "type": "textfield",
+          "title": "Server",
+          "description": "Only for a Texthyper server of your own. Leave empty for texthyper.com.",
+          "placeholder": "https://app.texthyper.com",
+          "required": false
+        }
+      ]
     },
     {
       "name": "raycast-textlint-rule-aws-service-name",
@@ -323876,6 +326494,60 @@
       ]
     },
     {
+      "name": "wikihow",
+      "title": "wikiHow",
+      "description": "Search wikiHow how-to guides, keep your recently viewed articles, and open a random article.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/wikihow",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/wikihow",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-articles",
+          "title": "Search Articles",
+          "subtitle": "wikiHow",
+          "description": "Search wikiHow articles, preview indexed excerpts, and open the full article",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "random-article",
+          "title": "Random Article",
+          "subtitle": "wikiHow",
+          "description": "Open a random wikiHow article in your browser.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "braveApiKey",
+          "type": "password",
+          "title": "Brave Search API Key",
+          "placeholder": "Enter Your Brave Search API Key",
+          "description": "A personal key for the Brave Web Search API. Create one at api-dashboard.search.brave.com. Search requests use your API allowance.",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "wikipedia",
       "title": "Wikipedia",
       "description": "Search Wikipedia articles in any language, read them in Raycast, open random or today's featured articles, and cite Wikipedia with Raycast AI.",
@@ -325505,6 +328177,174 @@
           "label": "Show national flag.",
           "description": "If checked, raycast will show the national flag. The country code needs to be included at the beginning of the Wireguard configuration name, eg: us-xxx, gb09-xxx, etc. Ignore the number after the country code.",
           "default": true
+        }
+      ]
+    },
+    {
+      "name": "wiro-ai",
+      "title": "Wiro AI",
+      "description": "Generate images, video, speech and music, chat with LLMs, run workflows and agents, and search 1,000+ AI models; requires a Wiro AI account and API key.",
+      "icon": "extension-icon.png",
+      "author": "wiroai",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/wiroai/wiro-ai",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/wiro-ai",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "generate-image",
+          "title": "Generate Image",
+          "subtitle": "Wiro AI",
+          "description": "Pick a Wiro AI image model, write a prompt and get the image to copy, save or preview.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "edit-image",
+          "title": "Edit Image",
+          "subtitle": "Wiro AI",
+          "description": "Edit an image from Finder or the clipboard with a prompt, upscale it, remove its background or restore an old photo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-video",
+          "title": "Generate Video",
+          "subtitle": "Wiro AI",
+          "description": "Turn a prompt or an image into a video with a Wiro AI video model and follow its progress.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-speech",
+          "title": "Generate Speech",
+          "subtitle": "Wiro AI",
+          "description": "Read the selected text aloud with a Wiro AI text-to-speech model and the voice you pick.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-music",
+          "title": "Generate Music",
+          "subtitle": "Wiro AI",
+          "description": "Make music or a song from a prompt with a Wiro AI music model.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "transcribe-audio",
+          "title": "Transcribe Audio",
+          "subtitle": "Wiro AI",
+          "description": "Turn an audio file into text with a Wiro AI speech-to-text model.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-ai",
+          "title": "Ask AI",
+          "subtitle": "Wiro AI",
+          "description": "Chat with GPT, Claude, Gemini, DeepSeek, Grok and other LLMs through the Wiro AI LLM gateway.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-models",
+          "title": "Search Models",
+          "subtitle": "Wiro AI",
+          "description": "Search the Wiro AI model catalog, see prices, open model pages and run models.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "run-model",
+          "title": "Run Any Model",
+          "subtitle": "Wiro AI",
+          "description": "Run any model in the Wiro AI catalog with a form built from its inputs.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "run-workflow",
+          "title": "Run Workflow",
+          "subtitle": "Wiro AI",
+          "description": "Run one of your Wiro AI workflows with its inputs and get its results.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "message-agent",
+          "title": "Message Agent",
+          "subtitle": "Wiro AI",
+          "description": "Message one of your deployed Wiro AI agents and read its replies.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "task-history",
+          "title": "Task History",
+          "subtitle": "Wiro AI",
+          "description": "See your recent Wiro AI tasks, their results and what they cost.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "wallet-balance",
+          "title": "Wallet Balance",
+          "subtitle": "Wiro AI",
+          "description": "Show your Wiro AI wallet balance in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "API key of your Wiro AI project. Create a project at wiro.ai/panel/project/new.",
+          "type": "password",
+          "required": true,
+          "placeholder": "Your project API key"
+        },
+        {
+          "name": "apiSecret",
+          "title": "API Secret",
+          "description": "API secret of the same project. Only needed when the project uses signature-based authentication.",
+          "type": "password",
+          "required": false,
+          "placeholder": "Leave empty for API Key Only projects"
+        },
+        {
+          "name": "downloadDirectory",
+          "title": "Save Folder",
+          "description": "Where Save Image and Save Video put files. Your Downloads folder is used when this is empty.",
+          "type": "directory",
+          "required": false
         }
       ]
     },
