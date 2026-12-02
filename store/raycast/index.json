@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T08:33:13.020Z",
+  "generatedAt": "2026-12-02T15:07:14.369Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "9a94eca6879a62f536c5a8596cd67654a4485d47"
+    "commit": "3176d2a969a40b22a5095de8908f2a18fddc40f4"
   },
-  "count": 3698,
+  "count": 3708,
   "extensions": [
     {
       "name": "0x0",
@@ -4665,6 +4665,168 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "ai-buddy-english-at-work",
+      "title": "AI Buddy - English at Work",
+      "description": "Read, reply and polish English at work with AI, and learn as you go: dictionary cards and grammar lessons in your language.",
+      "icon": "buddy.png",
+      "author": "hoangtran2",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/hoangtran2/ai-buddy-english-at-work",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ai-buddy-english-at-work",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "translate",
+          "title": "Buddy Translate",
+          "subtitle": "English ⇄ Your Language",
+          "description": "Translate selected text between English and your language",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "buddy-translate.png",
+          "preferences": []
+        },
+        {
+          "name": "reply",
+          "title": "Buddy Draft Reply",
+          "subtitle": "Reply in Your Words",
+          "description": "Draft a reply for the selected chat messages; tweak it with your own idea",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "buddy-draft-reply.png",
+          "preferences": [
+            {
+              "name": "replyLanguage",
+              "title": "Reply Language",
+              "description": "Match their language: reply in the language they wrote in.",
+              "type": "dropdown",
+              "default": "match",
+              "required": false,
+              "data": [
+                {
+                  "title": "Match their language",
+                  "value": "match"
+                },
+                {
+                  "title": "Always English",
+                  "value": "english"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rewrite",
+          "title": "Buddy Polish English",
+          "subtitle": "Fix Grammar & Learn",
+          "description": "Polish the selected English draft: correct grammar, natural wording, plus lessons to learn",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "buddy-polish.png",
+          "preferences": [
+            {
+              "name": "quickReplace",
+              "title": "Quick Replace",
+              "label": "Replace the draft in the chat box instantly",
+              "description": "The polished text goes straight into your chat box, skipping the result and lessons. Undo with ⌘Z.",
+              "type": "checkbox",
+              "default": false,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "home",
+          "title": "Buddy Home",
+          "subtitle": "Setup, Models & Prompts",
+          "description": "Run any buddy on typed text, check your API key, choose models and edit prompts",
+          "mode": "view",
+          "keywords": [],
+          "icon": "buddy-home.png",
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "yourLanguage",
+          "title": "Native Language",
+          "description": "Pick yours: Buddy Translate translates between English and it. Word meanings and grammar lessons use it too.",
+          "type": "dropdown",
+          "required": true,
+          "data": [
+            {
+              "title": "Chinese (Simplified)",
+              "value": "zh"
+            },
+            {
+              "title": "French",
+              "value": "fr"
+            },
+            {
+              "title": "German",
+              "value": "de"
+            },
+            {
+              "title": "Hindi",
+              "value": "hi"
+            },
+            {
+              "title": "Indonesian",
+              "value": "id"
+            },
+            {
+              "title": "Japanese",
+              "value": "ja"
+            },
+            {
+              "title": "Korean",
+              "value": "ko"
+            },
+            {
+              "title": "Portuguese",
+              "value": "pt"
+            },
+            {
+              "title": "Russian",
+              "value": "ru"
+            },
+            {
+              "title": "Spanish",
+              "value": "es"
+            },
+            {
+              "title": "Thai",
+              "value": "th"
+            },
+            {
+              "title": "Vietnamese",
+              "value": "vi"
+            }
+          ]
+        },
+        {
+          "name": "fastMode",
+          "title": "Speed",
+          "label": "Skip model thinking (faster)",
+          "description": "Answers come faster. Turn off if your model gives poor results.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        }
+      ]
     },
     {
       "name": "ai-by-vercel",
@@ -11903,7 +12065,7 @@
     {
       "name": "app-folders",
       "title": "App Folders",
-      "description": "Launch your workspace in one keystroke—group apps, links, and folders in one place, then open them one by one or launch and quit everything at once.",
+      "description": "Launch your workspace in one keystroke—group apps, links, files, and folders in one place, then open them one by one or launch and quit everything at once.",
       "icon": "icon.png",
       "author": "infovore28",
       "contributors": [],
@@ -11913,7 +12075,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/infovore28/app-folders",
       "source": {
@@ -11986,8 +12149,8 @@
           "type": "checkbox",
           "required": false,
           "title": "Shortcuts",
-          "label": "Show ⌘1–⌘9 shortcuts under items",
-          "description": "Show ⌘1–⌘9 shortcut hints under the first 9 folders and items.",
+          "label": "Show ⌘1–⌘9 / Ctrl+1–9 shortcuts under items",
+          "description": "Show quick-open shortcut hints (⌘1–⌘9 on macOS, Ctrl+1–9 on Windows) under the first 9 folders and items.",
           "default": true
         }
       ]
@@ -18634,7 +18797,8 @@
         "mateus_badalotti",
         "pavzagor",
         "alexi.build",
-        "ViGeng"
+        "ViGeng",
+        "davidlabs"
       ],
       "categories": [],
       "license": "MIT",
@@ -22569,6 +22733,40 @@
           ]
         }
       ]
+    },
+    {
+      "name": "beatport-search",
+      "title": "Beatport Search",
+      "description": "Find artists, tracks, remixes and indexed chart positions on Beatport with keyless web search.",
+      "icon": "extension-icon.png",
+      "author": "chapati23",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chapati23/beatport-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/beatport-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Beatport",
+          "description": "Search for a Beatport artist or track.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "bech32-converter",
@@ -35916,6 +36114,14 @@
           "type": "textfield",
           "required": false,
           "placeholder": "https://argocd."
+        },
+        {
+          "name": "jiraUrl",
+          "title": "Jira URL",
+          "description": "Optional. Your Jira site, e.g. https://your-company.atlassian.net. Adds an action that opens the ticket whose key (like ABC-123) is in the PR title or branch name.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "https://your-company.atlassian.net"
         },
         {
           "name": "personalAccessToken",
@@ -60914,6 +61120,56 @@
       "preferences": []
     },
     {
+      "name": "custom-ai-chat",
+      "title": "Custom AI Chat",
+      "description": "Chat with OpenAI-compatible models, with or without an API key — cloud providers, local servers, or proxies. Each conversation keeps its own context.",
+      "icon": "extension-icon.png",
+      "author": "FTSzw",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/FTSzw/custom-ai-chat",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/custom-ai-chat",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "ask-ai",
+          "title": "Ask AI",
+          "description": "Ask a question and continue it in its own conversation, with streaming answers from your own AI model or gateway.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "configPath",
+          "title": "Custom Configuration File",
+          "description": "Optional. Select a providers.yaml file. Takes priority over the path below.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "defaultConfigPath",
+          "title": "Configuration File Path",
+          "description": "Path to providers.yaml, used when no custom file is selected above.",
+          "placeholder": "~/.config/raycast/ai/providers.yaml",
+          "type": "textfield",
+          "required": false,
+          "default": "~/.config/raycast/ai/providers.yaml"
+        }
+      ]
+    },
+    {
       "name": "custom-folder",
       "title": "Custom Folder",
       "description": "Customize Mac folder icons with your own PNG image or an emoji, apply them to a folder, and reset folder icons to the default.",
@@ -75864,7 +76120,7 @@
       "platforms": [
         "macOS"
       ],
-      "version": "0.4.0",
+      "version": "0.4.2",
       "storeUrl": "https://www.raycast.com/IGHOR/docklock-plus",
       "source": {
         "type": "github-monorepo",
@@ -78523,6 +78779,58 @@
           ]
         }
       ]
+    },
+    {
+      "name": "downie",
+      "title": "Downie",
+      "description": "Send URLs to Downie with per-download audio, MP4, extraction, and destination options. Requires Downie to be installed.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/downie",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/downie",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "download-current-tab",
+          "title": "Download Current Browser Tab",
+          "subtitle": "Downie",
+          "description": "Send the page open in your frontmost browser to Downie, optionally as audio or MP4.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "download-links",
+          "title": "Download Links",
+          "subtitle": "Downie",
+          "description": "Send one or more URLs to Downie with per-download options.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "download-clipboard",
+          "title": "Download Clipboard Links",
+          "subtitle": "Downie",
+          "description": "Review clipboard URLs and choose download options in Downie.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "downloads-manager",
@@ -100550,6 +100858,152 @@
       ]
     },
     {
+      "name": "framecraft",
+      "title": "FrameCraft",
+      "description": "Capture frames, edit subtitle layers, and export clips from Jellyfin, Emby, or IINA using FFmpeg.",
+      "icon": "extension-icon.png",
+      "author": "stardryjun",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Design Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/stardryjun/framecraft",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/framecraft",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "capture-frame",
+          "title": "Capture Frame",
+          "description": "Capture the paused frame at full quality, with subtitle layers",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clip-in",
+          "title": "Mark Clip Start",
+          "description": "Mark the current position as the start of a clip",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clip-out",
+          "title": "Export Clip",
+          "description": "Export the clip from the marked start to the current position",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "studio",
+          "title": "Capture Gallery",
+          "description": "Browse captures, manage tasks and edit subtitle layers",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-stream-url",
+          "title": "Copy Stream URL",
+          "description": "Copy the URL or path of the video that is playing",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "jellyfinUrl",
+          "type": "textfield",
+          "required": false,
+          "title": "Server URL",
+          "description": "URL of your Jellyfin or Emby server, the same address you open in a browser (e.g. https://media.example.com). Required when your player streams from Jellyfin/Emby. Emby support is experimental.",
+          "placeholder": "https://media.example.com"
+        },
+        {
+          "name": "jellyfinApiKey",
+          "type": "password",
+          "required": false,
+          "title": "API Key",
+          "description": "Create one in the server dashboard under API Keys. This is not your login password.",
+          "placeholder": "e.g. 3f2a9c… (from Dashboard → API Keys)"
+        },
+        {
+          "name": "jellyfinUsername",
+          "type": "textfield",
+          "required": false,
+          "title": "User Name Filter",
+          "description": "Optional. Only follow this user's playback when several people stream at once.",
+          "placeholder": "e.g. alice (optional)"
+        },
+        {
+          "name": "saveDirectory",
+          "type": "directory",
+          "required": false,
+          "title": "Save Location",
+          "description": "Where captures and clips are saved. Defaults to ~/Pictures/FrameCraft."
+        },
+        {
+          "name": "defaultSubtitleMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Subtitles",
+          "description": "Which subtitle tracks are shown in the exported image. Every extractable track is still kept as a layer in the SVG.",
+          "data": [
+            {
+              "title": "Primary track (Chinese, then English, then any)",
+              "value": "primary"
+            },
+            {
+              "title": "Chinese + English",
+              "value": "bilingual"
+            },
+            {
+              "title": "None (clean frame)",
+              "value": "clean"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "ffmpegPath",
+          "type": "textfield",
+          "required": false,
+          "title": "FFmpeg Path",
+          "description": "Leave empty to use Homebrew's FFmpeg. Only set this if FFmpeg is installed elsewhere.",
+          "placeholder": "e.g. /opt/homebrew/bin/ffmpeg"
+        },
+        {
+          "name": "bypassProxy",
+          "type": "checkbox",
+          "required": false,
+          "title": "Network",
+          "label": "Connect directly (ignore proxy)",
+          "default": true,
+          "description": "Ignore system proxy variables when reading video. Uncheck if your server is only reachable through a proxy."
+        },
+        {
+          "name": "copyToClipboard",
+          "type": "checkbox",
+          "required": false,
+          "title": "Clipboard",
+          "label": "Copy image when done",
+          "default": true,
+          "description": "Copy the finished image to the clipboard."
+        }
+      ]
+    },
+    {
       "name": "framer-motion",
       "title": "Framer Motion",
       "description": "Search the Framer Motion documentation and copy Framer Motion utilities.",
@@ -111409,6 +111863,76 @@
       ]
     },
     {
+      "name": "glancecard",
+      "title": "Glancecard",
+      "description": "View any GitHub profile or repository as a glancecard in 25 looks, save the SVG, set up README cards, and ask AI for stats. Requires a GitHub account.",
+      "icon": "extension-icon.png",
+      "author": "Undolog",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Undolog/glancecard",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/glancecard",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "profile-card",
+          "title": "Profile Card",
+          "subtitle": "Glancecard",
+          "description": "A GitHub profile's card in every look: yours, or anyone's by login",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "repository-card",
+          "title": "Repository Card",
+          "subtitle": "Glancecard",
+          "description": "A public repository's card in every look: yours, or any repository on GitHub",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-up-glancecard",
+          "title": "Set up Glancecard",
+          "subtitle": "Glancecard",
+          "description": "Where glancecard stands on your GitHub, and the workflow, README embeds and agent prompt that set it up or change it",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "personalAccessToken",
+          "title": "Personal Access Token",
+          "description": "Optional. Leave empty to sign in with GitHub; a token needs no scope to read public data.",
+          "type": "password",
+          "required": false,
+          "placeholder": "ghp_… (optional)"
+        },
+        {
+          "name": "timeZone",
+          "title": "Time Zone",
+          "description": "IANA time zone the calendar and the weekly rhythm are read in, such as Europe/Rome. Empty: this Mac's.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Europe/Rome"
+        }
+      ]
+    },
+    {
       "name": "glaze",
       "title": "Glaze",
       "description": "Browse your Glaze projects, public and team app stores and installed apps, and draft new apps or changes with Raycast AI to send in Glaze.",
@@ -114181,7 +114705,7 @@
         "macOS",
         "Windows"
       ],
-      "version": "1.0.2",
+      "version": "1.1.0",
       "storeUrl": "https://www.raycast.com/aic/google-contacts",
       "source": {
         "type": "github-monorepo",
@@ -114246,6 +114770,24 @@
             {
               "title": "Grid",
               "value": "grid"
+            }
+          ]
+        },
+        {
+          "name": "sortBy",
+          "title": "Sort Contacts By",
+          "type": "dropdown",
+          "required": false,
+          "default": "first",
+          "description": "Choose how contacts are sorted when Search Contacts opens.",
+          "data": [
+            {
+              "title": "First Name",
+              "value": "first"
+            },
+            {
+              "title": "Last Name",
+              "value": "last"
             }
           ]
         }
@@ -135704,63 +136246,6 @@
           "required": true
         }
       ]
-    },
-    {
-      "name": "inoh",
-      "title": "Inoh",
-      "description": "Look up English words, including selected text or a screenshot, and save them as vocabulary cards in your Inoh deck.",
-      "icon": "extension-icon.png",
-      "author": "tai",
-      "contributors": [],
-      "categories": [
-        "Productivity"
-      ],
-      "license": "MIT",
-      "platforms": [
-        "macOS"
-      ],
-      "storeUrl": "https://www.raycast.com/tai/inoh",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/inoh",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "add-card",
-          "title": "Search Word",
-          "description": "Search and add vocabulary cards to your Inoh deck",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "generate",
-          "title": "Generate",
-          "description": "Write down words the dictionary doesn't have and turn them into Inoh cards",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "search-selected-word",
-          "title": "Search Selected Word",
-          "description": "Look up the selected word in Inoh dictionary",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "search-screenshot-word",
-          "title": "Search Word from Screenshot",
-          "description": "Capture a screen region and look up the text in it in Inoh",
-          "mode": "no-view",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": []
     },
     {
       "name": "inoreader",
@@ -190648,8 +191133,8 @@
     {
       "name": "notaday",
       "title": "Notaday",
-      "description": "Search and edit open Notaday tasks and routines, create new entries, and manage tags and channels.",
-      "icon": "extension-icon.png",
+      "description": "Search and edit open Notaday tasks and routines, create new entries, and manage Spaces, tags and channels.",
+      "icon": "notaday-icon.png",
       "author": "alexander_sattler",
       "contributors": [],
       "categories": [
@@ -190674,16 +191159,16 @@
           "description": "Search current open Notaday entries",
           "mode": "view",
           "keywords": [],
-          "icon": "extension-icon.png",
+          "icon": "notaday-icon.png",
           "preferences": []
         },
         {
           "name": "create-entry",
           "title": "Create Entry",
-          "description": "Create a new Notaday task or routine",
+          "description": "Create a new Notaday task or routine, also in a shared Space",
           "mode": "view",
           "keywords": [],
-          "icon": "extension-icon.png",
+          "icon": "notaday-icon.png",
           "preferences": []
         },
         {
@@ -190692,7 +191177,16 @@
           "description": "Create, edit, and delete Notaday tags",
           "mode": "view",
           "keywords": [],
-          "icon": "extension-icon.png",
+          "icon": "notaday-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "manage-spaces",
+          "title": "Manage Spaces",
+          "description": "Create, edit, and share Notaday Spaces",
+          "mode": "view",
+          "keywords": [],
+          "icon": "notaday-icon.png",
           "preferences": []
         },
         {
@@ -190701,7 +191195,7 @@
           "description": "Create, edit, and delete Notaday channels",
           "mode": "view",
           "keywords": [],
-          "icon": "extension-icon.png",
+          "icon": "notaday-icon.png",
           "preferences": []
         }
       ],
@@ -226952,6 +227446,122 @@
       ]
     },
     {
+      "name": "proxy-manager",
+      "title": "Proxy Manager",
+      "description": "Toggle routing, manage targets and set per-app rules in Proxy Manager. Requires the Proxy Manager app installed and running.",
+      "icon": "extension-icon.png",
+      "author": "chaim-chv",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chaim-chv/proxy-manager",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/proxy-manager",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "index",
+          "title": "Proxy Manager",
+          "description": "See the routing state, the app and the site in front of you, and manage the target list.",
+          "mode": "view",
+          "keywords": [
+            "status",
+            "tunnel",
+            "targets",
+            "route",
+            "on",
+            "off"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-routing",
+          "title": "Toggle Routing",
+          "description": "Flips routing and reports the result in a HUD. Built for a hotkey.",
+          "mode": "no-view",
+          "keywords": [
+            "proxy",
+            "tunnel",
+            "enable",
+            "disable",
+            "switch"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "add-target",
+          "title": "Add Target",
+          "description": "Route a host or wildcard through the tunnel. Prefills the tab you are on.",
+          "mode": "view",
+          "keywords": [
+            "host",
+            "domain",
+            "allow",
+            "allowlist",
+            "whitelist"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "explain-host",
+          "title": "Explain Host Routing",
+          "description": "Show why a host goes through the tunnel or direct — the tab you are on, or one you name.",
+          "mode": "view",
+          "keywords": [
+            "explain",
+            "why",
+            "match",
+            "decision",
+            "debug"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "app-routing",
+          "title": "App Routing",
+          "description": "Per-app rules: send an app through the tunnel, its targets, or direct. Starts with the app you are in.",
+          "mode": "view",
+          "keywords": [
+            "apps",
+            "per-app",
+            "rules",
+            "bundle",
+            "exceptions"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "appPath",
+          "title": "Proxy Manager App",
+          "description": "The app to launch when Proxy Manager is not running.",
+          "type": "textfield",
+          "required": false,
+          "default": "/Applications/ProxyManager.app",
+          "placeholder": "/Applications/ProxyManager.app"
+        },
+        {
+          "name": "supportDirectory",
+          "title": "Support Folder",
+          "description": "Folder that holds control.sock and control.token. Only change it if you moved Proxy Manager's data.",
+          "type": "textfield",
+          "required": false,
+          "default": "~/Library/Application Support/ProxyManager",
+          "placeholder": "~/Library/Application Support/ProxyManager"
+        }
+      ]
+    },
+    {
       "name": "proxyman",
       "title": "Proxyman",
       "description": "Control Proxyman on your Mac: toggle system proxy, breakpoints, Map Local, scripting and more, and set up Chrome, Firefox or Terminal to use it.",
@@ -248243,7 +248853,7 @@
     {
       "name": "resend",
       "title": "Resend",
-      "description": "Manage Resend email: send and view emails, read received emails, manage contacts and segments, add and verify domains, and manage API keys.",
+      "description": "Send and view Resend email, read and reply from inboxes, manage contacts, segments, domains, and API keys, and check usage.",
       "icon": "resend-extension_icon.png",
       "author": "xmok",
       "contributors": [
@@ -248251,7 +248861,8 @@
         "peduarte",
         "pernielsentikaer",
         "0xdhrv",
-        "alexi.build"
+        "alexi.build",
+        "jopcmelo"
       ],
       "categories": [
         "Communication",
@@ -248302,6 +248913,15 @@
           "title": "Received Emails",
           "subtitle": "Resend",
           "description": "Read inbound email and download its attachments",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "inboxes",
+          "title": "Inboxes",
+          "subtitle": "Resend",
+          "description": "Read, search, triage, and reply to threads in your Resend inboxes",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -254557,14 +255177,14 @@
           "required": false,
           "title": "Latency",
           "default": "auto",
-          "description": "Google Cast mirroring only. Auto adjusts the device buffer while you cast: it rises when Wi-Fi drops packets and falls again once the connection is clean.",
+          "description": "Google Cast mirroring only: how long the device buffers video. Auto adjusts the buffer while you cast: it rises when Wi-Fi drops packets and falls again once the connection is clean.",
           "data": [
             {
               "title": "Auto (adjusts to your network)",
               "value": "auto"
             },
             {
-              "title": "Lowest (~0.1 s, 60 fps) – strong Wi-Fi or wired",
+              "title": "Lowest (~0.1 s) – strong Wi-Fi or wired",
               "value": "lowest"
             },
             {
@@ -254576,6 +255196,33 @@
               "value": "smooth"
             }
           ]
+        },
+        {
+          "name": "frameRate",
+          "type": "dropdown",
+          "required": false,
+          "title": "Frame Rate",
+          "default": "60",
+          "description": "Google Cast mirroring only. The device may lower it if it can't show 60 fps.",
+          "data": [
+            {
+              "title": "60 fps (smoothest)",
+              "value": "60"
+            },
+            {
+              "title": "30 fps (less bandwidth)",
+              "value": "30"
+            }
+          ]
+        },
+        {
+          "name": "castAudio",
+          "type": "checkbox",
+          "required": false,
+          "title": "Audio",
+          "label": "Cast your Mac's sound",
+          "default": true,
+          "description": "Google Cast mirroring only: send system audio to the device along with the screen. The sound plays on the device instead of the Mac (macOS 14.2 or later), and the Mac's volume and mute control the device's volume."
         },
         {
           "name": "ffmpegPath",
@@ -256299,6 +256946,201 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "search-browser",
+      "title": "Search Browser",
+      "description": "Search open tabs, pinned tabs, bookmarks, and browsing history in Search Browser, open URLs, new windows, and private tabs.",
+      "icon": "command-icon.png",
+      "author": "eike_stang",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/eike_stang/search-browser",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/search-browser",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search All",
+          "subtitle": "Search Browser",
+          "description": "Search open tabs, pinned tabs, bookmarks, and browsing history in Search Browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "Search Browser",
+          "description": "Browse and search open, pinned, and iCloud tabs in Search Browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-bookmarks",
+          "title": "Search Bookmarks",
+          "subtitle": "Search Browser",
+          "description": "Search your saved bookmarks in Search Browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-history",
+          "title": "Search History",
+          "subtitle": "Search Browser",
+          "description": "Search your browsing history in Search Browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-url",
+          "title": "Open URL",
+          "subtitle": "Search Browser",
+          "description": "Open a URL or web search in Search Browser. Uses a clipboard URL if no argument is given.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-tab",
+          "title": "New Tab",
+          "subtitle": "Search Browser",
+          "description": "Open a new tab in Search Browser, optionally with a URL or search query",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-window",
+          "title": "New Window",
+          "subtitle": "Search Browser",
+          "description": "Create a new Search Browser window",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-private-tab",
+          "title": "New Private Tab",
+          "subtitle": "Search Browser",
+          "description": "Open a new private tab in Search Browser",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-current-tab",
+          "title": "Copy Current Tab URL",
+          "subtitle": "Search Browser",
+          "description": "Copy the URL of the active tab in Search Browser",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "reopen-closed-tab",
+          "title": "Reopen Closed Tab",
+          "subtitle": "Search Browser",
+          "description": "Reopen the most recently closed tab in Search Browser",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "searchEngine",
+          "type": "dropdown",
+          "title": "Search Engine",
+          "description": "Search engine used when searching the web from Search Browser commands.",
+          "required": false,
+          "default": "browser",
+          "data": [
+            {
+              "title": "Search Browser Default",
+              "value": "browser"
+            },
+            {
+              "title": "Google",
+              "value": "google"
+            },
+            {
+              "title": "DuckDuckGo",
+              "value": "duckduckgo"
+            },
+            {
+              "title": "Kagi",
+              "value": "kagi"
+            },
+            {
+              "title": "Brave Search",
+              "value": "brave"
+            },
+            {
+              "title": "Startpage",
+              "value": "startpage"
+            },
+            {
+              "title": "Qwant",
+              "value": "qwant"
+            },
+            {
+              "title": "Bing",
+              "value": "bing"
+            },
+            {
+              "title": "Ecosia",
+              "value": "ecosia"
+            },
+            {
+              "title": "Perplexity",
+              "value": "perplexity"
+            }
+          ]
+        },
+        {
+          "name": "includeRemoteTabs",
+          "type": "checkbox",
+          "title": "iCloud Tabs",
+          "label": "Include iCloud tabs from other devices",
+          "description": "Show tabs synced via iCloud from your other devices in Search Tabs and Search All.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "includePinnedTabs",
+          "type": "checkbox",
+          "title": "Pinned Tabs",
+          "label": "Include pinned tabs",
+          "description": "Include pinned tabs in Search Tabs and Search All.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "fetchRemoteFavicons",
+          "type": "checkbox",
+          "title": "Online Favicons",
+          "label": "Fetch missing favicons online",
+          "description": "When disabled, only Search Browser's local cached favicons are used so hostnames are never sent to external favicon services.",
+          "required": false,
+          "default": false
+        }
+      ]
     },
     {
       "name": "chatwork-search",
@@ -271196,6 +272038,14 @@
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "stop-playback",
+          "title": "Stop SomaFM Playback",
+          "description": "Stop the SomaFM station playing in the background in VLC",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -277589,7 +278439,8 @@
         "ridemountainpig",
         "clemenzi",
         "0xdhrv",
-        "stefanbd"
+        "stefanbd",
+        "vedant_mahajan"
       ],
       "categories": [
         "Media",
@@ -278062,7 +278913,7 @@
           "name": "findLyrics",
           "title": "Find Lyrics",
           "subtitle": "Spotify",
-          "description": "Find and display lyrics for the currently playing song.",
+          "description": "Find and display time-synced or plain lyrics for the currently playing song, with lyric-line seeking and playback controls.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -282091,7 +282942,7 @@
           "description": "Main currency for totals",
           "type": "dropdown",
           "required": false,
-          "default": "INR",
+          "default": "USD",
           "data": [
             {
               "title": "🇮🇳 Indian Rupee (INR)",
@@ -294090,7 +294941,7 @@
     {
       "name": "textarray",
       "title": "TextArray",
-      "description": "Run 650+ local text tools on selected text or the clipboard: change case, encode and decode, clean, format, ciphers and more.",
+      "description": "Transform selected text or clipboard content locally with tools for case changes, encoding, cleaning, formatting and ciphers.",
       "icon": "icon.png",
       "author": "apptiary_com",
       "contributors": [],
@@ -294119,9 +294970,83 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "run-chain",
+          "title": "Run TextArray Chain",
+          "subtitle": "TextArray",
+          "description": "Build chains of tools, such as trim, sort, dedupe, and run them on the selected text or clipboard.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "transform-selection",
+          "title": "Transform Selection",
+          "subtitle": "TextArray",
+          "description": "Run one tool or chain on the selected text without opening a window. Fill the argument from a Quicklink to give any tool its own hotkey.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "defaultTool",
+              "type": "textfield",
+              "required": false,
+              "title": "Default Tool",
+              "description": "Tool slug, tool name or chain name used when no argument is given.",
+              "placeholder": "trim-lines"
+            }
+          ]
+        },
+        {
+          "name": "generate-uuid",
+          "title": "Generate UUID",
+          "subtitle": "TextArray",
+          "description": "Generate a UUID and paste or copy it in one step.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-password",
+          "title": "Generate Password",
+          "subtitle": "TextArray",
+          "description": "Generate a password and paste or copy it in one step. Set the length and character sets in Run TextArray Tool, Set Options.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-lorem",
+          "title": "Generate Lorem Ipsum",
+          "subtitle": "TextArray",
+          "description": "Generate placeholder text and paste or copy it in one step.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "outputAction",
+          "type": "dropdown",
+          "required": false,
+          "title": "No-Window Commands",
+          "label": "Deliver the result by",
+          "description": "What Transform Selection and the generators do with the result.",
+          "default": "paste",
+          "data": [
+            {
+              "title": "Pasting it into the frontmost app",
+              "value": "paste"
+            },
+            {
+              "title": "Copying it to the clipboard",
+              "value": "copy"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "textexpander-to-raycast",
@@ -294714,7 +295639,7 @@
           "name": "fast-download",
           "title": "Fast Download",
           "subtitle": "The Downloader",
-          "description": "Paste a URL and download it instantly using your saved defaults — no form.",
+          "description": "Download a URL instantly using your saved defaults — no form. Without a URL, it takes the link in your clipboard, or the browser tab you're on.",
           "mode": "no-view",
           "keywords": [
             "quick",
@@ -294733,6 +295658,20 @@
             "recent",
             "downloads",
             "library"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "doctor",
+          "title": "Check Tools",
+          "subtitle": "The Downloader",
+          "description": "See which tools The Downloader found, their versions and paths, test a link, and copy diagnostics for a bug report.",
+          "mode": "view",
+          "keywords": [
+            "doctor",
+            "diagnostics",
+            "troubleshoot",
+            "versions"
           ],
           "preferences": []
         },
@@ -294800,6 +295739,10 @@
                 {
                   "title": "Claude Haiku 5.5",
                   "value": "anthropic-claude-haiku-5-5"
+                },
+                {
+                  "title": "GPT-6.2 Sol",
+                  "value": "openai-gpt-6.2-sol"
                 },
                 {
                   "title": "GPT-6.1 Sol",
@@ -295110,7 +296053,7 @@
         {
           "name": "audioFormat",
           "title": "Video: Audio Format",
-          "description": "Default audio format when Media Type is Audio Only.",
+          "description": "Default audio format when Media Type is Audio Only. FLAC and WAV are for editing: bigger files, never better sound than the site's own audio.",
           "type": "dropdown",
           "default": "mp3",
           "required": false,
@@ -295126,13 +296069,65 @@
             {
               "title": "Opus",
               "value": "opus"
+            },
+            {
+              "title": "FLAC",
+              "value": "flac"
+            },
+            {
+              "title": "WAV",
+              "value": "wav"
             }
           ]
         },
         {
+          "name": "videoEmbedMetadata",
+          "title": "Video: Metadata",
+          "label": "Embed Metadata and Cover",
+          "description": "Write the title, channel, date and chapters into downloaded video and audio files, with the thumbnail as cover art (MP3, M4A, Opus, FLAC, MP4, MKV).",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "videoSponsorBlock",
+          "title": "Video: SponsorBlock",
+          "description": "Cut these parts out of YouTube downloads, using SponsorBlock's community data. yt-dlp asks sponsor.ajay.app about the video. The Download form can change it for one download.",
+          "type": "dropdown",
+          "default": "none",
+          "required": false,
+          "data": [
+            {
+              "title": "Keep Everything",
+              "value": "none"
+            },
+            {
+              "title": "Remove Sponsors",
+              "value": "sponsor"
+            },
+            {
+              "title": "Remove Sponsors and Self-Promotion",
+              "value": "promo"
+            },
+            {
+              "title": "Remove Sponsors, Self-Promotion, Intros and Outros",
+              "value": "extras"
+            }
+          ]
+        },
+        {
+          "name": "videoCookies",
+          "title": "Video: Browser Cookies",
+          "label": "Use Cookies from Browser for Videos",
+          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for age-restricted, private or members-only videos. Off by default: a site can limit an account that downloads a lot.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
           "name": "cookiesFromBrowser",
-          "title": "Gallery: Cookies from Browser",
-          "description": "Use this browser's logins for Instagram, Reddit and other sites that need one (Download and Chat).",
+          "title": "Cookies from Browser",
+          "description": "Use this browser's logins for Instagram, Reddit and other sites that need one (Download and Chat) — and for videos too when Video: Browser Cookies is on.",
           "type": "dropdown",
           "default": "",
           "required": false,
@@ -295197,8 +296192,8 @@
         },
         {
           "name": "cookiesFromBrowserCustom",
-          "title": "Gallery: Custom Browser Spec",
-          "description": "Only for Custom: a gallery-dl browser spec, e.g. `firefox:/path/to/profile` or `chromium:C:\\…\\Default`.",
+          "title": "Custom Browser Spec",
+          "description": "Only for Custom: a gallery-dl / yt-dlp browser spec, e.g. `firefox:/path/to/profile`, `chromium:C:\\…\\Default`, or `firefox::Work` for a Firefox container.",
           "placeholder": "firefox:/path/to/profile",
           "type": "textfield",
           "default": "",
@@ -295260,7 +296255,7 @@
         {
           "name": "webpageSaveMode",
           "title": "Webpage: Save Mode",
-          "description": "Default for saved webpages. Complete embeds everything; Lightweight strips JavaScript.",
+          "description": "Default for saved webpages. Complete embeds everything; Lightweight strips JavaScript; Markdown keeps the article's text, links and images as a .md file (no monolith needed).",
           "type": "dropdown",
           "default": "complete",
           "required": false,
@@ -295272,8 +296267,37 @@
             {
               "title": "Lightweight (no JavaScript)",
               "value": "lightweight"
+            },
+            {
+              "title": "Markdown (Article Text)",
+              "value": "markdown"
             }
           ]
+        },
+        {
+          "name": "markdownImages",
+          "title": "Webpage: Markdown Images",
+          "label": "Save images next to the file",
+          "description": "When a webpage is saved as Markdown, download its images into an assets folder beside the .md file, so the note works offline. Off: images stay links to the web.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "webpageLinkedFiles",
+          "title": "Webpage: Linked Files",
+          "label": "Also download the files a page links to",
+          "description": "When a webpage is saved, also download the files it links to on its own site (PDFs, slides, archives, data, media) into an assets folder beside it. The Download form lists them to choose from; Fast Download takes all of them.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "markdownFolder",
+          "title": "Webpage: Markdown Folder",
+          "description": "Where webpages saved as Markdown go, such as a folder in your Obsidian vault. Empty: the Download Folder.",
+          "type": "directory",
+          "required": false
         },
         {
           "name": "networkIdleTimeoutSec",
@@ -296549,7 +297573,7 @@
     {
       "name": "thesvg",
       "title": "TheSVG",
-      "description": "Search, preview and copy 7,400+ brand SVG icons and logos from thesvg.org, or download them.",
+      "description": "Search, preview and copy brand logos, country flags and UI icons from thesvg.org as SVG, JSX, HTML or URLs.",
       "icon": "extension-icon.png",
       "author": "thegdsks",
       "contributors": [
@@ -296576,7 +297600,7 @@
           "name": "search-icons",
           "title": "Search Brand Icons",
           "subtitle": "theSVG",
-          "description": "Search 7,400+ brand SVG icons. Copy SVG, download, or open in browser.",
+          "description": "Search brand SVG icons. Copy SVG, download, or open in browser.",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -296619,6 +297643,62 @@
           ]
         },
         {
+          "name": "search-flags",
+          "title": "Search Flags",
+          "subtitle": "theSVG",
+          "description": "Search 260+ country flag SVGs by name, ISO code or emoji. Copy SVG, JSX, img tag, data URI or URL.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "primaryAction",
+              "title": "Primary Action",
+              "description": "The action Enter runs on an icon",
+              "type": "dropdown",
+              "required": false,
+              "default": "copySvg",
+              "data": [
+                {
+                  "title": "Copy SVG",
+                  "value": "copySvg"
+                },
+                {
+                  "title": "Show Details",
+                  "value": "showDetails"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "search-ui-icons",
+          "title": "Search UI Icons",
+          "subtitle": "theSVG",
+          "description": "Search 1,100+ UI icons in 7 looks. Copy SVG, JSX, img tag, data URI or URL.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "primaryAction",
+              "title": "Primary Action",
+              "description": "The action Enter runs on an icon",
+              "type": "dropdown",
+              "required": false,
+              "default": "copySvg",
+              "data": [
+                {
+                  "title": "Copy SVG",
+                  "value": "copySvg"
+                },
+                {
+                  "title": "Show Details",
+                  "value": "showDetails"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "copy-icon",
           "title": "Copy Brand Icon",
           "subtitle": "theSVG",
@@ -296654,6 +297734,13 @@
               "value": "dark"
             }
           ]
+        },
+        {
+          "name": "saveFolder",
+          "title": "Save Folder",
+          "description": "Folder used by Save SVG to Chosen Folder. Leave empty to use Downloads.",
+          "type": "directory",
+          "required": false
         }
       ]
     },
@@ -309218,6 +310305,48 @@
       "preferences": []
     },
     {
+      "name": "tuck",
+      "title": "Tuck",
+      "description": "Tuck a thought into your encrypted second brain with tags, people, and brains picked as you type, using the Tuck Mac app and a Tuck account.",
+      "icon": "icon.png",
+      "author": "coderhoades",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/coderhoades/tuck",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/tuck",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "tuck",
+          "title": "Tuck",
+          "description": "Tuck a thought with #tags, @people, and /brains",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "pairLink",
+          "title": "Pair Link",
+          "description": "Paste the tuck://pair link from the Tuck menu bar (Copy pair link)",
+          "type": "password",
+          "required": true,
+          "placeholder": "tuck://pair?port=47221&token=…"
+        }
+      ]
+    },
+    {
       "name": "tududi",
       "title": "Tududi",
       "description": "Browse and create tasks and notes in your self-hosted Tududi instance, and focus on today's planned tasks.",
@@ -313383,6 +314512,158 @@
           "title": "Decimals",
           "description": "Number of decimal places to display in converted amounts.",
           "default": "4"
+        }
+      ]
+    },
+    {
+      "name": "unit-cas",
+      "title": "Unit CAS",
+      "description": "Calculate with units, convert measurements, and solve equations using LaTeX or TI-Nspire syntax.",
+      "icon": "icon.png",
+      "author": "nosefa",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/nosefa/unit-cas",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/unit-cas",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "calculate",
+          "title": "Calculate",
+          "description": "Evaluate expressions with units, conversions and solve() — paste LaTeX or TI-Nspire text",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "units",
+          "title": "Browse Units",
+          "description": "Browse the TI-Nspire units and physical constants",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "calcMode",
+          "title": "Calculation Mode",
+          "description": "Auto keeps integers and fractions exact unless a decimal is entered (like the Nspire's Auto mode)",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Auto",
+              "value": "auto"
+            },
+            {
+              "title": "Exact",
+              "value": "exact"
+            },
+            {
+              "title": "Approximate",
+              "value": "approx"
+            }
+          ]
+        },
+        {
+          "name": "angleMode",
+          "title": "Angle Mode",
+          "description": "Default unit for angles without an explicit angle unit. Switch it from the search bar dropdown or with ⌘⇧A while calculating.",
+          "type": "dropdown",
+          "required": false,
+          "default": "rad",
+          "data": [
+            {
+              "title": "Radian",
+              "value": "rad"
+            },
+            {
+              "title": "Degree",
+              "value": "deg"
+            },
+            {
+              "title": "Gradian",
+              "value": "grad"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "title": "Display Digits",
+          "description": "Significant digits for decimal results",
+          "type": "dropdown",
+          "required": false,
+          "default": "6",
+          "data": [
+            {
+              "title": "Float 4",
+              "value": "4"
+            },
+            {
+              "title": "Float 6",
+              "value": "6"
+            },
+            {
+              "title": "Float 8",
+              "value": "8"
+            },
+            {
+              "title": "Float 10",
+              "value": "10"
+            },
+            {
+              "title": "Float 12",
+              "value": "12"
+            }
+          ]
+        },
+        {
+          "name": "primaryCopy",
+          "title": "Primary Copy Format",
+          "description": "Format copied when pressing Enter",
+          "type": "dropdown",
+          "required": false,
+          "default": "latex",
+          "data": [
+            {
+              "title": "LaTeX",
+              "value": "latex"
+            },
+            {
+              "title": "TI-Nspire",
+              "value": "nspire"
+            }
+          ]
+        },
+        {
+          "name": "nspireAscii",
+          "title": "TI-Nspire Export",
+          "label": "Use ASCII operators (@>, sqrt, <=) instead of ►, √, ≤",
+          "description": "Plain ASCII is easier to type into the Nspire computer software by hand",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "renderMath",
+          "title": "Math Preview",
+          "label": "Render LaTeX in the detail pane",
+          "description": "Typesets the input and result locally with MathJax",
+          "type": "checkbox",
+          "required": false,
+          "default": true
         }
       ]
     },
@@ -326656,6 +327937,115 @@
           ],
           "default": "raycast",
           "required": false
+        }
+      ]
+    },
+    {
+      "name": "wimsta",
+      "title": "WIMSTA Body Calculators",
+      "description": "Calculate BMI, body fat, TDEE, ideal weight, protein, water intake and max heart rate as ranges across published formulas.",
+      "icon": "extension-icon.png",
+      "author": "wimsta",
+      "contributors": [],
+      "categories": [
+        "Data",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/wimsta/wimsta",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/wimsta",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "bmi",
+          "title": "BMI Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Body Mass Index as a range: classic Quetelet and Trefethen's new BMI, with the WHO band.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "body-fat",
+          "title": "Body Fat Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Body-fat percentage across every validated formula your measurements allow (US Navy, Deurenberg, CUN-BAE, RFM).",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "tdee",
+          "title": "TDEE Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Daily calorie burn (TDEE) and BMR from Mifflin-St Jeor, Harris-Benedict and WHO/FAO.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ideal-weight",
+          "title": "Ideal Weight Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Ideal body weight from seven published formulas (Devine, Robinson, Miller, Peterson and more) next to the healthy-BMI range.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "protein",
+          "title": "Protein Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Daily protein in grams: RDA, general and preservation bands, optionally from lean mass.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "water",
+          "title": "Water Intake Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Daily water intake from EFSA, IOM/FNB, WHO and sports-medicine guidance.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "max-heart-rate",
+          "title": "Max Heart Rate Calculator",
+          "subtitle": "WIMSTA",
+          "description": "Maximum heart rate from nine formulas (Tanaka, Gulati, Fox, Nes and more) with training zones.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "units",
+          "title": "Units",
+          "description": "Units for the input fields",
+          "type": "dropdown",
+          "required": false,
+          "default": "metric",
+          "data": [
+            {
+              "title": "Metric (kg, cm)",
+              "value": "metric"
+            },
+            {
+              "title": "Imperial (lb, in)",
+              "value": "imperial"
+            }
+          ]
         }
       ]
     },
