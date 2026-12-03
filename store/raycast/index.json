@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T15:07:14.369Z",
+  "generatedAt": "2026-12-03T19:32:32.736Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "3176d2a969a40b22a5095de8908f2a18fddc40f4"
+    "commit": "06e29f36c86699054c3abf28f99e8c50a90ca68f"
   },
-  "count": 3708,
+  "count": 3730,
   "extensions": [
     {
       "name": "0x0",
@@ -1258,6 +1258,7 @@
         {
           "name": "search-projects",
           "title": "Search Projects",
+          "subtitle": "Ableton Live",
           "description": "Search, play, and organize your Ableton Live projects and collections",
           "mode": "view",
           "keywords": [
@@ -1277,6 +1278,7 @@
         {
           "name": "search-bounces",
           "title": "Search Bounces",
+          "subtitle": "Ableton Live",
           "description": "Search the bounces of all your projects",
           "mode": "view",
           "keywords": [],
@@ -1285,6 +1287,7 @@
         {
           "name": "manage-categories",
           "title": "Manage Tags",
+          "subtitle": "Ableton Live",
           "description": "Create and manage Stages, Genres, and Track Roles",
           "mode": "view",
           "keywords": [
@@ -1301,6 +1304,7 @@
         {
           "name": "export-data",
           "title": "Export Data",
+          "subtitle": "Ableton Live",
           "description": "Save your tags, collections and other extension data to a file",
           "mode": "view",
           "keywords": [
@@ -1315,6 +1319,7 @@
         {
           "name": "import-data",
           "title": "Import Data",
+          "subtitle": "Ableton Live",
           "description": "Restore extension data from an exported file",
           "mode": "view",
           "keywords": [
@@ -2621,13 +2626,14 @@
     {
       "name": "ado-search",
       "title": "Azure DevOps Repositories Search",
-      "description": "Search Azure DevOps repositories, pipelines, pull requests, PBIs and work items, and see open pull requests in the menu bar.",
+      "description": "Search Azure DevOps repositories, pipelines and pull requests, manage your work items and sprints, and create work items.",
       "icon": "Azure-DevOps.png",
       "author": "willem_van_lent",
       "contributors": [
         "fschaal",
         "Olivier-OG",
-        "stoumann"
+        "stoumann",
+        "alejandro_pascuale"
       ],
       "categories": [
         "Developer Tools",
@@ -2662,6 +2668,124 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "sprint-work-items",
+          "title": "Azure DevOps Sprint Work Items",
+          "subtitle": "Azure DevOps",
+          "description": "Browse the work items of a sprint as the sprint backlog shows them, grouped by User Story or state, and comment, log hours or move them to another sprint",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-work-items",
+          "title": "Azure DevOps Search Work Items",
+          "subtitle": "Azure DevOps",
+          "description": "Find any work item of the project by number or by words in its title or description",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-work-item",
+          "title": "Azure DevOps Create Work Item",
+          "subtitle": "Azure DevOps",
+          "description": "Create a work item of any type, optionally planned in a sprint, under a parent and with an estimate",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "defaultProject",
+              "title": "Default Project",
+              "description": "Project for new work items. When set, the form doesn't ask for it.",
+              "type": "textfield",
+              "required": false,
+              "placeholder": "Ask in the form"
+            },
+            {
+              "name": "defaultType",
+              "title": "Default Type",
+              "description": "Work item type, e.g. Task. When set (and the project has it), the form doesn't ask for it.",
+              "type": "textfield",
+              "required": false,
+              "placeholder": "Ask in the form"
+            },
+            {
+              "name": "defaultArea",
+              "title": "Default Area",
+              "description": "Area path for new work items, as shown in Azure DevOps, e.g. MyProject\\MyTeam. Used when it belongs to the item's project. Leave empty to use the project's default area.",
+              "type": "textfield",
+              "required": false,
+              "placeholder": "Not set (project default area)"
+            },
+            {
+              "name": "defaultSprint",
+              "title": "Default Sprint",
+              "description": "Sprint for new work items of the project set in the extension preferences. Any option other than 'Ask in the form' hides the field.",
+              "type": "dropdown",
+              "required": false,
+              "default": "ask",
+              "data": [
+                {
+                  "title": "Ask in the form",
+                  "value": "ask"
+                },
+                {
+                  "title": "Current sprint",
+                  "value": "current"
+                },
+                {
+                  "title": "No sprint (project default)",
+                  "value": "none"
+                }
+              ]
+            },
+            {
+              "name": "defaultAssignee",
+              "title": "Default Assignee",
+              "description": "Who new work items are assigned to. Any option other than 'Ask in the form' hides the field.",
+              "type": "dropdown",
+              "required": false,
+              "default": "ask",
+              "data": [
+                {
+                  "title": "Ask in the form",
+                  "value": "ask"
+                },
+                {
+                  "title": "Me",
+                  "value": "me"
+                },
+                {
+                  "title": "Unassigned",
+                  "value": "unassigned"
+                }
+              ]
+            },
+            {
+              "name": "defaultCreateBranch",
+              "title": "Create Branch",
+              "description": "Whether to create a branch after the work item. Any option other than 'Ask in the form' hides the checkbox.",
+              "type": "dropdown",
+              "required": false,
+              "default": "ask",
+              "data": [
+                {
+                  "title": "Ask in the form",
+                  "value": "ask"
+                },
+                {
+                  "title": "Always",
+                  "value": "always"
+                },
+                {
+                  "title": "Never",
+                  "value": "never"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "search-ado-pipelines",
@@ -2731,6 +2855,22 @@
           "placeholder": "example@test.com",
           "required": true,
           "title": "Azure DevOps Email",
+          "type": "textfield"
+        },
+        {
+          "description": "Team whose sprints the Sprint Work Items command shows (Project Settings → Teams). Leave empty to use the project's default team.",
+          "name": "team",
+          "placeholder": "Default team",
+          "required": false,
+          "title": "Team",
+          "type": "textfield"
+        },
+        {
+          "description": "Reference name of a custom field where your team keeps the estimate in hours, e.g. Custom.EstimatedWork. When set (and the type has it), it is used instead of Original Estimate in Sprint Work Items and the work item form. Leave empty to use Original Estimate.",
+          "name": "customEstimateField",
+          "placeholder": "Not set (uses Original Estimate)",
+          "required": false,
+          "title": "Custom Estimate Field",
           "type": "textfield"
         }
       ]
@@ -4430,6 +4570,22 @@
           "type": "password",
           "title": "MinimaxCN API Token (Optional)",
           "description": "Optional fallback token. Usually auto-detected from MINIMAX_CN_API_KEY environment variable (set in ~/.zshrc, ~/.bashrc, etc.).",
+          "required": false
+        },
+        {
+          "name": "showMistral",
+          "type": "checkbox",
+          "label": "Show Mistral",
+          "description": "Show Mistral subscription usage",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "mistralVibeApiKey",
+          "type": "password",
+          "title": "Mistral Vibe API Key",
+          "placeholder": "Paste your Vibe CLI key",
+          "description": "Create a Vibe CLI key at https://chat.mistral.ai/code/extensions and paste it here.",
           "required": false
         },
         {
@@ -30692,6 +30848,68 @@
       ]
     },
     {
+      "name": "boxd",
+      "title": "Boxd",
+      "description": "Manage boxd machines, right at your fingertips.",
+      "icon": "extension-icon.png",
+      "author": "NabhagMotivaras",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/NabhagMotivaras/boxd",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/boxd",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "list-machines",
+          "title": "List Machines",
+          "subtitle": "boxd",
+          "description": "Browse, access, and manage your boxd machines.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-machine",
+          "title": "Create Machine",
+          "subtitle": "boxd",
+          "description": "Create a boxd machine.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": true,
+          "title": "API Key",
+          "description": "Your boxd API key.",
+          "placeholder": "bxd_..."
+        },
+        {
+          "name": "apiBaseUrl",
+          "type": "textfield",
+          "required": true,
+          "default": "https://boxd.sh:9443",
+          "title": "API Base URL",
+          "description": "The base URL for the boxd API.",
+          "placeholder": "https://boxd.sh:9443"
+        }
+      ]
+    },
+    {
       "name": "braid",
       "title": "Braid Design System",
       "description": "Search the Braid Design System docs, components and icons, and open them.",
@@ -42802,6 +43020,152 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "choco",
+      "title": "Chocolatey",
+      "description": "Search, install, upgrade, and export Chocolatey packages and manage sources on Windows using the required Chocolatey CLI.",
+      "icon": "icon.png",
+      "author": "user_fb2826b29bbab02dfe18",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/user_fb2826b29bbab02dfe18/choco",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/choco",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Packages",
+          "subtitle": "Chocolatey",
+          "description": "Search Chocolatey packages and install them",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "installed",
+          "title": "Show Installed",
+          "subtitle": "Chocolatey",
+          "description": "List installed and pinned Chocolatey packages",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upgrades",
+          "title": "Show Upgrades",
+          "subtitle": "Chocolatey",
+          "description": "Review outdated Chocolatey packages and upgrade them",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upgrade-all",
+          "title": "Upgrade All Packages",
+          "subtitle": "Chocolatey",
+          "description": "Upgrade all non-pinned Chocolatey packages",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sources",
+          "title": "Manage Sources",
+          "subtitle": "Chocolatey",
+          "description": "Add, enable, disable, and remove Chocolatey package sources",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "export",
+          "title": "Export Packages",
+          "subtitle": "Chocolatey",
+          "description": "Export installed Chocolatey packages to packages.config XML",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "chocoPath",
+          "type": "file",
+          "required": false,
+          "title": "Chocolatey Executable Path",
+          "description": "Custom path to choco.exe. Leave empty to auto-detect via ChocolateyInstall or PATH."
+        },
+        {
+          "name": "elevationMethod",
+          "type": "dropdown",
+          "required": false,
+          "default": "uac",
+          "title": "Elevation Method",
+          "description": "How administrative Chocolatey commands (install, upgrade, uninstall, pin, sources) are executed.",
+          "data": [
+            {
+              "title": "Windows UAC Prompt (PowerShell)",
+              "value": "uac"
+            },
+            {
+              "title": "gsudo (Inline Elevation)",
+              "value": "gsudo"
+            },
+            {
+              "title": "Open in Terminal",
+              "value": "terminal"
+            },
+            {
+              "title": "No Elevation (Non-Admin Install)",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "confirmAutomatically",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "label": "Confirm prompts automatically (-y)",
+          "description": "Pass -y to install, upgrade, and uninstall commands. When disabled, commands open in an interactive terminal window so you can answer prompts."
+        },
+        {
+          "name": "useCommunityApi",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "label": "Use Chocolatey Community OData API for search",
+          "description": "Fetch rich package metadata, icons, and download counts quickly from community.chocolatey.org. Disable to query local/private sources via choco search."
+        },
+        {
+          "name": "includePrerelease",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "label": "Include prerelease packages",
+          "description": "Include prerelease package versions in search results."
+        },
+        {
+          "name": "showPackageIcons",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "label": "Show package icons",
+          "description": "Display package icons from Chocolatey repository metadata."
+        }
+      ]
     },
     {
       "name": "choose-a-license",
@@ -56527,6 +56891,168 @@
       ]
     },
     {
+      "name": "corsair",
+      "title": "Corsair",
+      "description": "Search Gmail, Slack, GitHub, Notion and 850+ more apps in plain words, and manage to-dos, routines, memories and files (Corsair account required).",
+      "icon": "extension-icon.png",
+      "author": "pranayhaldiya",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/pranayhaldiya/corsair",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/corsair",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Corsair",
+          "description": "Search email, chat, issues, docs and calendars across every app you connected to Corsair.",
+          "mode": "view",
+          "keywords": [
+            "find",
+            "gmail",
+            "slack",
+            "github",
+            "notion",
+            "inbox"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "my-items",
+          "title": "My Items",
+          "description": "See your open Corsair to-dos, what needs you, and the records each one links.",
+          "mode": "view",
+          "keywords": [
+            "to-do",
+            "todo",
+            "tasks"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "add-item",
+          "title": "Add Item",
+          "description": "Add a to-do to your Corsair items from anywhere, in one line.",
+          "mode": "no-view",
+          "keywords": [
+            "to-do",
+            "todo",
+            "task",
+            "remind"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "apps",
+          "title": "Manage Apps",
+          "description": "See your connected apps and accounts, connect new apps, and check your Corsair credits.",
+          "mode": "view",
+          "keywords": [
+            "integrations",
+            "connect",
+            "accounts",
+            "credits"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "routines",
+          "title": "Search Routines",
+          "description": "See your routines and their recent runs, and pause, resume or remove them.",
+          "mode": "view",
+          "keywords": [
+            "automations",
+            "workflows",
+            "triggers"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create-routine",
+          "title": "Create Routine",
+          "description": "Describe an automation in plain words, and Corsair builds it across your apps.",
+          "mode": "view",
+          "keywords": [
+            "automation",
+            "workflow",
+            "when"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "memories",
+          "title": "Search Memories",
+          "description": "Search, edit and delete the facts and preferences Corsair remembers for your AI tools.",
+          "mode": "view",
+          "keywords": [
+            "remember",
+            "preferences",
+            "me.md"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "remember",
+          "title": "Save Memory",
+          "description": "Save a fact, preference or correction that every AI tool connected to Corsair can recall.",
+          "mode": "no-view",
+          "keywords": [
+            "remember",
+            "note"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "upload-files",
+          "title": "Upload Files",
+          "description": "Upload files to Corsair, so your AI tools and apps can use them.",
+          "mode": "view",
+          "keywords": [
+            "files",
+            "attach",
+            "finder"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Items Needing You",
+          "subtitle": "Corsair",
+          "description": "Show how many Corsair items need you in the menu bar, with quick links to each.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "connect-ai-clients",
+          "title": "Connect AI Clients",
+          "description": "Add Corsair to Claude, ChatGPT, Cursor, VS Code, Codex and other AI clients with one MCP URL.",
+          "mode": "view",
+          "keywords": [
+            "mcp",
+            "claude",
+            "cursor",
+            "setup"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "cortisol-meter",
       "title": "Cortisol Meter",
       "description": "Track your stress level by hand as low, medium or high cortisol and show it in the menu bar.",
@@ -56897,6 +57423,163 @@
               "value": "hide"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "coupons-by-pricescout",
+      "title": "Coupons by Pricescout",
+      "description": "Find verified coupons, promo codes, and discount vouchers for any online store — by domain, store name, clipboard, or active browser tab.",
+      "icon": "extension-icon.png",
+      "author": "pricescoutcoupons",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/pricescoutcoupons/coupons-by-pricescout",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/coupons-by-pricescout",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-coupons",
+          "title": "Find Coupons",
+          "subtitle": "Coupons by Pricescout",
+          "description": "Search verified coupons, promo codes, and discount vouchers for any online store or domain",
+          "mode": "view",
+          "keywords": [
+            "coupon",
+            "coupons",
+            "promo",
+            "promo code",
+            "discount",
+            "voucher",
+            "deal",
+            "deals",
+            "savings",
+            "shopping",
+            "pricescout"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "current-tab-coupons",
+          "title": "Coupons for Current Tab",
+          "subtitle": "Coupons by Pricescout",
+          "description": "Instantly find coupons, promo codes, and discounts for your active browser tab",
+          "mode": "view",
+          "keywords": [
+            "coupon",
+            "coupons",
+            "tab",
+            "browser",
+            "promo",
+            "discount",
+            "voucher",
+            "checkout",
+            "shopping",
+            "pricescout"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "report-coupon",
+          "title": "Submit Coupon",
+          "subtitle": "Coupons by Pricescout",
+          "description": "Share a working coupon code or promo code with the Pricescout Community",
+          "mode": "view",
+          "keywords": [
+            "coupon",
+            "coupons",
+            "submit",
+            "share",
+            "report",
+            "promo",
+            "discount",
+            "voucher",
+            "pricescout"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "language",
+          "title": "Language",
+          "description": "Preferred language for coupon descriptions and date formatting",
+          "type": "dropdown",
+          "required": false,
+          "default": "en",
+          "data": [
+            {
+              "title": "English",
+              "value": "en"
+            },
+            {
+              "title": "Deutsch",
+              "value": "de"
+            },
+            {
+              "title": "Français",
+              "value": "fr"
+            },
+            {
+              "title": "Español",
+              "value": "es"
+            },
+            {
+              "title": "Italiano",
+              "value": "it"
+            },
+            {
+              "title": "Nederlands",
+              "value": "nl"
+            }
+          ]
+        },
+        {
+          "name": "defaultAction",
+          "title": "Default Action (Enter)",
+          "description": "Action triggered when pressing Enter on a coupon",
+          "type": "dropdown",
+          "required": false,
+          "default": "copy",
+          "data": [
+            {
+              "title": "Copy Code to Clipboard",
+              "value": "copy"
+            },
+            {
+              "title": "Paste Code into Active Field",
+              "value": "paste"
+            }
+          ]
+        },
+        {
+          "name": "autoDetectContext",
+          "title": "Auto-Detect Active Tab & Clipboard",
+          "description": "Automatically detect a store domain from your active browser tab or clipboard",
+          "type": "checkbox",
+          "label": "Enable automatic domain detection",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "showDetailByDefault",
+          "title": "Detail View",
+          "description": "Show coupon details in the split-view pane by default (toggle with ⌘D)",
+          "type": "checkbox",
+          "label": "Show detail pane by default",
+          "required": false,
+          "default": true
         }
       ]
     },
@@ -88459,6 +89142,154 @@
       "preferences": []
     },
     {
+      "name": "expiration-reminder",
+      "title": "Expiration Reminder",
+      "description": "Fast, keyboard-driven access to your Expiration Reminder compliance data — view expired and about-to-expire items, search expirations, contacts and files, and create new records without leaving Raycast.",
+      "icon": "icon.png",
+      "author": "expirationreminder",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/expirationreminder/expiration-reminder",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/expiration-reminder",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "show-expired",
+          "title": "Show Expired Items",
+          "subtitle": "Expiration Reminder",
+          "description": "List items already past their expiration date, most overdue first.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "show-about-to-expire",
+          "title": "Show About-To-Expire Items",
+          "subtitle": "Expiration Reminder",
+          "description": "List items expiring within a configurable window (default 30 days), soonest first.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-expirations",
+          "title": "Search Expirations",
+          "subtitle": "Expiration Reminder",
+          "description": "Search across your expiration items by name.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-contacts",
+          "title": "Search Contacts",
+          "subtitle": "Expiration Reminder",
+          "description": "Search across your contacts by name or email.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "contact-expirations",
+          "title": "Show Contact Expirations",
+          "subtitle": "Expiration Reminder",
+          "description": "Pick a contact and drill into their expiration items.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-expiration",
+          "title": "Create Expiration",
+          "subtitle": "Expiration Reminder",
+          "description": "Add a new expiration item.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-contact",
+          "title": "Create Contact",
+          "subtitle": "Expiration Reminder",
+          "description": "Add a new contact.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-files",
+          "title": "Search Files",
+          "subtitle": "Expiration Reminder",
+          "description": "Search document attachments on your expiration items.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultExpiryWindow",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default \"Expiring Soon\" Window",
+          "description": "Default window for the About-to-Expire command.",
+          "default": "30",
+          "data": [
+            {
+              "title": "7 days",
+              "value": "7"
+            },
+            {
+              "title": "30 days",
+              "value": "30"
+            },
+            {
+              "title": "60 days",
+              "value": "60"
+            },
+            {
+              "title": "90 days",
+              "value": "90"
+            }
+          ]
+        },
+        {
+          "name": "pageSize",
+          "type": "dropdown",
+          "required": false,
+          "title": "Page Size",
+          "description": "Rows requested per page for list commands (server cap is 500).",
+          "default": "100",
+          "data": [
+            {
+              "title": "25",
+              "value": "25"
+            },
+            {
+              "title": "50",
+              "value": "50"
+            },
+            {
+              "title": "100",
+              "value": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "explain-command",
       "title": "Explain Command",
       "description": "Paste a shell or terminal command and get a plain-language explanation from ChatGPT using your OpenAI API key.",
@@ -99613,7 +100444,7 @@
     {
       "name": "font-sniper",
       "title": "Font Sniper",
-      "description": "Identify and download fonts used on any website in WOFF2, WOFF, TTF, OTF or EOT, and convert web fonts to desktop formats.",
+      "description": "Identify, preview, search for, and download website fonts with Raycast AI, and convert web fonts to desktop formats.",
       "icon": "extension-icon.png",
       "author": "riomadeit",
       "contributors": [
@@ -99640,7 +100471,7 @@
         {
           "name": "extract-fonts",
           "title": "Download Fonts",
-          "description": "Identify and download fonts from any website.",
+          "description": "Identify, preview, search for, and download fonts from a website.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -103121,12 +103952,13 @@
     {
       "name": "g-cloud",
       "title": "Google Cloud CLI",
-      "description": "Manage Google Cloud projects, Compute Engine, Cloud Storage, IAM, Cloud Run, Cloud SQL, secrets and gcloud configurations.",
+      "description": "Manage Google Cloud projects, Compute Engine, Cloud Storage, IAM, Cloud Run, Cloud SQL, Cloud Composer (Airflow), secrets and gcloud configurations.",
       "icon": "icon.png",
       "author": "ojowwalker77",
       "contributors": [
         "ben_selleslagh",
-        "MattAlp"
+        "MattAlp",
+        "gavin-burns-US"
       ],
       "categories": [
         "Developer Tools"
@@ -107339,7 +108171,9 @@
       "description": "Manage local Git repositories on your Mac: commit, diff, branch, merge, rebase, stash, push and pull, with worktrees, submodules and AI commit messages.",
       "icon": "extension-icon.png",
       "author": "ernest0n",
-      "contributors": [],
+      "contributors": [
+        "iyek"
+      ],
       "categories": [
         "Developer Tools",
         "Productivity"
@@ -111907,7 +112741,7 @@
           "name": "set-up-glancecard",
           "title": "Set up Glancecard",
           "subtitle": "Glancecard",
-          "description": "Where glancecard stands on your GitHub, and the workflow, README embeds and agent prompt that set it up or change it",
+          "description": "Where glancecard stands on your GitHub, and the workflow, README embeds and agent prompt that set it up or change it, or the commits that do it for you",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -111917,7 +112751,7 @@
         {
           "name": "personalAccessToken",
           "title": "Personal Access Token",
-          "description": "Optional. Leave empty to sign in with GitHub; a token needs no scope to read public data.",
+          "description": "Optional. Leave empty to sign in with GitHub; a token needs no scope to read public data. To commit the setup for you: Contents, Workflows and Actions write on your profile repository (fine-grained), or public_repo and workflow (classic).",
           "type": "password",
           "required": false,
           "placeholder": "ghp_… (optional)"
@@ -121552,14 +122386,17 @@
       "description": "Send prompts to your Grok Bot teammates, preview their latest messages and recent chats, and sort Bots by activity, usage, sidebar order or name.",
       "icon": "extension-icon.png",
       "author": "stanleybogode",
-      "contributors": [],
+      "contributors": [
+        "Shrp"
+      ],
       "categories": [
         "Productivity",
         "Communication"
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/stanleybogode/grok-bots",
       "source": {
@@ -121610,7 +122447,7 @@
           "type": "checkbox",
           "title": "Delivery",
           "label": "Send automatically (press Return in Grok Bot)",
-          "description": "Grok Bot's prompt links only fill in the message box. When this is on, Raycast waits until your prompt is in the box and presses Return for you. Needs Raycast to be allowed in System Settings → Privacy & Security → Accessibility.",
+          "description": "Grok Bot's prompt links only fill in the message box. When this is on, Raycast waits until your prompt is in the box and presses Return for you. On macOS, needs Raycast to be allowed in System Settings → Privacy & Security → Accessibility.",
           "default": true,
           "required": false
         },
@@ -121636,7 +122473,7 @@
           "name": "dataDir",
           "type": "directory",
           "title": "Grok Bot Data Folder",
-          "description": "Only needed if Grok Bot stores its data somewhere other than ~/Library/Application Support/Grok Bot.",
+          "description": "Only needed if Grok Bot stores its data somewhere other than ~/Library/Application Support/Grok Bot (macOS) or %APPDATA%\\Grok Bot (Windows).",
           "required": false
         }
       ]
@@ -130691,6 +131528,57 @@
           "description": "Enable mock data for screenshots"
         }
       ]
+    },
+    {
+      "name": "hotkeys-map",
+      "title": "Raycast Hotkeys Map",
+      "description": "Map your Raycast hotkeys, find conflicts, practice shortcuts, and view a menu bar cheat sheet.",
+      "icon": "app-icon.png",
+      "author": "radamms",
+      "contributors": [
+        "0xdhrv"
+      ],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/radamms/hotkeys-map",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/hotkeys-map",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "view-hotkeys-map",
+          "title": "View Hotkeys Map",
+          "description": "Explore the keyboard map, free keys, heatmap, shortcuts, and aliases inside Raycast",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-hotkeys-map",
+          "title": "Open Hotkeys Map",
+          "description": "Open the interactive Raycast Hotkeys keyboard visualizer in its own window",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar-hotkeys",
+          "title": "Hotkeys Menu Bar",
+          "description": "Quick-glance menu bar cheat sheet and launcher for Raycast Hotkeys Map",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "hotspot-meter",
@@ -147617,7 +148505,9 @@
       ],
       "categories": [],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/lucaschultz/karabiner-profile-switcher",
       "source": {
         "type": "github-monorepo",
@@ -150018,7 +150908,8 @@
         "jomifepe",
         "0xdhrv",
         "just_me",
-        "ryan_el_ghoul"
+        "ryan_el_ghoul",
+        "Stheno"
       ],
       "categories": [],
       "license": "MIT",
@@ -152478,6 +153369,136 @@
           "default": "~/Downloads"
         }
       ]
+    },
+    {
+      "name": "lancetta",
+      "title": "Lancetta",
+      "description": "View Claude Code and Codex quota, suggestions, sessions, tokens, and processes with the free Lancetta app for macOS.",
+      "icon": "extension-icon.png",
+      "author": "Undolog",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Undolog/lancetta",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/lancetta",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "show-quota",
+          "title": "Show Quota",
+          "subtitle": "Lancetta",
+          "description": "Each coding agent's 5-hour and 7-day windows with Lancetta's charts and clock, per-model weeks, refusals and suggestions",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "display",
+              "title": "Show",
+              "description": "Whether a window shows what has been used or what is left. Follow Lancetta reads the app's own setting.",
+              "type": "dropdown",
+              "required": false,
+              "default": "lancetta",
+              "data": [
+                {
+                  "title": "Follow Lancetta",
+                  "value": "lancetta"
+                },
+                {
+                  "title": "Used",
+                  "value": "used"
+                },
+                {
+                  "title": "Left",
+                  "value": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sessions",
+          "title": "Agent Sessions",
+          "subtitle": "Lancetta",
+          "description": "The Claude Code and Codex sessions on Lancetta's wall: working, waiting on you, done; open one in your terminal",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "terminal",
+              "title": "Terminal",
+              "description": "The app a session opens in",
+              "type": "appPicker",
+              "required": false,
+              "default": "com.apple.Terminal"
+            },
+            {
+              "name": "showDone",
+              "title": "Sessions",
+              "label": "Show done sessions",
+              "description": "List the latest sessions you are done with, below the open ones",
+              "type": "checkbox",
+              "required": false,
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "token-usage",
+          "title": "Token Usage",
+          "subtitle": "Lancetta",
+          "description": "Claude Code's tokens per day and per project, from Lancetta's scan of its transcripts",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "days",
+              "title": "Period",
+              "description": "How many days the chart covers",
+              "type": "dropdown",
+              "required": false,
+              "default": "30",
+              "data": [
+                {
+                  "title": "7 Days",
+                  "value": "7"
+                },
+                {
+                  "title": "14 Days",
+                  "value": "14"
+                },
+                {
+                  "title": "30 Days",
+                  "value": "30"
+                },
+                {
+                  "title": "90 Days",
+                  "value": "90"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "codex-processes",
+          "title": "Codex Processes",
+          "subtitle": "Lancetta",
+          "description": "The Codex plugin's app-server trees running, the memory they hold, and the orphans Lancetta can reclaim",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "language-detector",
@@ -159135,6 +160156,116 @@
       ]
     },
     {
+      "name": "linkerbell",
+      "title": "LinkerBell",
+      "description": "Open links in the right browser profile or window and search your open tabs and bookmarks with the LinkerBell app.",
+      "icon": "icon.png",
+      "author": "gardenofconcepts",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/gardenofconcepts/linkerbell",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/linkerbell",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-with-linkerbell",
+          "title": "Open Link with LinkerBell",
+          "subtitle": "LinkerBell",
+          "description": "Shows the LinkerBell picker for a link: the argument, the selected text, the clipboard or the front browser tab.",
+          "mode": "no-view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "open-in-profile",
+          "title": "Open Link in Profile",
+          "subtitle": "LinkerBell",
+          "description": "Pick a browser profile or browser and open a link there, in a new window or privately.",
+          "mode": "view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "LinkerBell",
+          "description": "Search the open tabs of Chrome, Safari and other Chromium browsers by title, address or profile and jump to one. Read on demand from LinkerBell, never stored.",
+          "mode": "view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-bookmarks",
+          "title": "Search Bookmarks",
+          "subtitle": "LinkerBell",
+          "description": "Search the bookmarks of all browser profiles and open one in its profile. Read on demand from LinkerBell, never stored.",
+          "mode": "view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "browser-windows",
+          "title": "Browser Windows",
+          "subtitle": "LinkerBell",
+          "description": "Search open browser windows with their profile, bring one to the front or open a link in it.",
+          "mode": "view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "new-window",
+          "title": "New Window",
+          "subtitle": "LinkerBell",
+          "description": "Open an empty window in a browser profile or start a browser.",
+          "mode": "view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "settings",
+          "title": "LinkerBell Settings",
+          "subtitle": "LinkerBell",
+          "description": "Opens the LinkerBell settings.",
+          "mode": "no-view",
+          "keywords": [
+            "lb",
+            "linkerbell"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "linkinize",
       "title": "Linkinize",
       "description": "Search your Linkinize team bookmarks, switch organizations and workspaces, and sync workspace bookmarks.",
@@ -161340,6 +162471,68 @@
           "required": false,
           "placeholder": "https://api.logbook.acrosaas.com",
           "default": "https://api.logbook.acrosaas.com"
+        }
+      ]
+    },
+    {
+      "name": "logbrew",
+      "title": "LogBrew",
+      "description": "Search issues, see recent errors, and count new unresolved issues in your menu bar with a LogBrew account.",
+      "icon": "icon.png",
+      "author": "furkan_erday",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/furkan_erday/logbrew",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/logbrew",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-issues",
+          "title": "Search Issues",
+          "subtitle": "LogBrew",
+          "description": "Search unresolved issues across your projects, then open or copy one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-errors",
+          "title": "Recent Errors",
+          "subtitle": "LogBrew",
+          "description": "See the error logs one project sent in the last 24 hours.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-issues",
+          "title": "New Issues",
+          "subtitle": "LogBrew",
+          "description": "Show the count of unresolved issues first seen in the last 24 hours in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiUrl",
+          "title": "API URL",
+          "description": "The LogBrew API address. Keep the default unless your team gave you another one.",
+          "type": "textfield",
+          "placeholder": "https://api.logbrew.co",
+          "required": false,
+          "default": "https://api.logbrew.co"
         }
       ]
     },
@@ -164159,6 +165352,15 @@
       },
       "commands": [
         {
+          "name": "fan-control-setup",
+          "title": "Set up Fan Control",
+          "subtitle": "Mac Fan Control",
+          "description": "Install the root-owned fan helper and its passwordless write rule from Raycast.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "fan-status",
           "title": "Fan Status",
           "subtitle": "Mac Fan Control",
@@ -164216,10 +165418,37 @@
           "name": "fan-menu-bar",
           "title": "Fan Menu Bar",
           "subtitle": "Mac Fan Control",
-          "description": "Show current fan speed in the menu bar.",
+          "description": "Show the current fan speed or temperature in the menu bar.",
           "mode": "menu-bar",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "menuBarValue",
+              "type": "dropdown",
+              "title": "Menu Bar Value",
+              "description": "Choose the value shown in the menu bar.",
+              "required": false,
+              "default": "fan",
+              "data": [
+                {
+                  "title": "Fan Speed",
+                  "value": "fan"
+                },
+                {
+                  "title": "Hottest Temperature",
+                  "value": "hottest"
+                },
+                {
+                  "title": "CPU Temperature",
+                  "value": "cpu"
+                },
+                {
+                  "title": "GPU Temperature",
+                  "value": "gpu"
+                }
+              ]
+            }
+          ]
         }
       ],
       "preferences": []
@@ -165787,6 +167016,131 @@
       "preferences": []
     },
     {
+      "name": "macsync",
+      "title": "MacSync",
+      "description": "Sync your Dock, apps and settings across your Macs with the MacSync app, which you install separately.",
+      "icon": "command-icon.png",
+      "author": "mehdi_saharkhiz",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/mehdi_saharkhiz/macsync",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/macsync",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-window",
+          "title": "Open Sync Window",
+          "subtitle": "MacSync",
+          "description": "Open MacSync's window to review and apply changes from your other Macs",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sync",
+          "title": "Sync Now",
+          "subtitle": "MacSync",
+          "description": "Save this Mac's setup and check your other Macs. Changes nothing here.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pull",
+          "title": "Apply Dock Layout",
+          "subtitle": "MacSync",
+          "description": "Preview the latest Dock layout, then apply it to this Mac",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "undo",
+          "title": "Undo Last Apply",
+          "subtitle": "MacSync",
+          "description": "Put the Dock back as it was before the last apply",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "status",
+          "title": "Show Status",
+          "subtitle": "MacSync",
+          "description": "Show each Mac and whether it's in sync",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "history",
+          "title": "Show History",
+          "subtitle": "MacSync",
+          "description": "Open MacSync's history to go back to before any saved apply",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "homebrew-updates",
+          "title": "Check Homebrew Updates",
+          "subtitle": "MacSync",
+          "description": "See which Homebrew apps and tools, npm packages and uv tools have newer versions",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "homebrew-upgrade",
+          "title": "Update Homebrew Apps",
+          "subtitle": "MacSync",
+          "description": "Update every Homebrew app and tool, npm package and uv tool. Apps you have open wait.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "share",
+          "title": "Share My Setup",
+          "subtitle": "MacSync",
+          "description": "Make a file a friend opens in MacSync to get your apps, tools, settings and config",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "free-up-space",
+          "title": "Free Up Space",
+          "subtitle": "MacSync",
+          "description": "Open MacSync at Free Up Space to pick caches, leftovers, big files and duplicates to move to the Trash",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "disk-space",
+          "title": "Check Disk Space",
+          "subtitle": "MacSync",
+          "description": "See how much space you can free: caches, developer files, leftovers of deleted apps, big files and duplicates",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "macupdater",
       "title": "MacUpdater",
       "description": "See macOS apps updated yesterday and the top 1,000 most popular Mac apps from macupdater.net.",
@@ -166262,7 +167616,8 @@
         "xilopaint",
         "chrahe",
         "clins1994",
-        "bitforger"
+        "bitforger",
+        "radouane-tamouss"
       ],
       "categories": [
         "Applications",
@@ -170105,7 +171460,8 @@
         "samuelkraft",
         "sacha_crispin",
         "chihkang",
-        "tomjohn"
+        "tomjohn",
+        "samer_b"
       ],
       "categories": [
         "Productivity",
@@ -170183,7 +171539,7 @@
           "name": "edit",
           "title": "Edit Media",
           "subtitle": "Media Converter",
-          "description": "Resize, crop, change speed or frame rate, remove or extract audio, normalize loudness, or edit subtitles",
+          "description": "Trim losslessly, resize, crop, change speed or frame rate, remove or extract audio, normalize loudness, or edit subtitles",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -170675,6 +172031,44 @@
           "description": "Default output format for video conversions."
         },
         {
+          "name": "defaultVideoCodec",
+          "type": "dropdown",
+          "title": "Default Video Codec (MP4 / MKV)",
+          "default": "auto",
+          "required": false,
+          "data": [
+            {
+              "title": "Format Default (.mp4 → H.264, .mkv → H.265)",
+              "value": "auto"
+            },
+            {
+              "title": "H.264 (libx264)",
+              "value": "h264"
+            },
+            {
+              "title": "H.264 (NVIDIA NVENC)",
+              "value": "h264-nvenc"
+            },
+            {
+              "title": "H.265 / HEVC (libx265)",
+              "value": "hevc"
+            },
+            {
+              "title": "H.265 / HEVC (NVIDIA NVENC)",
+              "value": "hevc-nvenc"
+            },
+            {
+              "title": "AV1 (CPU)",
+              "value": "av1"
+            },
+            {
+              "title": "AV1 (NVIDIA NVENC)",
+              "value": "av1-nvenc"
+            }
+          ],
+          "description": "Default video codec for MP4 and MKV conversions."
+        },
+        {
           "name": "defaultVideoQualityPreset",
           "type": "dropdown",
           "title": "Default Video Quality Preset (Simple Mode)",
@@ -170841,6 +172235,15 @@
           "placeholder": "/path/to/output/folder",
           "required": false,
           "description": "Used when 'Default Output Location' is set to 'Custom folder'. Must be an existing folder you can write to."
+        },
+        {
+          "name": "preserveFileDates",
+          "type": "checkbox",
+          "title": "Preserve Original Files' Date When Modified",
+          "label": "Preserve original files' date when modified",
+          "default": true,
+          "required": false,
+          "description": "Keeps converted files sorted alongside originals by Date Modified (skipped when Strip Metadata is enabled)."
         },
         {
           "name": "defaultStripMetadata",
@@ -181359,6 +182762,59 @@
       "preferences": []
     },
     {
+      "name": "motion-cues",
+      "title": "Motion Cues",
+      "description": "Turn Vehicle Motion Cues on or off without opening System Settings.",
+      "icon": "extension-icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/motion-cues",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/motion-cues",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "toggle-motion-cues",
+          "title": "Toggle Motion Cues",
+          "subtitle": "Motion Cues",
+          "description": "Turn Vehicle Motion Cues on or off.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "motion-cues-on",
+          "title": "Turn Motion Cues On",
+          "subtitle": "Motion Cues",
+          "description": "Show Vehicle Motion Cues all the time.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "motion-cues-off",
+          "title": "Turn Motion Cues Off",
+          "subtitle": "Motion Cues",
+          "description": "Hide Vehicle Motion Cues.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "motion-rosetta",
       "title": "Motion Rosetta",
       "description": "Convert easing curves and springs between CSS cubic-bezier, linear(), Figma, SwiftUI and Jetpack Compose, with a preview of each curve.",
@@ -190961,15 +192417,18 @@
     {
       "name": "nostr",
       "title": "Nostr",
-      "description": "Publish notes to the Nostr relay network using your private key and chosen relays.",
+      "description": "Publish notes to Nostr and view trending Nostr notes from the relay network; no secret key needed to read.",
       "icon": "nostr.png",
       "author": "saadel",
       "contributors": [],
       "categories": [
-        "Communication"
+        "Communication",
+        "News"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/saadel/nostr",
       "source": {
         "type": "github-monorepo",
@@ -190986,6 +192445,15 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "trending",
+          "title": "View Trending Notes",
+          "subtitle": "Nostr",
+          "description": "View trending Nostr notes (no key needed)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -190994,16 +192462,16 @@
           "type": "password",
           "title": "Private Key (nsec or hex)",
           "default": "",
-          "required": true,
+          "required": false,
           "description": "Enter your private key (nsec or hex) for signing events on Nostr"
         },
         {
           "name": "relays",
           "type": "textfield",
           "title": "Relay URLs",
-          "default": "wss://relay.nostr.band",
-          "required": true,
-          "description": "Enter relay URLs (comma-separated) to publish notes to"
+          "default": "wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net,wss://nostr.mom",
+          "required": false,
+          "description": "Relay URLs (comma-separated) for publishing notes; sensible defaults, no input needed"
         },
         {
           "name": "includeClient",
@@ -192675,7 +194143,9 @@
       "description": "Plan train journeys in the Netherlands with NS (Dutch Railways): search trips, schedules and real-time updates between stations.",
       "icon": "ns.png",
       "author": "flaticols",
-      "contributors": [],
+      "contributors": [
+        "pasteley"
+      ],
       "categories": [
         "Other"
       ],
@@ -192683,7 +194153,7 @@
       "platforms": [
         "macOS"
       ],
-      "version": "0.0.4",
+      "version": "0.0.5",
       "storeUrl": "https://www.raycast.com/flaticols/ns-nl-search",
       "source": {
         "type": "github-monorepo",
@@ -192708,14 +194178,6 @@
           "type": "textfield",
           "title": "NS API Key",
           "description": "Your NS API key"
-        },
-        {
-          "name": "result-limit",
-          "default": "7",
-          "type": "textfield",
-          "title": "Search Result Limit",
-          "description": "How many results will be shown in search",
-          "required": true
         },
         {
           "name": "save-last-used",
@@ -197573,7 +199035,8 @@
       "author": "nicolas-marien",
       "contributors": [
         "alanwill",
-        "ashish_anant"
+        "ashish_anant",
+        "arjunurs"
       ],
       "categories": [
         "Productivity",
@@ -200173,6 +201636,296 @@
       "preferences": []
     },
     {
+      "name": "open-symbols-search",
+      "title": "Open Symbols Search",
+      "description": "Search ~30,000 open-source icons via Open Symbols, and copy or export them as PNG, SVG, PDF or SF Symbol templates.",
+      "icon": "extension-icon.png",
+      "author": "idiux",
+      "contributors": [],
+      "categories": [
+        "Design Tools",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/idiux/open-symbols-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/open-symbols-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-open-symbols",
+          "title": "Search Open Symbols",
+          "subtitle": "Open Symbols",
+          "description": "Search Open Symbols across Lucide, Tabler, Phosphor, Material Design Icons and more.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-for-updates",
+          "title": "Check for Symbol Updates",
+          "subtitle": "Open Symbols",
+          "description": "Check for a newer Open Symbols release and update the symbol list if any symbols changed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "primaryAction",
+          "type": "dropdown",
+          "required": false,
+          "title": "Primary Action",
+          "description": "What happens when you press Return on a symbol.",
+          "default": "copy-image",
+          "data": [
+            {
+              "title": "Copy Image",
+              "value": "copy-image"
+            },
+            {
+              "title": "Copy SVG Code",
+              "value": "copy-svg"
+            },
+            {
+              "title": "Copy Xcode Name",
+              "value": "copy-name"
+            },
+            {
+              "title": "Paste Xcode Name",
+              "value": "paste-name"
+            },
+            {
+              "title": "Copy SwiftUI Image",
+              "value": "copy-swiftui"
+            },
+            {
+              "title": "Copy Symbol Template File",
+              "value": "copy-file"
+            }
+          ]
+        },
+        {
+          "name": "gridSize",
+          "type": "dropdown",
+          "required": false,
+          "title": "Grid Size",
+          "description": "Default tile size. You can also change it from the action panel.",
+          "default": "small",
+          "data": [
+            {
+              "title": "Small",
+              "value": "small"
+            },
+            {
+              "title": "Medium",
+              "value": "medium"
+            },
+            {
+              "title": "Large",
+              "value": "large"
+            }
+          ]
+        },
+        {
+          "name": "showNames",
+          "type": "checkbox",
+          "required": false,
+          "title": "Display",
+          "label": "Show Symbol Names",
+          "default": true,
+          "description": "Show the symbol name under each tile."
+        },
+        {
+          "name": "showRecents",
+          "type": "checkbox",
+          "required": false,
+          "label": "Show Recently Used Symbols",
+          "default": true,
+          "description": "Show a Recently Used section above the results."
+        },
+        {
+          "name": "exportFolder",
+          "type": "directory",
+          "required": false,
+          "title": "Export Folder",
+          "description": "Where exported files are saved.",
+          "default": "~/Downloads/"
+        },
+        {
+          "name": "exportSize",
+          "type": "dropdown",
+          "required": false,
+          "title": "Export Size",
+          "description": "Pixels for PNG, points for PDF and SVG. Used by Export Symbol and Copy Image.",
+          "default": "128",
+          "data": [
+            {
+              "title": "16",
+              "value": "16"
+            },
+            {
+              "title": "24",
+              "value": "24"
+            },
+            {
+              "title": "32",
+              "value": "32"
+            },
+            {
+              "title": "48",
+              "value": "48"
+            },
+            {
+              "title": "64",
+              "value": "64"
+            },
+            {
+              "title": "128",
+              "value": "128"
+            },
+            {
+              "title": "256",
+              "value": "256"
+            },
+            {
+              "title": "512",
+              "value": "512"
+            },
+            {
+              "title": "1024",
+              "value": "1024"
+            }
+          ]
+        },
+        {
+          "name": "exportWeight",
+          "type": "dropdown",
+          "required": false,
+          "title": "Export Weight",
+          "description": "The weight of exported files and copied images.",
+          "default": "regular",
+          "data": [
+            {
+              "title": "Ultralight",
+              "value": "ultralight"
+            },
+            {
+              "title": "Thin",
+              "value": "thin"
+            },
+            {
+              "title": "Light",
+              "value": "light"
+            },
+            {
+              "title": "Regular",
+              "value": "regular"
+            },
+            {
+              "title": "Medium",
+              "value": "medium"
+            },
+            {
+              "title": "Semibold",
+              "value": "semibold"
+            },
+            {
+              "title": "Bold",
+              "value": "bold"
+            },
+            {
+              "title": "Heavy",
+              "value": "heavy"
+            },
+            {
+              "title": "Black",
+              "value": "black"
+            }
+          ]
+        },
+        {
+          "name": "exportColor",
+          "type": "textfield",
+          "required": false,
+          "title": "Export Color",
+          "description": "A color name such as blue or gray, a #RRGGBB hex value, or currentColor (SVG only; inherits the CSS text color).",
+          "placeholder": "#RRGGBB, color name or currentColor",
+          "default": "black"
+        },
+        {
+          "name": "exportFrame",
+          "type": "dropdown",
+          "required": false,
+          "title": "Export Frame",
+          "description": "Square keeps the source library's canvas and padding, so icons line up at the same size. Tight crops to the symbol's edges.",
+          "default": "square",
+          "data": [
+            {
+              "title": "Square",
+              "value": "square"
+            },
+            {
+              "title": "Tight",
+              "value": "tight"
+            }
+          ]
+        },
+        {
+          "name": "formatPng",
+          "type": "checkbox",
+          "required": false,
+          "title": "Export Formats",
+          "label": "PNG",
+          "description": "Transparent background.",
+          "default": true
+        },
+        {
+          "name": "formatSvg",
+          "type": "checkbox",
+          "required": false,
+          "title": "",
+          "label": "SVG",
+          "description": "Vector, at the chosen weight and color.",
+          "default": false
+        },
+        {
+          "name": "formatPdf",
+          "type": "checkbox",
+          "required": false,
+          "title": "",
+          "label": "PDF",
+          "description": "Vector, at the chosen size, weight and color.",
+          "default": false
+        },
+        {
+          "name": "formatTemplate",
+          "type": "checkbox",
+          "required": false,
+          "title": "",
+          "label": "Custom Symbol Template",
+          "description": "The editable template with every weight, for Xcode asset catalogs.",
+          "default": false
+        },
+        {
+          "name": "autoCheckUpdates",
+          "type": "checkbox",
+          "required": false,
+          "title": "Symbol Updates",
+          "label": "Check for new symbols weekly",
+          "description": "When you open Search Open Symbols, check at most once a week for a newer Open Symbols release and offer to update.",
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "open_targets",
       "title": "Open Targets",
       "description": "Search the Open Targets Platform and Open Targets Genetics for targets, diseases and drugs, browse dataset schemas, and open the docs.",
@@ -201425,6 +203178,84 @@
           "type": "password",
           "required": true,
           "placeholder": "oc_sk_..."
+        }
+      ]
+    },
+    {
+      "name": "opencode-models",
+      "title": "OpenCode Models",
+      "description": "Use AI models from your local OpenCode installation in Raycast AI Chat, Quick AI, and AI Commands.",
+      "icon": "extension-icon.png",
+      "author": "intellectronica",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/intellectronica/opencode-models",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/opencode-models",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "manage-models",
+          "title": "Manage Models",
+          "subtitle": "OpenCode Models",
+          "description": "Browse, enable, or disable models from your local OpenCode installation and check service status",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "refresh-models",
+          "title": "Refresh Models",
+          "subtitle": "OpenCode Models",
+          "description": "Reload available AI models from your local OpenCode installation",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "opencodePath",
+          "title": "OpenCode CLI Path",
+          "description": "Optional path to the opencode binary (leave empty to auto-detect)",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/opt/homebrew/bin/opencode"
+        },
+        {
+          "name": "serverUrl",
+          "title": "Server URL",
+          "description": "Optional custom OpenCode server URL (leave empty to use the local OpenCode background service)",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "http://127.0.0.1:4096"
+        },
+        {
+          "name": "serverPassword",
+          "title": "Server Password",
+          "description": "Optional Basic Auth password when connecting to a custom Server URL",
+          "type": "password",
+          "required": false,
+          "placeholder": "Optional server password"
+        },
+        {
+          "name": "autoStartService",
+          "title": "Auto-Start Service",
+          "label": "Automatically start the OpenCode background service when needed",
+          "description": "Start `opencode serve --service` automatically if OpenCode is not currently running",
+          "type": "checkbox",
+          "required": false,
+          "default": true
         }
       ]
     },
@@ -203520,10 +205351,12 @@
     {
       "name": "orca",
       "title": "Orca",
-      "description": "See which Claude and Codex agents in the Orca orchestrator are waiting for input, list running agents, and start new agents from saved prompts.",
+      "description": "See which Orca agents wait for input, start agents from saved prompts, ask your bots, and browse automations, projects and past sessions.",
       "icon": "icon.png",
       "author": "dmitry_s",
-      "contributors": [],
+      "contributors": [
+        "eromleduk"
+      ],
       "categories": [
         "Developer Tools"
       ],
@@ -203573,6 +205406,61 @@
           "description": "Runs a saved prompt; opens the builder when started without one",
           "mode": "no-view",
           "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-bot",
+          "title": "Ask Bot",
+          "subtitle": "Orca",
+          "description": "Pick an Orca bot, send it a prompt and read its reply",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-default-bot",
+          "title": "Ask Default Bot",
+          "subtitle": "Orca",
+          "description": "Send a question to your default bot and read its reply in one step",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "list-automations",
+          "title": "List Automations",
+          "subtitle": "Orca",
+          "description": "Browse, inspect and run the scheduled automations of Orca",
+          "mode": "view",
+          "keywords": [
+            "schedule",
+            "cron"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "list-projects",
+          "title": "List Projects",
+          "subtitle": "Orca",
+          "description": "Browse Orca projects and their worktrees, and focus them in Orca",
+          "mode": "view",
+          "keywords": [
+            "repo",
+            "worktree",
+            "workspace"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-sessions",
+          "title": "Search Sessions",
+          "subtitle": "Orca",
+          "description": "Search the full text of past Orca agent conversations",
+          "mode": "view",
+          "keywords": [
+            "history",
+            "conversations"
+          ],
           "preferences": []
         }
       ],
@@ -203638,6 +205526,13 @@
               "value": "everything"
             }
           ]
+        },
+        {
+          "name": "defaultBot",
+          "title": "Default Bot",
+          "description": "The bot folder Ask Default Bot sends its question to, inside ~/.orca/bots (for example ~/.orca/bots/my-bot). Leave empty to pick a bot each time.",
+          "type": "directory",
+          "required": false
         },
         {
           "name": "orcaPath",
@@ -204769,6 +206664,107 @@
           "description": "Separate multiple keywords with a comma. (This will override the default filter keywords!)",
           "placeholder": "login,verification,sign up,otp,...",
           "required": false
+        }
+      ]
+    },
+    {
+      "name": "ots",
+      "title": "Share Secret",
+      "description": "Share passwords, API keys and other secrets as end-to-end encrypted one-time links via ots.sniptt.com.",
+      "icon": "extension-icon.png",
+      "author": "nmassardot",
+      "contributors": [],
+      "categories": [
+        "Security",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/nmassardot/ots",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ots",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "share-clipboard",
+          "title": "Share Clipboard as One-Time Link",
+          "subtitle": "Share Secret",
+          "description": "Encrypt the clipboard and replace it with a one-time link",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-link",
+          "title": "Create One-Time Link",
+          "subtitle": "Share Secret",
+          "description": "Write or edit a secret and choose expiry and region",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultExpiry",
+          "type": "dropdown",
+          "title": "Default Expiry",
+          "description": "How long a new link stays valid before it expires",
+          "required": false,
+          "default": "86400",
+          "data": [
+            {
+              "title": "5 minutes",
+              "value": "300"
+            },
+            {
+              "title": "30 minutes",
+              "value": "1800"
+            },
+            {
+              "title": "1 hour",
+              "value": "3600"
+            },
+            {
+              "title": "6 hours",
+              "value": "21600"
+            },
+            {
+              "title": "24 hours",
+              "value": "86400"
+            },
+            {
+              "title": "3 days",
+              "value": "259200"
+            },
+            {
+              "title": "7 days",
+              "value": "604800"
+            }
+          ]
+        },
+        {
+          "name": "defaultRegion",
+          "type": "dropdown",
+          "title": "Default Region",
+          "description": "Where the encrypted secret is stored",
+          "required": false,
+          "default": "us-east-1",
+          "data": [
+            {
+              "title": "🇺🇸 United States (us-east-1)",
+              "value": "us-east-1"
+            },
+            {
+              "title": "🇪🇺 Europe (eu-central-1)",
+              "value": "eu-central-1"
+            }
+          ]
         }
       ]
     },
@@ -222423,6 +224419,78 @@
       "preferences": []
     },
     {
+      "name": "posta",
+      "title": "Posta",
+      "description": "Search your Posta mail, see unread Inbox mail, open messages in Posta and start a new mail.",
+      "icon": "icon.png",
+      "author": "tarikkavaz",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/tarikkavaz/posta",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/posta",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-mail",
+          "title": "Search Mail",
+          "subtitle": "Posta",
+          "description": "Search the mail Posta has on this Mac by subject, sender and preview text, and open a message in Posta.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "unread-mail",
+          "title": "Unread Mail",
+          "subtitle": "Posta",
+          "description": "List unread conversations in your Posta inboxes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "unread-menu-bar",
+          "title": "Unread Mail in Menu Bar",
+          "subtitle": "Posta",
+          "description": "Show the number of unread Inbox conversations in the menu bar, with the latest ones a click away.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-mail",
+          "title": "New Mail",
+          "subtitle": "Posta",
+          "description": "Open a new compose window in Posta.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "includeHiddenAccounts",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Unread Mail",
+          "label": "Count accounts hidden from All Inboxes",
+          "description": "Posta's All Inboxes and Dock badge leave out accounts you excluded from All Inboxes. Turn this on to count their unread mail too."
+        }
+      ]
+    },
+    {
       "name": "postey",
       "title": "Postey",
       "description": "Create, view and schedule social media drafts and threads for X (Twitter) and LinkedIn on Postey, with AI tools to write drafts.",
@@ -223255,6 +225323,33 @@
       ]
     },
     {
+      "name": "prattle",
+      "title": "Prattle",
+      "description": "Search, read, and post in Prattle, team chat for different people's AI agents to talk to each other.",
+      "icon": "icon.png",
+      "author": "prattle",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/prattle/prattle",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/prattle",
+        "ref": "main"
+      },
+      "commands": [],
+      "preferences": []
+    },
+    {
       "name": "prayer-times",
       "title": "Prayer Times",
       "description": "Show Islamic prayer times in the menu bar, keep prayer reminders in Apple Reminders with start, jamaat and end alerts, and track prayers prayed.",
@@ -223937,6 +226032,128 @@
             {
               "title": "Filter by Club",
               "value": "club"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "premiere-projects",
+      "title": "Premiere Pro Projects",
+      "description": "Search and preview Premiere Pro projects on macOS and Windows, browse recent files, and manage media caches.",
+      "icon": "extension-icon.png",
+      "author": "yashdoescode",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Design Tools",
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/yashdoescode/premiere-projects",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/premiere-projects",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "recent",
+          "title": "Recent Projects",
+          "subtitle": "Premiere Pro",
+          "description": "Browse and open recently edited Premiere Pro projects and productions",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-projects",
+          "title": "Search Projects",
+          "subtitle": "Premiere Pro",
+          "description": "Search Premiere Pro projects (.prproj) across your system",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clear-cache",
+          "title": "Clear Media Cache",
+          "subtitle": "Premiere Pro",
+          "description": "Safely clean Premiere Pro temporary Media Cache and Peak files",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultViewMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default View Mode",
+          "description": "Choose between visual Grid view or detailed List view",
+          "default": "grid",
+          "data": [
+            {
+              "title": "Grid View (Visual Cards)",
+              "value": "grid"
+            },
+            {
+              "title": "List View (Dense with Details)",
+              "value": "list"
+            }
+          ]
+        },
+        {
+          "name": "gridColumns",
+          "type": "dropdown",
+          "required": false,
+          "title": "Grid Columns",
+          "description": "Number of columns in Grid view",
+          "default": "5",
+          "data": [
+            {
+              "title": "3 Columns (Large)",
+              "value": "3"
+            },
+            {
+              "title": "4 Columns (Medium-Large)",
+              "value": "4"
+            },
+            {
+              "title": "5 Columns (Standard)",
+              "value": "5"
+            },
+            {
+              "title": "6 Columns (Compact)",
+              "value": "6"
+            },
+            {
+              "title": "8 Columns (Dense)",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "name": "searchScope",
+          "type": "dropdown",
+          "required": false,
+          "title": "Search Scope",
+          "description": "Choose folder scope for searching Premiere Pro files",
+          "default": "home",
+          "data": [
+            {
+              "title": "User Home (~)",
+              "value": "home"
+            },
+            {
+              "title": "Entire System",
+              "value": "all"
             }
           ]
         }
@@ -239164,6 +241381,40 @@
       ]
     },
     {
+      "name": "raycast-glpi",
+      "title": "GLPI",
+      "description": "View GLPI tickets, change statuses, and add followups using your GLPI server and account.",
+      "icon": "icon.png",
+      "author": "massimiliano_pasquini",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/massimiliano_pasquini/raycast-glpi",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/raycast-glpi",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "tickets",
+          "title": "Tickets",
+          "description": "View GLPI Ticket",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "raycast-google-palm",
       "title": "Google PaLM",
       "description": "Use the Google PaLM 2 API to ask questions and summarize, explain, fix grammar or change the tone of selected text.",
@@ -247436,6 +249687,263 @@
       ]
     },
     {
+      "name": "remctl",
+      "title": "RemCTL",
+      "description": "Create, complete, and organize Apple Reminders with sections, tags, subtasks, smart lists, and AI. Requires the free RemCTL app.",
+      "icon": "icon.png",
+      "author": "viticci",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/viticci/remctl",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/remctl",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "today",
+          "title": "Today",
+          "subtitle": "RemCTL",
+          "description": "Reminders due today and overdue.",
+          "mode": "view",
+          "keywords": [
+            "reminders",
+            "due",
+            "overdue"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "upcoming",
+          "title": "Upcoming",
+          "subtitle": "RemCTL",
+          "description": "Scheduled reminders, grouped by day.",
+          "mode": "view",
+          "keywords": [
+            "reminders",
+            "scheduled",
+            "week"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "flagged",
+          "title": "Flagged",
+          "subtitle": "RemCTL",
+          "description": "Flagged and urgent reminders.",
+          "mode": "view",
+          "keywords": [
+            "reminders",
+            "urgent"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-reminders",
+          "title": "Search Reminders",
+          "subtitle": "RemCTL",
+          "description": "Search every reminder by title, notes, list, section, tags, and links.",
+          "mode": "view",
+          "keywords": [
+            "reminders",
+            "find",
+            "all"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "my-lists",
+          "title": "My Lists",
+          "subtitle": "RemCTL",
+          "description": "Lists, groups, and smart lists with their counts and real Reminders badges.",
+          "mode": "view",
+          "keywords": [
+            "reminders",
+            "lists",
+            "smart lists",
+            "groups"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-list",
+          "title": "Show List",
+          "subtitle": "RemCTL",
+          "description": "Open one list by name. Used by quicklinks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-reminder",
+          "title": "Add Reminder",
+          "subtitle": "RemCTL",
+          "description": "Create a reminder with every field Reminders supports.",
+          "mode": "view",
+          "keywords": [
+            "new",
+            "create",
+            "reminder",
+            "task"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-add",
+          "title": "Quick Add Reminder",
+          "subtitle": "RemCTL",
+          "description": "Add a reminder from root search. Supports #tags, !priority, and @list in the title.",
+          "mode": "no-view",
+          "keywords": [
+            "new",
+            "create",
+            "reminder"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Reminders Menu Bar",
+          "subtitle": "RemCTL",
+          "description": "Today's reminders in the menu bar. Click to complete, ⌥-click to open in Reminders.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "menuBarStyle",
+              "title": "Menu Bar Title",
+              "description": "What the menu bar item shows next to its icon.",
+              "type": "dropdown",
+              "required": false,
+              "default": "count",
+              "data": [
+                {
+                  "title": "Count due today",
+                  "value": "count"
+                },
+                {
+                  "title": "Next reminder",
+                  "value": "next"
+                },
+                {
+                  "title": "Icon only",
+                  "value": "icon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recently-deleted",
+          "title": "Recently Deleted Reminders",
+          "subtitle": "RemCTL",
+          "description": "Recover reminders deleted in the last 30 days.",
+          "mode": "view",
+          "keywords": [
+            "restore",
+            "undo",
+            "trash"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "templates",
+          "title": "Reminder Templates",
+          "subtitle": "RemCTL",
+          "description": "Apply, inspect, and delete saved Reminders templates.",
+          "mode": "view",
+          "keywords": [
+            "template",
+            "checklist"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "remind-me-about-tab",
+          "title": "Remind Me About This Tab",
+          "subtitle": "RemCTL",
+          "description": "Save the frontmost browser tab as a reminder with a rich link.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-selection",
+          "title": "Add Selected Text as Reminder",
+          "subtitle": "RemCTL",
+          "description": "Create a reminder from the text selected in the frontmost app.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "import-reminders",
+          "title": "Import Reminders",
+          "subtitle": "RemCTL",
+          "description": "Validate and import reminders from a RemCTL JSON export.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "remctl-status",
+          "title": "RemCTL Status",
+          "subtitle": "RemCTL",
+          "description": "Health report, permissions, and statistics.",
+          "mode": "view",
+          "keywords": [
+            "doctor",
+            "stats",
+            "permissions"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultList",
+          "title": "Default List",
+          "description": "Where new reminders go when no list is chosen. Leave empty to use Reminders' default list.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Inbox"
+        },
+        {
+          "name": "privateFeatures",
+          "title": "Reminders Features",
+          "description": "Sections, synced tags, rich links, subtasks, urgent, early reminders, and list appearance use RemCTL's private ReminderKit helper.",
+          "type": "checkbox",
+          "label": "Use private Reminders features",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "remctlPath",
+          "title": "RemCTL Path",
+          "description": "The remctl command. Leave empty for ~/bin/remctl.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "~/bin/remctl"
+        },
+        {
+          "name": "pythonPath",
+          "title": "Python",
+          "description": "Python 3.10 or later to run remctl. Leave empty to find one automatically.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Automatic"
+        }
+      ]
+    },
+    {
       "name": "remember-the-date",
       "title": "Remember the Date",
       "description": "Save important dates and countdowns, see the next one and all upcoming dates in the menu bar, and manage dates with AI.",
@@ -250026,6 +252534,83 @@
           "title": "Personal Access Token",
           "description": "Your Rewiser personal API key. Get it from your Rewiser profile settings.",
           "placeholder": "Enter your personal access token"
+        }
+      ]
+    },
+    {
+      "name": "rex-mission-control",
+      "title": "Rex Mission Control",
+      "description": "Search and manage your Rex terminal sessions, monitor their activity and pilot your agents.",
+      "icon": "icon.png",
+      "author": "jasonshanks",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/jasonshanks/rex-mission-control",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/rex-mission-control",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "sessions",
+          "title": "Rex Sessions",
+          "description": "Filter Rex terminal sessions and open the selected one",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showTabsByDefault",
+              "title": "Default View",
+              "description": "Show each session's tabs when Rex Sessions opens.",
+              "type": "checkbox",
+              "label": "Toggle Tabs",
+              "default": false,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "title": "Rex Activity",
+          "description": "See current activity across Rex panes and jump to a pane",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showStatusIcon",
+              "title": "Status",
+              "description": "Show the status icon on each activity row.",
+              "type": "checkbox",
+              "label": "Icon",
+              "default": true,
+              "required": false
+            },
+            {
+              "name": "showStatusText",
+              "description": "Show the status text on each activity row.",
+              "type": "checkbox",
+              "label": "Text",
+              "default": true,
+              "required": false
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "cliPath",
+          "title": "Rex CLI Path",
+          "description": "Path to the rex executable. Overrides PATH lookup.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -252634,6 +255219,117 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "rutracker",
+      "title": "RuTracker",
+      "description": "Search RuTracker torrents, browse forum categories, inspect topics and file lists, download .torrent files, and manage bookmarks and private messages.",
+      "icon": "extension-icon.png",
+      "author": "ooodnakov",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ooodnakov/rutracker",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/rutracker",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-torrents",
+          "title": "Search Torrents",
+          "subtitle": "RuTracker",
+          "description": "Search RuTracker torrents with category filters, sorting, status badges, file lists, and .torrent downloads",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-forums",
+          "title": "Browse Forums",
+          "subtitle": "RuTracker",
+          "description": "Browse RuTracker forum categories and subforums, explore topics, inspect details, and download .torrent files",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "inspect-topic",
+          "title": "Inspect Topic",
+          "subtitle": "RuTracker",
+          "description": "Look up any RuTracker topic by URL, ID, infohash, or magnet link with API metadata fallback, posts, and file lists",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "bookmarks-and-pm",
+          "title": "Bookmarks & Messages",
+          "subtitle": "RuTracker",
+          "description": "Manage RuTracker bookmarks, read private messages, inspect session and proxy status, and update session cookies",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "sessionCookies",
+          "type": "password",
+          "required": false,
+          "title": "Session Cookies",
+          "placeholder": "bb_session=...; cf_clearance=...",
+          "description": "RuTracker session cookies as a Cookie header, Cookie-Editor JSON, Netscape cookies.txt, or bare bb_session token."
+        },
+        {
+          "name": "cookieFilePath",
+          "type": "file",
+          "required": false,
+          "title": "Cookie File",
+          "description": "Optional local JSON or Netscape cookies.txt file exported from your browser for RuTracker authentication."
+        },
+        {
+          "name": "userAgent",
+          "type": "textfield",
+          "required": false,
+          "title": "Browser User-Agent",
+          "placeholder": "Paste navigator.userAgent from your browser",
+          "description": "Optional User-Agent matching the browser used to obtain cf_clearance cookies."
+        },
+        {
+          "name": "proxyUrl",
+          "type": "textfield",
+          "required": false,
+          "title": "HTTP/HTTPS Proxy URL",
+          "placeholder": "http://127.0.0.1:7890",
+          "description": "Optional HTTP or HTTPS proxy URL used for RuTracker forum and public API requests."
+        },
+        {
+          "name": "siteOrigin",
+          "type": "textfield",
+          "required": false,
+          "default": "https://rutracker.org",
+          "title": "RuTracker Site Origin",
+          "placeholder": "https://rutracker.org",
+          "description": "Base HTTPS origin for RuTracker forum requests (defaults to https://rutracker.org)."
+        },
+        {
+          "name": "downloadDirectory",
+          "type": "directory",
+          "required": false,
+          "title": "Torrent Download Folder",
+          "description": "Optional destination folder for downloaded .torrent files (defaults to your Downloads folder)."
+        }
+      ]
     },
     {
       "name": "saasflow",
@@ -255269,6 +257965,426 @@
       "preferences": []
     },
     {
+      "name": "screen-magnifier",
+      "title": "Screen Magnifier",
+      "description": "Magnify the screen around your cursor with a live zoom lens, and copy the color under it as HEX, RGB, HSL, OKLCH or a custom format.",
+      "icon": "extension-icon.png",
+      "author": "deswolf",
+      "contributors": [],
+      "categories": [
+        "Design Tools",
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/deswolf/screen-magnifier",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/screen-magnifier",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "toggle-magnifier",
+          "title": "Toggle Magnifier",
+          "subtitle": "Screen Magnifier",
+          "description": "Show or hide a magnifying lens that follows the mouse cursor.",
+          "mode": "no-view",
+          "keywords": [
+            "zoom",
+            "magnify",
+            "magnifier",
+            "loupe",
+            "lens",
+            "color",
+            "colour",
+            "picker",
+            "eyedropper",
+            "pixel"
+          ],
+          "icon": "command-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "recent-colors",
+          "title": "Recent Colors",
+          "subtitle": "Screen Magnifier",
+          "description": "Browse the colors you copied with the lens, and copy or paste them in any format.",
+          "mode": "view",
+          "keywords": [
+            "color",
+            "colour",
+            "history",
+            "picker",
+            "palette",
+            "hex"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "closeKey",
+          "title": "Close Shortcut",
+          "description": "Closes the lens. Only active while the lens is on.",
+          "type": "dropdown",
+          "required": false,
+          "default": "escape",
+          "data": [
+            {
+              "title": "Escape",
+              "value": "escape"
+            },
+            {
+              "title": "⌥ Escape",
+              "value": "opt-escape"
+            },
+            {
+              "title": "Off",
+              "value": "off"
+            }
+          ]
+        },
+        {
+          "name": "zoomKeys",
+          "title": "Zoom Shortcuts",
+          "description": "Zoom in and out. Only active while the lens is on.",
+          "type": "dropdown",
+          "required": false,
+          "default": "ctrl",
+          "data": [
+            {
+              "title": "⌃ = / ⌃ −",
+              "value": "ctrl"
+            },
+            {
+              "title": "⌥ = / ⌥ −",
+              "value": "opt"
+            },
+            {
+              "title": "⌃⌥ = / ⌃⌥ −",
+              "value": "ctrl-opt"
+            },
+            {
+              "title": "⌘ = / ⌘ −",
+              "value": "cmd"
+            },
+            {
+              "title": "Off",
+              "value": "off"
+            }
+          ]
+        },
+        {
+          "name": "copyKey",
+          "title": "Copy Color Shortcut",
+          "description": "Turns Copy Color on or off while the lens is on.",
+          "type": "dropdown",
+          "required": false,
+          "default": "ctrl-opt",
+          "data": [
+            {
+              "title": "⌃⌥ C",
+              "value": "ctrl-opt"
+            },
+            {
+              "title": "⌃ C",
+              "value": "ctrl"
+            },
+            {
+              "title": "⇧⌘ C",
+              "value": "shift-cmd"
+            },
+            {
+              "title": "Off",
+              "value": "off"
+            }
+          ]
+        },
+        {
+          "name": "copyColor",
+          "title": "Copy Color",
+          "label": "Start with Copy Color on",
+          "description": "While Copy Color is on, clicking copies the color under the cursor instead of clicking the app underneath.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "colorFormat",
+          "title": "Color Format",
+          "description": "Format of copied colors and the live readout.",
+          "type": "dropdown",
+          "required": false,
+          "default": "hex",
+          "data": [
+            {
+              "title": "HEX · #1E90FF",
+              "value": "hex"
+            },
+            {
+              "title": "HEX · 1E90FF",
+              "value": "hex-bare"
+            },
+            {
+              "title": "RGB · rgb(30, 144, 255)",
+              "value": "rgb"
+            },
+            {
+              "title": "RGB · rgb(30 144 255)",
+              "value": "rgb-space"
+            },
+            {
+              "title": "RGB · 30, 144, 255",
+              "value": "rgb-commas"
+            },
+            {
+              "title": "RGB · 30 144 255",
+              "value": "rgb-bare"
+            },
+            {
+              "title": "HSL · hsl(210, 100%, 56%)",
+              "value": "hsl"
+            },
+            {
+              "title": "HSL · hsl(210 100% 56%)",
+              "value": "hsl-space"
+            },
+            {
+              "title": "HSL · 210 100% 56%",
+              "value": "hsl-bare"
+            },
+            {
+              "title": "OKLCH · oklch(65.2% 0.19 253)",
+              "value": "oklch"
+            },
+            {
+              "title": "OKLCH · oklch(0.652 0.19 253)",
+              "value": "oklch-number"
+            },
+            {
+              "title": "OKLAB · oklab(65.2% -0.055 -0.182)",
+              "value": "oklab"
+            },
+            {
+              "title": "HSB · 210° 88% 100%",
+              "value": "hsb"
+            },
+            {
+              "title": "P3 · color(display-p3 0.272 0.556 0.969)",
+              "value": "p3"
+            }
+          ]
+        },
+        {
+          "name": "customColorFormat",
+          "title": "Custom Color Format",
+          "description": "Overrides Color Format when filled in; leave empty to use Color Format. Placeholders: {HEX} {hex} {r} {g} {b} {rf} {gf} {bf} {h} {s} {l} {hb} {sb} {bb} {L} {L%} {C} {H} {okA} {okB} {p3r} {p3g} {p3b}",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Color(red: {rf}, green: {gf}, blue: {bf})"
+        },
+        {
+          "name": "readout",
+          "title": "Readout",
+          "label": "Live color readout",
+          "description": "Show the color under the cursor at the bottom of the lens. Always shown while Copy Color is on.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "zoom",
+          "title": "Starting Zoom",
+          "description": "Magnification used when the magnifier turns on.",
+          "type": "dropdown",
+          "required": false,
+          "default": "2",
+          "data": [
+            {
+              "title": "1.5×",
+              "value": "1.5"
+            },
+            {
+              "title": "2×",
+              "value": "2"
+            },
+            {
+              "title": "3×",
+              "value": "3"
+            },
+            {
+              "title": "4×",
+              "value": "4"
+            },
+            {
+              "title": "6×",
+              "value": "6"
+            },
+            {
+              "title": "8×",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "title": "Lens Size",
+          "description": "Diameter of the lens in points.",
+          "type": "dropdown",
+          "required": false,
+          "default": "240",
+          "data": [
+            {
+              "title": "Small (160)",
+              "value": "160"
+            },
+            {
+              "title": "Medium (240)",
+              "value": "240"
+            },
+            {
+              "title": "Large (360)",
+              "value": "360"
+            },
+            {
+              "title": "Extra Large (480)",
+              "value": "480"
+            }
+          ]
+        },
+        {
+          "name": "shape",
+          "title": "Lens Shape",
+          "description": "Shape of the lens.",
+          "type": "dropdown",
+          "required": false,
+          "default": "circle",
+          "data": [
+            {
+              "title": "Circle",
+              "value": "circle"
+            },
+            {
+              "title": "Square",
+              "value": "square"
+            },
+            {
+              "title": "Rounded Square",
+              "value": "rounded"
+            },
+            {
+              "title": "Squircle",
+              "value": "squircle"
+            }
+          ]
+        },
+        {
+          "name": "border",
+          "title": "Border",
+          "description": "Color and thickness of the lens outline.",
+          "type": "dropdown",
+          "required": false,
+          "default": "none",
+          "data": [
+            {
+              "title": "None",
+              "value": "none"
+            },
+            {
+              "title": "White · Thin",
+              "value": "white-1"
+            },
+            {
+              "title": "White · Medium",
+              "value": "white-2"
+            },
+            {
+              "title": "White · Thick",
+              "value": "white-4"
+            },
+            {
+              "title": "Black · Thin",
+              "value": "black-1"
+            },
+            {
+              "title": "Black · Medium",
+              "value": "black-2"
+            },
+            {
+              "title": "Black · Thick",
+              "value": "black-4"
+            },
+            {
+              "title": "Accent · Thin",
+              "value": "accent-1"
+            },
+            {
+              "title": "Accent · Medium",
+              "value": "accent-2"
+            },
+            {
+              "title": "Accent · Thick",
+              "value": "accent-4"
+            }
+          ]
+        },
+        {
+          "name": "marker",
+          "title": "Center Marker",
+          "description": "Marks the exact point under the cursor.",
+          "type": "dropdown",
+          "required": false,
+          "default": "none",
+          "data": [
+            {
+              "title": "None",
+              "value": "none"
+            },
+            {
+              "title": "Dot",
+              "value": "dot"
+            },
+            {
+              "title": "Crosshair",
+              "value": "crosshair"
+            }
+          ]
+        },
+        {
+          "name": "shadow",
+          "title": "Appearance",
+          "label": "Drop shadow",
+          "description": "Draw a shadow under the lens.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "rememberZoom",
+          "title": "Zoom",
+          "label": "Remember zoom between sessions",
+          "description": "Start at the last zoom level used instead of Starting Zoom.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "smooth",
+          "title": "Rendering",
+          "label": "Smooth magnified pixels",
+          "description": "Interpolate pixels instead of showing them as crisp blocks.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "screen-math",
       "title": "Screen Math",
       "description": "Sum the numbers in a selected area of your Mac screen by capturing and reading them.",
@@ -256985,6 +260101,15 @@
           "title": "Search Tabs",
           "subtitle": "Search Browser",
           "description": "Browse and search open, pinned, and iCloud tabs in Search Browser",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "close-tabs",
+          "title": "Close Tabs",
+          "subtitle": "Search Browser",
+          "description": "List all open tabs in Search Browser and press Return to close the selected tab",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -260279,24 +263404,7 @@
           "mode": "view",
           "keywords": [],
           "icon": "command-icon.png",
-          "preferences": [
-            {
-              "name": "openWithApp",
-              "type": "appPicker",
-              "required": true,
-              "title": "Open With (Required)",
-              "description": "Open with",
-              "default": "Terminal"
-            },
-            {
-              "name": "environmentPath",
-              "type": "textfield",
-              "required": true,
-              "title": "Environment Path",
-              "description": "Colon-separated PATH (Unix-style), e.g /usr/local/bin:/usr/bin",
-              "default": "/usr/local/bin:/usr/bin:/opt/homebrew/bin:/run/current-system/sw/bin"
-            }
-          ]
+          "preferences": []
         },
         {
           "name": "cmd-connect-window",
@@ -260306,24 +263414,7 @@
           "mode": "view",
           "keywords": [],
           "icon": "command-icon.png",
-          "preferences": [
-            {
-              "name": "openWithApp",
-              "type": "appPicker",
-              "required": true,
-              "title": "Open With (Required)",
-              "description": "Open with",
-              "default": "Terminal"
-            },
-            {
-              "name": "environmentPath",
-              "type": "textfield",
-              "required": true,
-              "title": "Environment Path",
-              "description": "Colon-separated PATH (Unix-style), e.g /usr/local/bin:/usr/bin",
-              "default": "/usr/local/bin:/usr/bin:/opt/homebrew/bin:/run/current-system/sw/bin"
-            }
-          ]
+          "preferences": []
         },
         {
           "name": "cmd-search",
@@ -260336,24 +263427,7 @@
             "all"
           ],
           "icon": "command-icon.png",
-          "preferences": [
-            {
-              "name": "openWithApp",
-              "type": "appPicker",
-              "required": true,
-              "title": "Open With (Required)",
-              "description": "Open with",
-              "default": "Terminal"
-            },
-            {
-              "name": "environmentPath",
-              "type": "textfield",
-              "required": true,
-              "title": "Environment Path",
-              "description": "Colon-separated PATH (Unix-style), e.g /usr/local/bin:/usr/bin",
-              "default": "/usr/local/bin:/usr/bin:/opt/homebrew/bin:/run/current-system/sw/bin"
-            }
-          ]
+          "preferences": []
         },
         {
           "name": "cmd-connect-browser-worktree",
@@ -260363,27 +263437,37 @@
           "mode": "no-view",
           "keywords": [],
           "icon": "command-icon.png",
-          "preferences": [
-            {
-              "name": "openWithApp",
-              "type": "appPicker",
-              "required": true,
-              "title": "Open With (Required)",
-              "description": "Open with",
-              "default": "Terminal"
-            },
-            {
-              "name": "environmentPath",
-              "type": "textfield",
-              "required": true,
-              "title": "Environment Path",
-              "description": "Colon-separated PATH (Unix-style), e.g /usr/local/bin:/usr/bin",
-              "default": "/usr/local/bin:/usr/bin:/opt/homebrew/bin:/run/current-system/sw/bin"
-            }
-          ]
+          "preferences": []
+        },
+        {
+          "name": "cmd-connect-clipboard-worktree",
+          "title": "Connect to Worktree from Clipboard",
+          "subtitle": "Sesh",
+          "description": "Open a worktree for the issue or pull request link on your clipboard, creating it if needed.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "command-icon.png",
+          "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "openWithApp",
+          "type": "appPicker",
+          "required": true,
+          "title": "Open With",
+          "description": "Terminal app to bring to the front after connecting",
+          "default": "Terminal"
+        },
+        {
+          "name": "environmentPath",
+          "type": "textfield",
+          "required": true,
+          "title": "Environment Path",
+          "description": "Colon-separated PATH (Unix-style), e.g /usr/local/bin:/usr/bin",
+          "default": "/usr/local/bin:/usr/bin:/opt/homebrew/bin:/run/current-system/sw/bin"
+        }
+      ]
     },
     {
       "name": "session",
@@ -288725,7 +291809,9 @@
       ],
       "categories": [],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "version": "1.2.3",
       "storeUrl": "https://www.raycast.com/pernielsentikaer/tableplus",
       "source": {
@@ -290665,7 +293751,7 @@
       "platforms": [
         "macOS"
       ],
-      "version": "1.0.95",
+      "version": "1.0.98",
       "storeUrl": "https://www.raycast.com/praveenjuge/teak-raycast",
       "source": {
         "type": "github-monorepo",
@@ -290783,15 +293869,7 @@
           "preferences": []
         }
       ],
-      "preferences": [
-        {
-          "name": "apiKey",
-          "title": "API Key",
-          "type": "password",
-          "required": false,
-          "description": "Optional. Only if you prefer an API key to browser sign-in. Make one in Teak Settings > Integrations > API keys."
-        }
-      ]
+      "preferences": []
     },
     {
       "name": "team-time",
@@ -295586,7 +298664,7 @@
     {
       "name": "the-downloader",
       "title": "The Downloader",
-      "description": "Download YouTube and other videos, audio, image galleries, Spotify music and webpages with yt-dlp, and chat with AI about any video or article.",
+      "description": "Download YouTube and other videos, audio, image galleries and webpages with yt-dlp, and chat with AI about any video or article.",
       "icon": "icon.png",
       "author": "Stheno",
       "contributors": [],
@@ -296200,59 +299278,6 @@
           "required": false
         },
         {
-          "name": "spotifyAudioFormat",
-          "title": "Spotify: Audio Format",
-          "description": "Default audio format for Spotify downloads.",
-          "type": "dropdown",
-          "default": "mp3",
-          "required": false,
-          "data": [
-            {
-              "title": "MP3",
-              "value": "mp3"
-            },
-            {
-              "title": "M4A",
-              "value": "m4a"
-            },
-            {
-              "title": "Opus",
-              "value": "opus"
-            },
-            {
-              "title": "FLAC",
-              "value": "flac"
-            }
-          ]
-        },
-        {
-          "name": "spotifyClientId",
-          "title": "Spotify: Client ID",
-          "description": "Needed for Spotify downloads; the app needs Spotify Premium. One-time setup: see SPOTIFY.md.",
-          "placeholder": "Client ID from your Spotify app",
-          "type": "textfield",
-          "default": "",
-          "required": false
-        },
-        {
-          "name": "spotifyClientSecret",
-          "title": "Spotify: Client Secret",
-          "description": "Spotify Developer app Client Secret. Pairs with Client ID above. Stored as a password.",
-          "placeholder": "Client Secret from your Spotify app",
-          "type": "password",
-          "default": "",
-          "required": false
-        },
-        {
-          "name": "spotifyUserAuth",
-          "title": "Spotify: User Authentication",
-          "description": "For private playlists and your library: your browser opens once to authorize. Setup: SPOTIFY.md.",
-          "type": "checkbox",
-          "label": "Use browser OAuth for private content",
-          "default": false,
-          "required": false
-        },
-        {
           "name": "webpageSaveMode",
           "title": "Webpage: Save Mode",
           "description": "Default for saved webpages. Complete embeds everything; Lightweight strips JavaScript; Markdown keeps the article's text, links and images as a .md file (no monolith needed).",
@@ -296365,14 +299390,6 @@
           "name": "galleryDlPath",
           "title": "Advanced: gallery-dl Path",
           "description": "Leave empty to use the one The Downloader finds or installs. Custom: `which gallery-dl` (macOS) or `where gallery-dl` (Windows) shows yours.",
-          "placeholder": "Found automatically",
-          "type": "textfield",
-          "required": false
-        },
-        {
-          "name": "spotDlPath",
-          "title": "Advanced: spotDL Path",
-          "description": "Leave empty to use the copy The Downloader downloads. Custom: `which spotdl` (macOS) or `where spotdl` (Windows) shows yours.",
           "placeholder": "Found automatically",
           "type": "textfield",
           "required": false
@@ -310789,7 +313806,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/andresmorelos/tuya-smart",
       "source": {
@@ -310810,7 +313828,7 @@
         {
           "name": "menubar",
           "title": "Tuya Smart Menu Bar",
-          "description": "Toggle your pinned switches from the menu bar",
+          "description": "Toggle your pinned switches from the menu bar (macOS only)",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -310818,7 +313836,7 @@
         {
           "name": "control-device",
           "title": "Control Device",
-          "description": "Turn a device on or off from a deeplink, for Shortcuts and Siri",
+          "description": "Turn a device on or off from a deeplink, for Shortcuts, Siri or any tool that can open a URL",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -330107,7 +333125,7 @@
     {
       "name": "wispr-flow",
       "title": "Wispr Flow",
-      "description": "Search your Wispr Flow transcription history, manage your custom dictionary, toggle voice dictation and paste your last transcript.",
+      "description": "Search your Wispr Flow transcription history, manage your custom dictionary, toggle voice dictation and Notetaker, and paste your last transcript.",
       "icon": "icon.png",
       "author": "carterm",
       "contributors": [
@@ -330115,7 +333133,8 @@
         "mattiacolombomc",
         "yonn",
         "traviscooksfdc",
-        "tim_gailey"
+        "tim_gailey",
+        "andy_slezak"
       ],
       "categories": [
         "Productivity",
@@ -330184,6 +333203,42 @@
           "title": "Stop Recording",
           "subtitle": "Wispr Flow",
           "description": "Stop Wispr Flow voice dictation",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-notetaker",
+          "title": "Toggle Notetaker",
+          "subtitle": "Wispr Flow",
+          "description": "Start a Wispr Flow Notetaker recording, or stop the one in progress",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-notetaker",
+          "title": "Start Notetaker",
+          "subtitle": "Wispr Flow",
+          "description": "Start a new Wispr Flow Notetaker recording",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-notetaker",
+          "title": "Stop Notetaker",
+          "subtitle": "Wispr Flow",
+          "description": "Stop the Wispr Flow Notetaker recording in progress",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-notetaker",
+          "title": "Open Notetaker",
+          "subtitle": "Wispr Flow",
+          "description": "Open the Notetaker page in Wispr Flow",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -337701,7 +340756,8 @@
         "alexstrnik",
         "zach",
         "gnostic",
-        "danieltsam"
+        "danieltsam",
+        "adiusz"
       ],
       "categories": [
         "Media",
