@@ -14,6 +14,26 @@ const compileString = (template: string, vars: any) => {
 /** `$query` 按字面量替换，查询串中的 `$` 不参与替换模式。 */
 const substituteQuery = (template: string, query: string) => template.replaceAll('$query', () => query);
 
+/**
+ * listView / view 用关键词或触发词本身打开时，这段文字只用来定位命令。
+ * 插件内搜索词留空；`cp hello` 这类触发词后的内容仍由 trigger 分支单独取出。
+ */
+const queryForCommand = (command: IPluginCommand, input: string) => {
+  if (command.mode !== 'listView' && command.mode !== 'view') return input;
+  const normalized = input.trim().toLowerCase();
+  if (!normalized) return input;
+  const isEntry = (command.matches ?? []).some((match) => {
+    if (match.type === 'text') {
+      return match.keywords.some(item => item.trim().toLowerCase() === normalized);
+    }
+    if (match.type === 'trigger') {
+      return match.triggers.some(item => item.trim().toLowerCase() === normalized);
+    }
+    return false;
+  });
+  return isEntry ? '' : input;
+};
+
 const pinyinHighlight = (words: string, pinyin: string, indexes: readonly number[]) => {
   let startIndex = -1;
   const pinyinArr = pinyin.split(' ');
@@ -154,7 +174,7 @@ export const handleQuery = async (input: { keyword: string, files?: File[] }) =>
     const textMatch = result.obj.command.matches?.find((match): match is ICommandTextMatch => match.type === 'text');
     resultsMap.set(command, {
       owner: result.obj.owner,
-      query: keyword,
+      query: queryForCommand(result.obj.command, keyword),
       command: result.obj.command,
       ...(textMatch ? { match: textMatch, result: { keyword } } : {}),
     });
