@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T00:08:31.105Z",
+  "generatedAt": "2026-12-08T06:08:50.951Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "683d273f0e2683b11cbbf4724fe85f29fedc9057"
+    "commit": "e5ecd13543ff2b4e06b52dcc8535740f355f0c0a"
   },
-  "count": 3742,
+  "count": 3780,
   "extensions": [
     {
       "name": "0x0",
@@ -3990,6 +3990,77 @@
       "preferences": []
     },
     {
+      "name": "after-effects-render",
+      "title": "After Effects Render",
+      "description": "Render comps or the render queue with your installed After Effects in the background, then follow progress and stop renders.",
+      "icon": "extension-icon.png",
+      "author": "vigs",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Design Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/vigs/after-effects-render",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/after-effects-render",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "render-comp",
+          "title": "Render Comp",
+          "subtitle": "After Effects",
+          "description": "Render one comp, or the saved render queue, of an After Effects project in the background.",
+          "mode": "view",
+          "keywords": [
+            "after effects",
+            "aerender",
+            "render queue",
+            "export",
+            "ae"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "manage-renders",
+          "title": "Manage Renders",
+          "subtitle": "After Effects",
+          "description": "See running and finished renders, follow their progress, and stop a render.",
+          "mode": "view",
+          "keywords": [
+            "after effects",
+            "aerender",
+            "render progress",
+            "stop render",
+            "ae"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "check-renders",
+          "title": "Check Renders",
+          "subtitle": "After Effects",
+          "description": "Checks renders in the background and tells you when one finishes or fails.",
+          "mode": "no-view",
+          "keywords": [
+            "after effects",
+            "aerender",
+            "notify",
+            "render finished"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "ag-audioflow",
       "title": "AG AudioFlow",
       "description": "Convert, trim silence, normalize, fade and change the volume or speed of audio files on your Mac with FFmpeg, including batch processing.",
@@ -4501,7 +4572,8 @@
         "Jakoss",
         "laughing",
         "ridemountainpig",
-        "baller_jay"
+        "baller_jay",
+        "carneiro"
       ],
       "categories": [
         "Productivity"
@@ -7326,7 +7398,7 @@
           "name": "search-uploads",
           "title": "Search Uploads",
           "subtitle": "Aktar",
-          "description": "Search your upload history, copy links in any format, make and copy short links with their clicks, show QR codes, replace a file while keeping its link, and delete uploads.",
+          "description": "Search your upload history, see tags and stars, star uploads, copy links in any format, make and copy short links with their clicks, show QR codes, replace a file while keeping its link, and delete uploads.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -19343,6 +19415,97 @@
       ]
     },
     {
+      "name": "atuin",
+      "title": "Atuin",
+      "description": "Search and paste past commands from your Atuin shell history, filter by exit status or folder, and see stats (requires the Atuin CLI).",
+      "icon": "atuin.png",
+      "author": "saadel",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/saadel/atuin",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/atuin",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Shell History",
+          "subtitle": "Atuin",
+          "description": "Search your Atuin shell history and paste a command into the frontmost app",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stats",
+          "title": "Shell Stats",
+          "subtitle": "Atuin",
+          "description": "Your most used and most failing commands, busiest folders, days and hours, and sync status",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "atuinPath",
+          "type": "file",
+          "title": "Atuin Path",
+          "required": false,
+          "description": "Path to the atuin binary. Leave empty to look in Homebrew, Cargo and ~/.atuin/bin."
+        },
+        {
+          "name": "limit",
+          "type": "dropdown",
+          "title": "Results",
+          "default": "300",
+          "required": false,
+          "description": "How many commands to fetch per search",
+          "data": [
+            {
+              "title": "100",
+              "value": "100"
+            },
+            {
+              "title": "300",
+              "value": "300"
+            },
+            {
+              "title": "1000",
+              "value": "1000"
+            }
+          ]
+        },
+        {
+          "name": "primaryAction",
+          "type": "dropdown",
+          "title": "Enter",
+          "default": "paste",
+          "required": false,
+          "description": "What Enter does with the selected command",
+          "data": [
+            {
+              "title": "Paste to Frontmost App",
+              "value": "paste"
+            },
+            {
+              "title": "Copy to Clipboard",
+              "value": "copy"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "audio-device",
       "title": "Set Audio Device",
       "description": "Switch audio input and output devices, set their volume, and keep your default device in place after sleep or Bluetooth reconnects.",
@@ -23251,6 +23414,77 @@
       ]
     },
     {
+      "name": "bear-blog",
+      "title": "Bear Blog",
+      "description": "Browse posts, upload images, publish drafts, and ask Raycast AI about your blog with an upgraded Bear Blog plan.",
+      "icon": "bear-blog.png",
+      "author": "narallee",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/narallee/bear-blog",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bear-blog",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "browse-posts",
+          "title": "Browse Posts",
+          "subtitle": "Bear Blog",
+          "description": "Read, edit, and publish posts from your blog",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-images",
+          "title": "Browse Images",
+          "subtitle": "Bear Blog",
+          "description": "Browse and upload images, preview them, and copy their links or Markdown",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-draft",
+          "title": "Create Post",
+          "subtitle": "Bear Blog",
+          "description": "Write a draft, publish a post or page, or schedule it for later",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiUrl",
+          "title": "API URL",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "https://bearblog.dev/my-blog/api/v1/",
+          "description": "The API URL from your Bear Blog dashboard under Settings → API"
+        },
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "type": "password",
+          "required": true,
+          "placeholder": "Paste your Bear Blog API key",
+          "description": "The API key for this blog from Settings → API"
+        }
+      ]
+    },
+    {
       "name": "beardtown",
       "title": "Beardtown",
       "description": "Browse food challenge stats, highlights and prizes for Beard Meats Food, the UK competitive eater.",
@@ -25814,7 +26048,7 @@
             {
               "name": "oneVersePerLine",
               "label": "Show one verse per line",
-              "description": "Display each verse on a separate line. Might separate verses into multiple lines, for ex. see Psalm 1 (ESV)",
+              "description": "Display each verse on a separate line.",
               "type": "checkbox",
               "required": false,
               "default": false
@@ -29972,6 +30206,271 @@
       ]
     },
     {
+      "name": "bloop",
+      "title": "Bloop",
+      "description": "Search, read, send and organize email with the Bloop.email Mac app, with an unread count in the menu bar and AI tools.",
+      "icon": "icon.png",
+      "author": "twinkalp10",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/twinkalp10/bloop",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bloop",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "inbox",
+          "title": "Inbox",
+          "subtitle": "Bloop",
+          "description": "Your newest mail across every account, with every action a keystroke away.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "unread"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-mail",
+          "title": "Search Mail",
+          "subtitle": "Bloop",
+          "description": "Search your mail in plain words, like \"invoice from Stripe this month\".",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "find"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "ask-bloop-ai",
+          "title": "Ask Bloop AI",
+          "subtitle": "Bloop",
+          "description": "Ask about your mail and get an answer from Bloop's own AI, with the AI and key you chose in Bloop. Free, no Raycast Pro needed.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "ai",
+            "question",
+            "summarize"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "browse-mailbox",
+          "title": "Browse Mailbox",
+          "subtitle": "Bloop",
+          "description": "Flagged, Snoozed, Sent, Drafts, Archive, Spam and All Mail, from every account or one.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "flagged",
+            "snoozed",
+            "sent",
+            "drafts",
+            "archive",
+            "spam"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "compose-email",
+          "title": "Compose Email",
+          "subtitle": "Bloop",
+          "description": "Write and send an email, now or later, or save it as a draft.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "new",
+            "write",
+            "send"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-send",
+          "title": "Quick Send",
+          "subtitle": "Bloop",
+          "description": "Send an email in one line, right from the Raycast bar.",
+          "mode": "no-view",
+          "keywords": [
+            "mail",
+            "email",
+            "send",
+            "write"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "follow-ups",
+          "title": "Follow-Ups",
+          "subtitle": "Bloop",
+          "description": "Emails you sent that are still waiting for a reply.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "waiting",
+            "reply",
+            "nudge"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "outbox",
+          "title": "Scheduled & Outbox",
+          "subtitle": "Bloop",
+          "description": "Emails waiting to go: send them now, change when, or don't send them.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "scheduled",
+            "send later",
+            "outbox"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "subscriptions",
+          "title": "Subscriptions",
+          "subtitle": "Bloop",
+          "description": "Every newsletter and promotion you get, how often you open them, and unsubscribe in a keystroke.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "newsletters",
+            "unsubscribe",
+            "promotions"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "templates",
+          "title": "Templates",
+          "subtitle": "Bloop",
+          "description": "Your Bloop templates, previewed, and one keystroke from a new email.",
+          "mode": "view",
+          "keywords": [
+            "mail",
+            "email",
+            "snippets",
+            "canned"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "unread-menu-bar",
+          "title": "Unread in Menu Bar",
+          "subtitle": "Bloop",
+          "description": "Your unread count in the menu bar, with your newest mail one click away.",
+          "mode": "menu-bar",
+          "keywords": [
+            "mail",
+            "email",
+            "unread",
+            "count",
+            "status"
+          ],
+          "preferences": [
+            {
+              "name": "showCount",
+              "type": "checkbox",
+              "required": false,
+              "default": true,
+              "title": "Menu Bar",
+              "label": "Show the unread count",
+              "description": "Show how many are unread next to the icon."
+            }
+          ]
+        },
+        {
+          "name": "check-mail",
+          "title": "Check for New Mail",
+          "subtitle": "Bloop",
+          "description": "Ask every account for new mail now.",
+          "mode": "no-view",
+          "keywords": [
+            "mail",
+            "email",
+            "sync",
+            "refresh",
+            "fetch"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "undo",
+          "title": "Undo Last Change",
+          "subtitle": "Bloop",
+          "description": "Take back the last archive, move, label or snooze.",
+          "mode": "no-view",
+          "keywords": [
+            "mail",
+            "email",
+            "undo"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "open-bloop",
+          "title": "Open Bloop",
+          "subtitle": "Bloop",
+          "description": "Bring the Bloop.email window forward.",
+          "mode": "no-view",
+          "keywords": [
+            "mail",
+            "email",
+            "app"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "showPreview",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Lists",
+          "label": "Show the email beside the list",
+          "description": "Show the selected email's preview next to Inbox and Search results."
+        },
+        {
+          "name": "markReadOnOpen",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Reading",
+          "label": "Mark emails as read when opened",
+          "description": "Reading an email in Raycast marks it read in Bloop, as opening it there would."
+        },
+        {
+          "name": "bloopApp",
+          "type": "appPicker",
+          "required": false,
+          "title": "Bloop App",
+          "description": "Only needed if you keep more than one copy of Bloop.email. By default the extension uses the one that's open, or the one in Applications."
+        }
+      ]
+    },
+    {
       "name": "bluecat-ipam-lookup",
       "title": "BlueCat BAM Lookup",
       "description": "Look up IP addresses, CIDR networks and DNS records in BlueCat Address Manager (BAM) and open the matching page in the web UI.",
@@ -31410,6 +31909,136 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "brain-fm",
+      "title": "Brain.fm",
+      "description": "Control your signed-in Brain.fm player in a supported browser and see the current track, timer, and media session.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/brain-fm",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/brain-fm",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "now-playing",
+          "title": "Now Playing",
+          "subtitle": "Brain.fm",
+          "description": "Read the current Brain.fm track, playback state, timer, and media-session information.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "play",
+          "title": "Play",
+          "subtitle": "Brain.fm",
+          "description": "Resume your current Brain.fm session without toggling an already-playing session.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pause",
+          "title": "Pause",
+          "subtitle": "Brain.fm",
+          "description": "Pause your current Brain.fm session without toggling an already-paused session.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-play-pause",
+          "title": "Play/Pause",
+          "subtitle": "Brain.fm",
+          "description": "Toggle playback in your Brain.fm player tab.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "skip",
+          "title": "Skip Track",
+          "subtitle": "Brain.fm",
+          "description": "Use Brain.fm's Skip track control and verify the track changed.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "previous",
+          "title": "Previous Track",
+          "subtitle": "Brain.fm",
+          "description": "Use Brain.fm's Previous track control and verify the track changed.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Brain.fm Menu Bar",
+          "subtitle": "Brain.fm",
+          "description": "See the current Brain.fm track and timer in the menu bar and control playback.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showTitle",
+              "type": "checkbox",
+              "required": false,
+              "default": true,
+              "title": "Menu Bar Title",
+              "label": "Show the track name while playing",
+              "description": "Display the current track next to the icon while Brain.fm is playing."
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "browser",
+          "title": "Brain.fm Browser",
+          "description": "Browser containing your signed-in Brain.fm player tab. Other tabs and media apps are never controlled.",
+          "type": "dropdown",
+          "required": false,
+          "default": "dia",
+          "data": [
+            {
+              "title": "Dia",
+              "value": "dia"
+            },
+            {
+              "title": "Google Chrome",
+              "value": "chrome"
+            },
+            {
+              "title": "Brave",
+              "value": "brave"
+            },
+            {
+              "title": "Microsoft Edge",
+              "value": "edge"
+            },
+            {
+              "title": "Vivaldi",
+              "value": "vivaldi"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "braintick",
@@ -36820,11 +37449,11 @@
         {
           "name": "versionPath",
           "title": "Canary Version Path",
-          "description": "Optional. File on the canary that returns the commit it runs, looked up in each folder of the canary URL down to the host root. Empty = /build-info.json. It can return JSON with a commit, sha, revision or version field, or plain text holding only the commit.",
+          "description": "Optional. File on the canary that returns the commit it runs, looked up in each folder of the canary URL down to the host root. Empty = /index.html. It can be an HTML page that sets a global like window.__cxVersion=\"d2e2463\", JSON with a commit, sha, revision or version field, or plain text holding only the commit.",
           "type": "textfield",
           "required": false,
-          "default": "/build-info.json",
-          "placeholder": "/build-info.json"
+          "default": "/index.html",
+          "placeholder": "/index.html"
         }
       ]
     },
@@ -39915,7 +40544,8 @@
         "chrismessina",
         "alexi.build",
         "just_me",
-        "0xdhrv"
+        "0xdhrv",
+        "radouane-tamouss"
       ],
       "categories": [
         "Developer Tools",
@@ -40117,7 +40747,7 @@
           "type": "checkbox",
           "default": false,
           "title": "Behavior",
-          "description": "Keep the original casing as input to Capital Case, Title Case, and Sentence Case.",
+          "description": "Keep the original casing as input to Capital Case and Title Case.",
           "label": "Preserve Casing",
           "required": true
         },
@@ -44505,6 +45135,64 @@
       ]
     },
     {
+      "name": "clamshell",
+      "title": "Clamshell",
+      "description": "Control the Clamshell Mac app to keep your MacBook awake with the lid closed, return to normal lid sleep, and check its status.",
+      "icon": "extension-icon.png",
+      "author": "matyas_rathonyi",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/matyas_rathonyi/clamshell",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/clamshell",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "arm",
+          "title": "Arm Clamshell",
+          "description": "Keep your MacBook awake with the lid closed until you disarm, opening Clamshell if it is not running.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "disarm",
+          "title": "Disarm Clamshell",
+          "description": "Disarm Clamshell and return your MacBook to normal lid sleep.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle",
+          "title": "Toggle Clamshell",
+          "description": "Arm Clamshell when disarmed, or disarm it when armed or paused.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "status",
+          "title": "Clamshell Status",
+          "description": "Show whether Clamshell is armed, paused, disarmed, or not running.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "clarify",
       "title": "Clarify",
       "description": "Search companies and people in your Clarify CRM workspace.",
@@ -45788,6 +46476,59 @@
       "preferences": []
     },
     {
+      "name": "clean-folders",
+      "title": "Clean Folders",
+      "description": "Move the contents of Downloads, Desktop, or other configured folders to the Trash, all at once or one folder at a time.",
+      "icon": "icon.png",
+      "author": "chomamateusz",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chomamateusz/clean-folders",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/clean-folders",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "clean-all",
+          "title": "Clean All",
+          "subtitle": "Clean Folders",
+          "description": "Move the contents of all configured folders to the Trash",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clean-folder",
+          "title": "Clean Folder",
+          "subtitle": "Clean Folders",
+          "description": "Pick one of your configured folders and move its contents to the Trash",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "folders",
+          "type": "textfield",
+          "required": false,
+          "title": "Folders",
+          "description": "Comma-separated folders to clean (paths, ~ allowed)",
+          "placeholder": "~/Downloads, ~/Desktop",
+          "default": "~/Downloads, ~/Desktop"
+        }
+      ]
+    },
+    {
       "name": "clean-keyboard",
       "title": "Clean Keyboard",
       "description": "Lock your keyboard for a set time so you can clean it without triggering key presses.",
@@ -46708,6 +47449,120 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "cleft-notes",
+      "title": "Cleft Notes",
+      "description": "Search Cleft's synced notes and transcripts, and control voice capture using native Cleft Shortcuts actions.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/cleft-notes",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cleft-notes",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-notes",
+          "title": "Search Notes",
+          "subtitle": "Cleft",
+          "description": "Search titles, tags, summaries, and transcripts in Cleft Local Sync files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "latest-transcript",
+          "title": "Read Latest Transcript",
+          "subtitle": "Cleft",
+          "description": "Read and copy the transcript from your most recently created synced Cleft note.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-recording",
+          "title": "Start Voice Note",
+          "subtitle": "Cleft",
+          "description": "Run Cleft's native Start Recording action through Apple Shortcuts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-recording",
+          "title": "Stop and Save Recording",
+          "subtitle": "Cleft",
+          "description": "Run Cleft's native Stop Recording action through Apple Shortcuts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "continue-recording",
+          "title": "Continue Last Note",
+          "subtitle": "Cleft",
+          "description": "Run Cleft's native Continue Last Note action through Apple Shortcuts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "setup",
+          "title": "Configure Cleft Integration",
+          "subtitle": "Cleft",
+          "description": "Install native capture shortcuts and configure the Local Sync folder.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "syncFolder",
+          "type": "directory",
+          "required": false,
+          "title": "Local Sync Folder",
+          "description": "Choose the exact folder shown in Cleft Settings → Local Sync → Show path. Leave empty to try Cleft's default folders."
+        },
+        {
+          "name": "startShortcut",
+          "type": "textfield",
+          "required": false,
+          "title": "Start Recording Shortcut",
+          "default": "Raycast Cleft Start Recording",
+          "placeholder": "Raycast Cleft Start Recording",
+          "description": "Name of the Apple Shortcut containing Cleft's Start Recording action."
+        },
+        {
+          "name": "stopShortcut",
+          "type": "textfield",
+          "required": false,
+          "title": "Stop Recording Shortcut",
+          "default": "Raycast Cleft Stop Recording",
+          "placeholder": "Raycast Cleft Stop Recording",
+          "description": "Name of the Apple Shortcut containing Cleft's Stop Recording action."
+        },
+        {
+          "name": "continueShortcut",
+          "type": "textfield",
+          "required": false,
+          "title": "Continue Note Shortcut",
+          "default": "Raycast Cleft Continue Last Note",
+          "placeholder": "Raycast Cleft Continue Last Note",
+          "description": "Name of the Apple Shortcut containing Cleft's Continue Last Note action."
+        }
+      ]
     },
     {
       "name": "clerk",
@@ -49187,6 +50042,58 @@
           "type": "textfield",
           "default": "https://cloudstash.dev",
           "required": false
+        }
+      ]
+    },
+    {
+      "name": "cluely",
+      "title": "Cluely",
+      "description": "Browse Cluely meetings and copy summaries and transcripts using the official Cluely CLI and a signed-in Cluely account.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/cluely",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cluely",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "meetings",
+          "title": "Browse Meetings",
+          "subtitle": "Cluely",
+          "description": "Filter and search loaded Cluely sessions, then preview and copy their notes",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "connection",
+          "title": "Check Cluely Connection",
+          "subtitle": "Cluely",
+          "description": "Verify the official Cluely CLI installation and account sign-in",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "cliPath",
+          "type": "file",
+          "required": false,
+          "title": "Cluely CLI Path",
+          "description": "Optional absolute path to the official cluely executable. By default, common Homebrew and local install paths are checked."
         }
       ]
     },
@@ -55530,6 +56437,156 @@
       "preferences": []
     },
     {
+      "name": "contrast-picker",
+      "title": "Contrast Picker",
+      "description": "Pick colors from anywhere on screen, check WCAG 2.2 and APCA contrast, test a whole palette and color blindness, and copy an accessible fix.",
+      "icon": "icon.png",
+      "author": "omegaskiller",
+      "contributors": [],
+      "categories": [
+        "Design Tools",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/omegaskiller/contrast-picker",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/contrast-picker",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "pick-and-check",
+          "title": "Pick & Check Contrast",
+          "subtitle": "Contrast Picker",
+          "description": "Pick the text color, then the background color, and see the contrast result with fixes.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-region",
+          "title": "Check Region",
+          "subtitle": "Contrast Picker",
+          "description": "Drag a box around text on the screen. The text color and the background are found for you.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-contrast",
+          "title": "Check Contrast",
+          "subtitle": "Contrast Picker",
+          "description": "Check the contrast of two colors. Prefills from your last two copied colors.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pick-palette",
+          "title": "Pick Palette",
+          "subtitle": "Contrast Picker",
+          "description": "Pick colors from the screen one after another. Press Escape to see every pair in Palette Matrix.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "palette-matrix",
+          "title": "Palette Matrix",
+          "subtitle": "Contrast Picker",
+          "description": "Check the contrast of every pair in a palette of 2 to 10 colors.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "color-blindness",
+          "title": "Check Color Blindness",
+          "subtitle": "Contrast Picker",
+          "description": "See two colors as people with protanopia, deuteranopia, tritanopia and achromatopsia see them, with contrast for each.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-palette",
+          "title": "Generate Accessible Palette",
+          "subtitle": "Contrast Picker",
+          "description": "Build a 50–950 palette around one color, see which steps pass on white and black, and copy it as Tailwind or CSS.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "fixTarget",
+          "title": "Primary Fix Target",
+          "description": "The standard that the main suggested fix must pass.",
+          "type": "dropdown",
+          "required": false,
+          "default": "aa",
+          "data": [
+            {
+              "title": "WCAG AA",
+              "value": "aa"
+            },
+            {
+              "title": "WCAG AAA",
+              "value": "aaa"
+            },
+            {
+              "title": "APCA",
+              "value": "apca"
+            },
+            {
+              "title": "WCAG Non-text (3:1)",
+              "value": "ui"
+            }
+          ]
+        },
+        {
+          "name": "copyFormat",
+          "title": "Primary Copy Format",
+          "description": "The format used when you press Return to copy the suggested fix.",
+          "type": "dropdown",
+          "required": false,
+          "default": "hex",
+          "data": [
+            {
+              "title": "HEX - #767676",
+              "value": "hex"
+            },
+            {
+              "title": "OKLCH - oklch(0.556 0 0)",
+              "value": "oklch"
+            },
+            {
+              "title": "RGB - rgb(118 118 118)",
+              "value": "rgb"
+            },
+            {
+              "title": "Tailwind - neutral-500",
+              "value": "tailwind"
+            }
+          ]
+        },
+        {
+          "name": "useClipboard",
+          "label": "Prefill from clipboard",
+          "description": "When a command opens without colors, use your last copied colors.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "control-d",
       "title": "Control D",
       "description": "View and rename Control D profiles, change DNS filters, log your IP to a device, and check whether you are connected to Control D.",
@@ -57764,6 +58821,67 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "cotypist",
+      "title": "Cotypist",
+      "description": "Read and control Cotypist default completions through its native Accessibility controls.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/cotypist",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cotypist",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "status",
+          "title": "Completion Status",
+          "subtitle": "Cotypist",
+          "description": "Read the native default completion setting and available model status",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "enable-default",
+          "title": "Enable Default Completions",
+          "subtitle": "Cotypist",
+          "description": "Enable completions by default with native state verification",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "disable-default",
+          "title": "Disable Default Completions",
+          "subtitle": "Cotypist",
+          "description": "Disable completions by default; individually enabled apps retain their overrides",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-default",
+          "title": "Toggle Default Completions",
+          "subtitle": "Cotypist",
+          "description": "Toggle the native default completion setting with state verification",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "count-numbers",
@@ -61210,6 +62328,85 @@
       "preferences": []
     },
     {
+      "name": "cuewake",
+      "title": "Cuewake",
+      "description": "Leave and find cues on apps and websites, set reminders, and revisit recent work with the required paid Cuewake Mac app.",
+      "icon": "extension-icon.png",
+      "author": "im_danny",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/im_danny/cuewake",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cuewake",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "where-was-i",
+          "title": "Where Was I",
+          "subtitle": "Cuewake",
+          "description": "Where you were before you got interrupted: pages, documents and apps you worked in and left, with what took you away. Then the cues waiting elsewhere.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "leave-cue",
+          "title": "Leave Cue",
+          "subtitle": "Cuewake",
+          "description": "Write your next step, then choose where it waits: here, or any app or website, with its icon. Works as a fallback command.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "remind-me",
+          "title": "Remind Me",
+          "subtitle": "Cuewake",
+          "description": "A reminder in one line: what, and when.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "leave-selected-text",
+          "title": "Leave Selected Text",
+          "subtitle": "Cuewake",
+          "description": "Select a line in any app and it waits right there for when you come back.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-library",
+          "title": "Open Library",
+          "subtitle": "Cuewake",
+          "description": "Open everything you've left in Cuewake.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-cues",
+          "title": "Search Cues",
+          "subtitle": "Cuewake",
+          "description": "Open Cuewake's search.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "cuid-generator",
       "title": "CUID Generator",
       "description": "Generate a new CUID (collision-resistant ID) and copy it to the clipboard.",
@@ -61457,11 +62654,13 @@
     },
     {
       "name": "cursor",
-      "title": "Cursor Documentation",
-      "description": "Search the Cursor AI code editor documentation and open the matching docs page.",
+      "title": "Grok Build Documentation",
+      "description": "Search the Grok Build AI code editor documentation and open the matching docs page.",
       "icon": "cursor-icon.png",
       "author": "degouville",
-      "contributors": [],
+      "contributors": [
+        "Hadi04"
+      ],
       "categories": [
         "Applications",
         "Developer Tools",
@@ -61482,10 +62681,15 @@
       "commands": [
         {
           "name": "index",
-          "title": "Search Cursor.sh Documentation",
-          "description": "Search the Cursor documentation right from Raycast",
+          "title": "Search Grok Build Documentation",
+          "description": "Search the Grok Build documentation right from Raycast.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "cursor.sh",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         }
       ],
@@ -61493,15 +62697,16 @@
     },
     {
       "name": "cursor-agents",
-      "title": "Cursor Agents",
-      "description": "Launch and manage Cursor background agents on your GitHub repositories, open their pull requests, and check agent status in the menu bar.",
+      "title": "Grok Build Agents",
+      "description": "Launch and manage Grok Build background agents on your GitHub repositories, open their pull requests, and check agent status in the menu bar.",
       "icon": "icon.png",
       "author": "thomas",
       "contributors": [
         "samuelkraft",
         "pernielsentikaer",
         "peduarte",
-        "ridemountainpig"
+        "ridemountainpig",
+        "Hadi04"
       ],
       "categories": [
         "Developer Tools"
@@ -61522,28 +62727,43 @@
         {
           "name": "launch-agent",
           "title": "Launch Agent",
-          "subtitle": "Cursor Agents",
+          "subtitle": "Grok Build Agents",
           "description": "Start a new background agent to work on your repository.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "launch",
+            "new agent"
+          ],
           "preferences": []
         },
         {
           "name": "list-agents",
           "title": "List Agents",
-          "subtitle": "Cursor Agents",
+          "subtitle": "Grok Build Agents",
           "description": "Check all your background agents from anywhere.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "agents",
+            "status"
+          ],
           "preferences": []
         },
         {
           "name": "menu-bar",
           "title": "Menu Bar Overview",
-          "subtitle": "Cursor Agents",
+          "subtitle": "Grok Build Agents",
           "description": "Check all your background agents from your menu bar.",
           "mode": "menu-bar",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "agents",
+            "menu bar"
+          ],
           "preferences": []
         }
       ],
@@ -61551,7 +62771,7 @@
         {
           "name": "apiKey",
           "title": "API Key",
-          "description": "Your Cursor API key",
+          "description": "Your Grok Build API key",
           "type": "password",
           "placeholder": "key_...",
           "required": true
@@ -61966,8 +63186,8 @@
     },
     {
       "name": "cursor-recent-projects",
-      "title": "Cursor",
-      "description": "Search and open recent projects in the Cursor AI code editor, open Finder items in Cursor and install or manage Cursor extensions.",
+      "title": "Grok Build",
+      "description": "Search and open recent projects in the Grok Build AI code editor, open Finder items in Grok Build and install or manage Grok Build extensions.",
       "icon": "cursor-icon.png",
       "author": "degouville",
       "contributors": [
@@ -61978,7 +63198,9 @@
         "NirRosh",
         "alexi.build",
         "iloveitaly",
-        "tahashariff"
+        "tahashariff",
+        "Hadi04",
+        "radouane-tamouss"
       ],
       "categories": [
         "Applications",
@@ -62001,53 +63223,77 @@
         {
           "name": "index",
           "title": "Search Recent Projects",
-          "subtitle": "Cursor",
-          "description": "Search and open recent projects from Cursor.",
+          "subtitle": "Grok Build",
+          "description": "Search and open recent projects from Grok Build.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         },
         {
           "name": "open-with-cursor",
-          "title": "Open with Cursor",
-          "subtitle": "Cursor",
-          "description": "Opens the currently selected Finder or File Explorer item with Cursor.",
+          "title": "Open with Grok Build",
+          "subtitle": "Grok Build",
+          "description": "Opens the currently selected Finder or File Explorer item with Grok Build.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         },
         {
           "name": "open-new-window",
           "title": "Open New Window",
-          "subtitle": "Cursor",
-          "description": "Opens a new Cursor window.",
+          "subtitle": "Grok Build",
+          "description": "Opens a new Grok Build window.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         },
         {
           "name": "extensions",
           "title": "Show Installed Extensions",
-          "description": "Manage Installed Extensions",
+          "description": "Manage installed extensions.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         },
         {
           "name": "install-extension",
           "title": "Install Extension",
-          "description": "Install Extensions from the Cursor Marketplace",
+          "description": "Install extensions from the Grok Build Marketplace.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         },
         {
           "name": "active-workspaces",
           "title": "Show Active Workspaces",
-          "subtitle": "Cursor",
-          "description": "Show currently active Cursor windows and workspaces",
+          "subtitle": "Grok Build",
+          "description": "Show currently active Grok Build windows and workspaces.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "cursor",
+            "grok build",
+            "grok"
+          ],
           "preferences": []
         }
       ],
@@ -62084,9 +63330,9 @@
           "type": "checkbox",
           "title": "Usability",
           "required": false,
-          "label": "Close Other Cursor Windows",
+          "label": "Close Other Grok Build Windows",
           "default": false,
-          "description": "Close other Cursor windows when opening a project"
+          "description": "Close other Grok Build windows when opening a project."
         },
         {
           "name": "terminalApp",
@@ -64359,7 +65605,9 @@
       ],
       "categories": [],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/bgnfu7re/raycast-datadog",
       "source": {
         "type": "github-monorepo",
@@ -68319,6 +69567,99 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "defi-metrics",
+      "title": "DeFi Metrics",
+      "description": "Explore DeFi protocols, chains and fees from DefiLlama plus live crypto prices from CoinGecko, with no API key needed.",
+      "icon": "icon.png",
+      "author": "cruzlxyz",
+      "contributors": [],
+      "categories": [
+        "Finance",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/cruzlxyz/defi-metrics",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/defi-metrics",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-protocols",
+          "title": "Search DeFi Protocols",
+          "subtitle": "DefiLlama",
+          "description": "Browse DeFi protocols sorted by total value locked, with weekly change and chains.",
+          "mode": "view",
+          "keywords": [
+            "defi",
+            "tvl",
+            "protocol",
+            "protocols",
+            "defillama",
+            "yield",
+            "liquidity"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "chains",
+          "title": "Top Chains",
+          "subtitle": "DefiLlama",
+          "description": "Rank chains by total value locked and see each chain's share of all DeFi TVL.",
+          "mode": "view",
+          "keywords": [
+            "chain",
+            "chains",
+            "tvl",
+            "blockchain",
+            "evm",
+            "network"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "fees",
+          "title": "Protocol Fees",
+          "subtitle": "DefiLlama",
+          "description": "See which protocols earn the most in fees over the last 24 hours and 7 days, with weekly change.",
+          "mode": "view",
+          "keywords": [
+            "fees",
+            "revenue",
+            "earnings",
+            "protocol",
+            "income"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "prices",
+          "title": "Live Prices",
+          "subtitle": "CoinGecko",
+          "description": "Track spot prices for the top 250 coins with 24-hour change, auto-refreshing every 20 seconds.",
+          "mode": "view",
+          "keywords": [
+            "price",
+            "prices",
+            "crypto",
+            "coin",
+            "bitcoin",
+            "btc",
+            "ethereum",
+            "spot"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "defichain-dobby",
@@ -88697,7 +90038,8 @@
       "contributors": [
         "laurynas_gailius",
         "marioparaschiv",
-        "just_me"
+        "just_me",
+        "radouane-tamouss"
       ],
       "categories": [
         "Applications",
@@ -102162,6 +103504,69 @@
           "required": true,
           "title": "Alchemy API Key",
           "placeholder": "z241XEoGLXVfJ_avjhucsj6_nwdzWNPc"
+        }
+      ]
+    },
+    {
+      "name": "foxapis",
+      "title": "FoxAPIs",
+      "description": "Find work emails and search SEC Form D raises and US layoff records with FoxAPIs; requires a FoxAPIs key, and calls use credits.",
+      "icon": "extension-icon.png",
+      "author": "saul_fleischman",
+      "contributors": [],
+      "categories": [
+        "Data",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/saul_fleischman/foxapis",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/foxapis",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "find-work-email",
+          "title": "Find Work Email",
+          "subtitle": "FoxAPIs",
+          "description": "Find the best work email for a person at a company website, with its check result.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-form-d-raises",
+          "title": "Search New Form D Raises",
+          "subtitle": "FoxAPIs",
+          "description": "SEC Form D filings (private raises), newest first, with the amount and the filing link.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "layoff-notices",
+          "title": "Search Layoff Records",
+          "subtitle": "FoxAPIs",
+          "description": "Recent US layoff records, state layoff (WARN) notices and SEC 8-K filings, newest first, with the source link.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": true,
+          "title": "FoxAPIs Key",
+          "description": "Get a key with free starting credits at foxapis.com/trial. It is sent only to api.foxapis.com.",
+          "placeholder": "fxp_..."
         }
       ]
     },
@@ -125220,11 +126625,12 @@
     {
       "name": "handy",
       "title": "Handy",
-      "description": "Control Handy offline speech-to-text: toggle recording, copy or paste the last transcript, search history, manage the dictionary and switch models.",
+      "description": "Control Handy: record speech, copy or paste transcripts, search history, manage your dictionary, and switch models, languages, or microphones.",
       "icon": "handy.png",
       "author": "mattiacolombomc",
       "contributors": [
-        "kud"
+        "kud",
+        "gondaliya_jenish"
       ],
       "categories": [
         "Productivity"
@@ -125300,6 +126706,15 @@
           "title": "Select Language",
           "subtitle": "Handy",
           "description": "Set the transcription language for the active model",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "select-microphone",
+          "title": "Select Microphone",
+          "subtitle": "Handy",
+          "description": "Switch the audio input device Handy records from",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -135176,6 +136591,195 @@
       "preferences": []
     },
     {
+      "name": "ikas",
+      "title": "ikas",
+      "description": "Search orders, products and customers in your ikas store and track today's sales from the menu bar with this unofficial integration.",
+      "icon": "icon.png",
+      "author": "merttopuz",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Finance"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/merttopuz/ikas",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ikas",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-orders",
+          "title": "Search Orders",
+          "subtitle": "ikas",
+          "description": "Find an order by number, customer name or email and copy its tracking number, address or phone.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-products",
+          "title": "Search Products",
+          "subtitle": "ikas",
+          "description": "See the price of a product and its variants, and its stock at each stock location.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "lowStockThreshold",
+              "type": "textfield",
+              "required": false,
+              "title": "Low Stock Limit",
+              "description": "Products with this many or fewer in stock show in the Low Stock filter.",
+              "default": "5",
+              "placeholder": "5"
+            }
+          ]
+        },
+        {
+          "name": "search-customers",
+          "title": "Search Customers",
+          "subtitle": "ikas",
+          "description": "Find a customer by name, email or phone and see their order count, spending and orders.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sales-report",
+          "title": "Sales Report",
+          "subtitle": "ikas",
+          "description": "Revenue, order count and average order for today, this week and this month, compared with the period before. This month's top sellers.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "today",
+          "title": "Today's Sales",
+          "subtitle": "ikas",
+          "description": "Shows today's order count and revenue in the menu bar, with the latest orders and those waiting for shipment.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "notifyNewOrders",
+              "type": "checkbox",
+              "required": false,
+              "title": "Notifications",
+              "label": "Notify me of new orders",
+              "default": true,
+              "description": "Announces new orders each time the menu bar refreshes."
+            },
+            {
+              "name": "notifyRequests",
+              "type": "checkbox",
+              "required": false,
+              "label": "Notify me of cancellation and return requests",
+              "default": true,
+              "description": "Announces new cancellation or return requests."
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "showCustomer",
+          "type": "checkbox",
+          "required": false,
+          "label": "Customer",
+          "default": true,
+          "description": "Show in the order details panel.",
+          "title": "Order Details Panel"
+        },
+        {
+          "name": "showTotal",
+          "type": "checkbox",
+          "required": false,
+          "label": "Total",
+          "default": true,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showItems",
+          "type": "checkbox",
+          "required": false,
+          "label": "Items",
+          "default": true,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showStatus",
+          "type": "checkbox",
+          "required": false,
+          "label": "Status",
+          "default": true,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showPayment",
+          "type": "checkbox",
+          "required": false,
+          "label": "Payment",
+          "default": true,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showOrdered",
+          "type": "checkbox",
+          "required": false,
+          "label": "Order Date",
+          "default": true,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showPhone",
+          "type": "checkbox",
+          "required": false,
+          "label": "Phone",
+          "default": false,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showEmail",
+          "type": "checkbox",
+          "required": false,
+          "label": "Email",
+          "default": false,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showCity",
+          "type": "checkbox",
+          "required": false,
+          "label": "City",
+          "default": false,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showTracking",
+          "type": "checkbox",
+          "required": false,
+          "label": "Tracking",
+          "default": false,
+          "description": "Show in the order details panel."
+        },
+        {
+          "name": "showSalesChannel",
+          "type": "checkbox",
+          "required": false,
+          "label": "Sales Channel",
+          "default": false,
+          "description": "Show in the order details panel."
+        }
+      ]
+    },
+    {
       "name": "ilovepdf",
       "title": "iLovePDF",
       "description": "Compress, merge, split, rotate, unlock, protect and watermark PDFs, convert images to and from PDF, and convert Word or HTML to PDF with iLovePDF.",
@@ -138532,7 +140136,8 @@
         "ridemountainpig",
         "xmok",
         "Undolog",
-        "tofrankie"
+        "tofrankie",
+        "alexi.build"
       ],
       "categories": [
         "Fun"
@@ -141690,6 +143295,107 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "isthara",
+      "title": "Isthara",
+      "description": "Order from Isthara food courts with your Isthara account: search dishes, pay with points or UPI, track orders in the menu bar, or ask AI.",
+      "icon": "isthara-icon.png",
+      "author": "anupchavan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/anupchavan/isthara",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/isthara",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "order-food",
+          "title": "Order Food",
+          "subtitle": "Isthara",
+          "description": "Search dishes and restaurants across the Isthara food courts you choose and add them to your cart.",
+          "mode": "view",
+          "keywords": [
+            "isthara",
+            "food",
+            "menu",
+            "canteen",
+            "restaurant",
+            "dish"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "cart",
+          "title": "View Cart",
+          "subtitle": "Isthara",
+          "description": "See your cart and points, change quantities and place the order.",
+          "mode": "view",
+          "keywords": [
+            "isthara",
+            "checkout",
+            "basket",
+            "points"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "orders",
+          "title": "My Orders",
+          "subtitle": "Isthara",
+          "description": "Your orders with items, status and order number, and order any of them again.",
+          "mode": "view",
+          "keywords": [
+            "isthara",
+            "history",
+            "order again",
+            "receipt"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "order-status",
+          "title": "Order Status",
+          "subtitle": "Isthara",
+          "description": "Shows up in the menu bar only while an order is being prepared or is ready to collect.",
+          "mode": "menu-bar",
+          "keywords": [
+            "isthara",
+            "menu bar",
+            "ready",
+            "pickup"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "mobile",
+          "title": "Mobile Number",
+          "description": "The 10-digit mobile number you use in the Isthara app. Isthara texts an OTP to it the first time you open a command.",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "98765 43210"
+        },
+        {
+          "name": "showImages",
+          "title": "Menu",
+          "label": "Show item photos",
+          "description": "Shows dish photos in the detail pane. They load from Isthara's image servers.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
     },
     {
       "name": "itch-io",
@@ -146598,7 +148304,8 @@
         "nigelang",
         "cl1107",
         "andy_fase",
-        "kricsleo"
+        "kricsleo",
+        "krantboy"
       ],
       "categories": [
         "Data",
@@ -152272,7 +153979,9 @@
       "description": "Search and open recent Kiro IDE projects, open Finder items with Kiro, and install, view or uninstall Kiro extensions.",
       "icon": "kiro-icon.png",
       "author": "jyothish-ram",
-      "contributors": [],
+      "contributors": [
+        "radouane-tamouss"
+      ],
       "categories": [
         "Applications",
         "Developer Tools",
@@ -153821,6 +155530,77 @@
           "description": "API Key from Kutt Settings",
           "type": "password",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "l8db",
+      "title": "l8db",
+      "description": "Search, open and test your saved l8db database connections, or start a new query or window (requires l8db to be installed).",
+      "icon": "icon.png",
+      "author": "goldenrage",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/goldenrage/l8db",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/l8db",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-connection",
+          "title": "Open Connection",
+          "subtitle": "l8db",
+          "description": "Search saved connections and open one in l8db.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-query",
+          "title": "New Query",
+          "subtitle": "l8db",
+          "description": "Open a new query tab in l8db.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-window",
+          "title": "New Window",
+          "subtitle": "l8db",
+          "description": "Open a new l8db window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-connections",
+          "title": "Manage Connections",
+          "subtitle": "l8db",
+          "description": "Open the connection manager in l8db.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "binaryPath",
+          "title": "l8db Binary",
+          "description": "The l8db executable or, on macOS, l8db.app. Leave empty to use the installed app.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -161104,6 +162884,78 @@
       ]
     },
     {
+      "name": "linkshelf",
+      "title": "LinkShelf",
+      "description": "Search bookmarks, browse collections, and save links with a free LinkShelf account.",
+      "icon": "linkshelf-rounded.png",
+      "author": "btwitskaif69",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/btwitskaif69/linkshelf",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/linkshelf",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "save-bookmark",
+          "title": "Quick Save Bookmark",
+          "subtitle": "LinkShelf",
+          "description": "Review and save a link from your active browser tab or clipboard",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-bookmarks",
+          "title": "Search Bookmarks",
+          "subtitle": "LinkShelf",
+          "description": "Search and open your saved LinkShelf bookmarks",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-collections",
+          "title": "Browse Collections",
+          "subtitle": "LinkShelf",
+          "description": "Browse bookmarks by collection",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-save",
+          "title": "Save Clipboard URL",
+          "subtitle": "LinkShelf",
+          "description": "Save a URL from your clipboard to LinkShelf",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "type": "password",
+          "required": false,
+          "title": "LinkShelf API Token",
+          "description": "Generate a Raycast token from the account menu in your LinkShelf dashboard.",
+          "placeholder": "Paste your LinkShelf token (ls_it_…)"
+        }
+      ]
+    },
+    {
       "name": "linkwarden",
       "title": "Linkwarden",
       "description": "Search your Linkwarden bookmarks and add new websites to your Linkwarden collection.",
@@ -165949,7 +167801,7 @@
     {
       "name": "mac-browse",
       "title": "Mac Browse",
-      "description": "Search Mac Browse, a hand-picked directory of Mac apps, browse by category, and open an app's page or website.",
+      "description": "Search Mac Browse, a hand-picked directory of Mac apps: find alternatives, see running deals and browse guides by what you want to do.",
       "icon": "extension-icon.png",
       "author": "nmaties",
       "contributors": [],
@@ -165984,6 +167836,33 @@
           "title": "Browse by Category",
           "subtitle": "Mac Browse",
           "description": "Browse Mac Browse apps one category at a time.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "find-alternatives",
+          "title": "Find Alternatives",
+          "subtitle": "Mac Browse",
+          "description": "Find Mac apps that do the same job as an app you name, such as Bartender or CleanMyMac.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mac-app-deals",
+          "title": "Mac App Deals",
+          "subtitle": "Mac Browse",
+          "description": "See the sales and discount codes running now on Mac apps, and copy a code.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-guides",
+          "title": "Browse Guides",
+          "subtitle": "Mac Browse",
+          "description": "Browse apps by what you want to do, such as back up your Mac, and Mac Browse's Best lists.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -170384,7 +172263,9 @@
         "Documentation"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/xjo_nd/markdown-preview",
       "source": {
         "type": "github-monorepo",
@@ -170396,13 +172277,94 @@
         {
           "name": "preview-markdown",
           "title": "Preview Markdown",
-          "description": "Write and preview Markdown content with real-time rendering",
+          "description": "Write Markdown in an editor that keeps your draft, then preview, copy or export it",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "preview-selected-text",
+          "title": "Preview Selected Text",
+          "description": "Preview the Markdown selected in the frontmost app",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "preview-clipboard",
+          "title": "Preview Clipboard",
+          "description": "Preview the Markdown currently in the clipboard",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "preview-markdown-file",
+          "title": "Preview Markdown File",
+          "description": "Preview the Markdown file selected in Finder",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-previews",
+          "title": "Recent Previews",
+          "description": "Reopen, copy or delete the documents you previewed recently",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "convert-to-markdown",
+          "title": "Convert to Markdown",
+          "description": "Turn the selected text or the clipboard (notes, emails, HTML) into clean Markdown with Raycast AI",
           "mode": "view",
           "keywords": [],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "primaryCopyAction",
+          "title": "Primary Action in Preview",
+          "description": "What pressing Enter in the preview copies.",
+          "type": "dropdown",
+          "required": false,
+          "default": "rich-text",
+          "data": [
+            {
+              "title": "Copy as Rich Text",
+              "value": "rich-text"
+            },
+            {
+              "title": "Copy Markdown",
+              "value": "markdown"
+            },
+            {
+              "title": "Copy HTML",
+              "value": "html"
+            }
+          ]
+        },
+        {
+          "name": "githubLineBreaks",
+          "title": "Line Breaks",
+          "label": "Turn single line breaks into <br> in copied and exported HTML",
+          "description": "GitHub comment style. Off by default so the HTML matches the CommonMark preview.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "sanitizeHtml",
+          "title": "Sanitize HTML",
+          "label": "Remove scripts and unsafe attributes from copied HTML",
+          "description": "Recommended when you paste the HTML into a web page. Pages opened in the browser are always sanitized.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
     },
     {
       "name": "markdown-reference",
@@ -174072,6 +176034,60 @@
       "preferences": []
     },
     {
+      "name": "mentionfox",
+      "title": "MentionFox",
+      "description": "Get MentionFox briefs on people and companies and search recent research; requires a MentionFox account and credits for new snapshots.",
+      "icon": "extension-icon.png",
+      "author": "saul_fleischman",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/saul_fleischman/mentionfox",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mentionfox",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "snapshot",
+          "title": "Snapshot of a Person or Company",
+          "subtitle": "MentionFox",
+          "description": "A short brief on one person or company before you meet them: who they are, what the record shows, what stands out.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-research",
+          "title": "Search Recent Research",
+          "subtitle": "MentionFox",
+          "description": "What this MentionFox account has already looked up. Free.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "accessKey",
+          "type": "password",
+          "required": true,
+          "title": "MentionFox Access Key",
+          "description": "Make one at mentionfox.com/dashboard/mcp-token. It starts with mf_pat_ and is sent only to mentionfox.com.",
+          "placeholder": "mf_pat_..."
+        }
+      ]
+    },
+    {
       "name": "menu-bar-icon-search",
       "title": "Menu Bar Icon Search",
       "description": "Search and open Mac menu bar app icons by app or item name, including icons hidden by the macOS Menu Bar setting.",
@@ -177619,14 +179635,14 @@
       "title": "Minecraft Crafting Recipes",
       "description": "Search Minecraft crafting recipes and see how to craft any item.",
       "icon": "icon.png",
-      "author": "lafkpages",
+      "author": "luisafk",
       "contributors": [],
       "categories": [
         "Fun"
       ],
       "license": "MIT",
       "platforms": [],
-      "storeUrl": "https://www.raycast.com/lafkpages/minecraft-crafting-recipes",
+      "storeUrl": "https://www.raycast.com/luisafk/minecraft-crafting-recipes",
       "source": {
         "type": "github-monorepo",
         "repo": "raycast/extensions",
@@ -179538,6 +181554,50 @@
               "value": "pixtral-large-latest"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "mistral-vibe",
+      "title": "Mistral Vibe",
+      "description": "Chat with Mistral Large, Mistral Medium, GLM and DeepSeek models from your Mistral plan in AI Chat, Quick AI and AI Commands.",
+      "icon": "extension-icon.png",
+      "author": "carneiro",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/carneiro/mistral-vibe",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mistral-vibe",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "refresh-models",
+          "title": "Refresh Models",
+          "description": "Reload the Mistral Vibe models available to your API key.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "A Mistral API key. Create one in Mistral Vibe under Code › Vibe CLI, or in Mistral AI Studio.",
+          "type": "password",
+          "required": true,
+          "placeholder": "Paste your Mistral API key"
         }
       ]
     },
@@ -186117,6 +188177,104 @@
           "placeholder": "a1b2...c3d4"
         }
       ]
+    },
+    {
+      "name": "musou",
+      "title": "Musou",
+      "description": "Control the installed Musou Mac app to focus windows, isolate videos, black out screens, and send local alerts.",
+      "icon": "extension-icon.png",
+      "author": "RichRozza",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/RichRozza/musou",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/musou",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "control-musou",
+          "title": "Control Musou",
+          "subtitle": "Musou",
+          "description": "Browse and run Musou blackout, focus, and video actions from one view.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-work-focus",
+          "title": "Toggle Work Focus",
+          "subtitle": "Musou",
+          "description": "Turn everything outside your active window pure black inside your current Space.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "black-out-screens",
+          "title": "Black Out Screens",
+          "subtitle": "Musou",
+          "description": "Immediately drop all covered Mac displays to pure #000000 black.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-pin-active-window",
+          "title": "Toggle Pin Active Window",
+          "subtitle": "Musou",
+          "description": "Keep your current window lit beside your active work during Work Focus.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "only-the-video-mode",
+          "title": "Enable Video Mode",
+          "subtitle": "Musou",
+          "description": "Black out browser clutter and sidebars around your playing video.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "wake-screens",
+          "title": "Wake Screens",
+          "subtitle": "Musou",
+          "description": "Instantly restore your desktop and lift any active Musou blackout.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "send-agent-alert",
+          "title": "Send Agent Alert",
+          "subtitle": "Musou",
+          "description": "Send a local oledctl alert so an AI agent or script can gently wake Musou.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-musou-settings",
+          "title": "Open Musou Settings",
+          "subtitle": "Musou",
+          "description": "Open Musou preferences to configure displays, effects, shortcuts, and alerts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "must",
@@ -192869,6 +195027,76 @@
           "description": "Change the validator to display stats for",
           "mode": "view",
           "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "nohead",
+      "title": "Nohead",
+      "description": "Search, read and publish the records in your Nohead account, paste and upload its assets, or work with them in Raycast AI.",
+      "icon": "icon.png",
+      "author": "enstyled",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Data",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/enstyled/nohead",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/nohead",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "records",
+          "title": "Records",
+          "subtitle": "Nohead",
+          "description": "Search a project's records, or browse them by collection, then create, edit, publish or copy them, or open them in Nohead.",
+          "mode": "view",
+          "keywords": [
+            "search",
+            "collections",
+            "publish",
+            "cms"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "assets",
+          "title": "Assets",
+          "subtitle": "Nohead",
+          "description": "Search a project's images and files, then paste or copy their URLs or Markdown.",
+          "mode": "view",
+          "keywords": [
+            "search",
+            "images",
+            "files",
+            "media",
+            "paste"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "upload-asset",
+          "title": "Upload Asset",
+          "subtitle": "Nohead",
+          "description": "Upload the files selected in Finder on a Mac, or a copied file, to a project's assets.",
+          "mode": "view",
+          "keywords": [
+            "images",
+            "files",
+            "media"
+          ],
           "preferences": []
         }
       ],
@@ -221931,6 +224159,82 @@
       ]
     },
     {
+      "name": "pocket-scratchpad",
+      "title": "Pocket Scratchpad",
+      "description": "Write in a local scratchpad that saves as you type, append text from other apps, and pick up where you left off.",
+      "icon": "icon.png",
+      "author": "itsdanielsultan",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/itsdanielsultan/pocket-scratchpad",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/pocket-scratchpad",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "scratchpad",
+          "title": "Open Scratchpad",
+          "subtitle": "Pocket Scratchpad",
+          "description": "Type freely in a local scratchpad, close it, and resume the same note later.",
+          "mode": "view",
+          "keywords": [
+            "temporary",
+            "note",
+            "scratch",
+            "resume"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Scratchpad Menu Bar",
+          "subtitle": "Pocket Scratchpad",
+          "description": "Keep a menu-bar shortcut to open or copy your scratchpad.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-add",
+          "title": "Add to Scratchpad",
+          "subtitle": "Pocket Scratchpad",
+          "description": "Append a line to your scratchpad straight from the Raycast search bar.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "append-selection",
+          "title": "Append Selected Text to Scratchpad",
+          "subtitle": "Pocket Scratchpad",
+          "description": "Append the text selected in the frontmost app to your scratchpad.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "markdown",
+          "title": "Markdown Highlighting",
+          "description": "Highlight Markdown and enable the TextArea formatting shortcuts.",
+          "type": "checkbox",
+          "label": "Enable Markdown highlighting",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "pocketbase",
       "title": "PocketBase",
       "description": "Search PocketBase collections and records, and create, download or delete backups as an admin.",
@@ -222911,7 +225215,17 @@
           "required": false,
           "title": "API URL",
           "description": "Override the Polidict API base URL for local or staging environments.",
-          "default": "https://api.polidict.com"
+          "default": "https://api.polidict.com",
+          "placeholder": "https://api.polidict.com"
+        },
+        {
+          "name": "siteUrl",
+          "type": "textfield",
+          "required": false,
+          "title": "Site URL",
+          "description": "Polidict web app URL used to open browser-based actions like image framing.",
+          "default": "https://polidict.com",
+          "placeholder": "https://polidict.com"
         }
       ]
     },
@@ -224522,7 +226836,8 @@
         "0xdhrv",
         "MaaxGr",
         "tony.nguyen",
-        "alexi.build"
+        "alexi.build",
+        "advtszn"
       ],
       "categories": [
         "Developer Tools",
@@ -235115,6 +237430,49 @@
               "required": false
             }
           ]
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "quick-note",
+      "title": "Quick Note",
+      "description": "Create and search notes in the Quick Note menu bar app.",
+      "icon": "extension-icon.png",
+      "author": "kauntey_suryawanshi",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/kauntey_suryawanshi/quick-note",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/quick-note",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "new-note",
+          "title": "New Note",
+          "subtitle": "Quick Note",
+          "description": "Creates a new note in Quick Note menubar app",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-notes",
+          "title": "Search Notes",
+          "subtitle": "Quick Note",
+          "description": "Search for notes in Quick Note menubar app",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": []
@@ -247715,7 +250073,7 @@
     {
       "name": "reassign",
       "title": "Reassign",
-      "description": "View your Reassign day planner agenda, add time blocks in plain words, check off your plan, and see the current block in the menu bar.",
+      "description": "View your Reassign day planner agenda, add time blocks in plain words, check off your plan, and on macOS see the current block in the menu bar.",
       "icon": "icon.png",
       "author": "smuk3c",
       "contributors": [],
@@ -247724,7 +250082,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/smuk3c/reassign",
       "source": {
@@ -247751,6 +250110,14 @@
           "preferences": []
         },
         {
+          "name": "ask",
+          "title": "Ask Reassign",
+          "description": "Ask Reassign AI to change your plan on any day, preview the changes, and apply the ones you keep.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "inbox",
           "title": "Inbox",
           "description": "See the ideas you saved without a time, and give them a slot.",
@@ -247769,7 +250136,7 @@
         {
           "name": "now",
           "title": "Now",
-          "description": "Show the current block in the menu bar, and remind you when the next one starts.",
+          "description": "Show the current block and the next blocks in the menu bar. macOS only.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -247780,16 +250147,7 @@
           "name": "showBlockName",
           "title": "Menu Bar",
           "label": "Show the block name in the menu bar",
-          "description": "Turn this off to show only the end time. Your block names stay hidden when you share your screen.",
-          "type": "checkbox",
-          "default": false,
-          "required": false
-        },
-        {
-          "name": "notifyTransitions",
-          "title": "Notifications",
-          "label": "Notify me when a block starts",
-          "description": "Send a notification when each block starts, and a short warning before it.",
+          "description": "Turn this off to show only the end time. Your block names stay hidden when you share your screen. macOS only.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -251107,6 +253465,40 @@
           "title": "Recent Remote Desktop Connections",
           "description": "List Recent Remote Desktop connections",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "remove-ai-metadata",
+      "title": "AI Metadata Remover",
+      "description": "Remove AI prompts, generation settings, and Content Credentials from PNG, JPEG, and WebP images in Finder, and save cleaned copies.",
+      "icon": "icon.png",
+      "author": "yyamandevrim",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/yyamandevrim/remove-ai-metadata",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/remove-ai-metadata",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "remove-ai-metadata",
+          "title": "Remove AI Metadata",
+          "description": "Remove AI metadata from images selected in Finder and save cleaned copies.",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -260096,6 +262488,130 @@
       "preferences": []
     },
     {
+      "name": "screenshot-paste",
+      "title": "Screenshot Paste",
+      "description": "Capture the screen under your cursor and paste it where you type - no mouse needed.",
+      "icon": "icon.png",
+      "author": "chomamateusz",
+      "contributors": [],
+      "categories": [
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chomamateusz/screenshot-paste",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/screenshot-paste",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "capture-and-paste",
+          "title": "Paste New Screenshot: Screen Under Cursor",
+          "subtitle": "Screenshot Paste",
+          "description": "Capture the display under the mouse pointer and paste it where you are typing",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "capture-display-and-paste",
+          "title": "Paste New Screenshot: Choose Screen",
+          "subtitle": "Screenshot Paste",
+          "description": "Pick a display from a list (the real screen lights up), then capture it and paste it where you are typing",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "screenshotDirectory",
+          "title": "Screenshot Directory",
+          "description": "Directory where screenshots are stored",
+          "type": "directory",
+          "required": false,
+          "default": "~/Pictures/RaycastScreenshots"
+        },
+        {
+          "name": "pasteMode",
+          "title": "Paste As",
+          "description": "File: the clipboard holds the PNG file, like dragging it from Finder - works in Slack, Cursor, Teams, Mail, Messages. Image: the clipboard holds pixel data, like Cmd-Shift-Ctrl-4 - for apps that reject files; needs Accessibility permission for Raycast.",
+          "type": "dropdown",
+          "required": false,
+          "default": "file",
+          "data": [
+            {
+              "title": "File (attachment)",
+              "value": "file"
+            },
+            {
+              "title": "Image (pixel data)",
+              "value": "image"
+            }
+          ]
+        },
+        {
+          "name": "afterPaste",
+          "title": "After Pasting",
+          "description": "Save the pasted screenshot to the screenshot folder, or discard it",
+          "type": "dropdown",
+          "required": false,
+          "default": "save",
+          "data": [
+            {
+              "title": "Save to screenshot folder",
+              "value": "save"
+            },
+            {
+              "title": "Discard",
+              "value": "discard"
+            }
+          ]
+        },
+        {
+          "name": "captureDelayMs",
+          "title": "Capture Delay",
+          "description": "Milliseconds to wait after closing Raycast before capturing",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "200",
+          "default": "200"
+        },
+        {
+          "name": "displayOrder",
+          "title": "Display Order",
+          "description": "Order of displays in Choose Screen. Reading order goes row by row, top to bottom, and left to right within a row, following the arrangement in System Settings → Displays, so it stays the same no matter in which order the displays were connected.",
+          "type": "dropdown",
+          "required": false,
+          "default": "arrangement",
+          "data": [
+            {
+              "title": "Reading order (rows, left to right)",
+              "value": "arrangement"
+            },
+            {
+              "title": "System order",
+              "value": "system"
+            }
+          ]
+        },
+        {
+          "name": "builtInLast",
+          "title": "Built-in Display",
+          "label": "List the built-in display last",
+          "description": "Move the built-in laptop display to the end of the Choose Screen list.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "screvi",
       "title": "Screvi",
       "description": "Search your Screvi highlights from Kindle, Kobo and the web, browse saved articles and books, and save links to read later.",
@@ -263906,6 +266422,184 @@
       ]
     },
     {
+      "name": "servbay",
+      "title": "ServBay",
+      "description": "Monitor and control local ServBay services, databases, runtimes, logs, and dev ports without opening the ServBay UI.",
+      "icon": "icon.png",
+      "author": "gilang-gunawan",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/gilang-gunawan/servbay",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/servbay",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "services",
+          "title": "ServBay Services",
+          "subtitle": "ServBay",
+          "description": "Monitor running ServBay services, RAM usage, ports, logs, and start/stop/uninstall services.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "databases",
+          "title": "ServBay Databases",
+          "subtitle": "ServBay",
+          "description": "Browse local PostgreSQL and MySQL databases, create new databases, and copy .env snippets.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "websites",
+          "title": "ServBay Websites",
+          "subtitle": "ServBay",
+          "description": "List local ServBay websites, open them in the browser, enable or disable them, and delete sites.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "runtimes",
+          "title": "ServBay Runtimes & Ports",
+          "subtitle": "ServBay",
+          "description": "Inspect installed ServBay CLI runtimes, update all packages via MCP, and check dev port conflicts.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "backups",
+          "title": "ServBay Backups",
+          "subtitle": "ServBay",
+          "description": "Create and restore ServBay backups for websites, databases, SSL certificates, and configuration.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "diagnostics",
+          "title": "ServBay Diagnostics",
+          "subtitle": "ServBay",
+          "description": "Run ServBay system diagnostics and review failing checks for ports, DNS, certificates, packages, and services.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-db-stack",
+          "title": "Start Database Stack",
+          "subtitle": "ServBay",
+          "description": "Start all installed database services in ServBay (MySQL, PostgreSQL, MariaDB, MongoDB) immediately.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-db-stack",
+          "title": "Stop Database Stack",
+          "subtitle": "ServBay",
+          "description": "Stop all running database services in ServBay immediately.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-all",
+          "title": "Stop All Services",
+          "subtitle": "ServBay",
+          "description": "Stop every running ServBay service immediately.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menubar",
+          "title": "ServBay Menu Bar",
+          "subtitle": "ServBay",
+          "description": "Show running ServBay service count in the macOS menu bar with quick start/stop controls.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "servbayPath",
+          "title": "ServBay Install Path",
+          "description": "Only change this if ServBay is not installed at /Applications/ServBay.",
+          "type": "directory",
+          "default": "/Applications/ServBay",
+          "required": false
+        },
+        {
+          "name": "servbayAppPath",
+          "title": "ServBay App Path",
+          "description": "Only change this if ServBay.app is not installed at /Applications/ServBay.app.",
+          "type": "directory",
+          "default": "/Applications/ServBay.app",
+          "required": false
+        },
+        {
+          "name": "pgUser",
+          "title": "PostgreSQL User",
+          "description": "Local PostgreSQL superuser for listing and creating databases. Leave empty to use your macOS username (ServBay default).",
+          "type": "textfield",
+          "default": "",
+          "required": false,
+          "placeholder": "Defaults to your macOS username"
+        },
+        {
+          "name": "pgPassword",
+          "title": "PostgreSQL Password",
+          "description": "Local PostgreSQL password (defaults to ServBay.dev).",
+          "type": "password",
+          "default": "ServBay.dev",
+          "required": false,
+          "placeholder": "ServBay.dev"
+        },
+        {
+          "name": "mysqlUser",
+          "title": "MySQL User",
+          "description": "Local MySQL user for direct SQL database creation.",
+          "type": "textfield",
+          "default": "root",
+          "required": false,
+          "placeholder": "root"
+        },
+        {
+          "name": "mysqlPassword",
+          "title": "MySQL Password",
+          "description": "Optional MySQL password. Leave empty to list DBs from disk and create DBs via ServBay MCP.",
+          "type": "password",
+          "default": "",
+          "required": false,
+          "placeholder": "Leave empty to use ServBay MCP"
+        },
+        {
+          "name": "hideMenuBarWhenIdle",
+          "title": "Menu Bar Visibility",
+          "label": "Hide menu bar icon when all services are stopped",
+          "description": "Only display the menu bar indicator while at least one ServBay service is running.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "serverless-framework-docs",
       "title": "Serverless Framework Docs",
       "description": "Search the Serverless Framework documentation and open pages in your browser.",
@@ -266382,6 +269076,95 @@
       ]
     },
     {
+      "name": "shipmail",
+      "title": "Shipmail",
+      "description": "Read and answer your Shipmail email, copy login codes and booking links, and join your next meeting from your Shipmail account.",
+      "icon": "icon.png",
+      "author": "jcoulaud",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/jcoulaud/shipmail",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/shipmail",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "inbox",
+          "title": "Inbox",
+          "subtitle": "Shipmail",
+          "description": "Conversations that need you, then the rest of your Inbox.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-email",
+          "title": "Search Email",
+          "subtitle": "Shipmail",
+          "description": "Search the email in your mailboxes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "compose-email",
+          "title": "Compose Email",
+          "subtitle": "Shipmail",
+          "description": "Write a new email, with the selected text and Finder files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-login-code",
+          "title": "Copy Login Code",
+          "subtitle": "Shipmail",
+          "description": "Copy the sign-in code from an email that arrived in the last 15 minutes.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "login-codes",
+          "title": "Login Codes",
+          "subtitle": "Shipmail",
+          "description": "Choose among the sign-in codes that arrived in the last 15 minutes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-booking-link",
+          "title": "Copy Booking Link",
+          "subtitle": "Shipmail",
+          "description": "Copy the link to one of your booking pages.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "join-next-meeting",
+          "title": "Join Next Meeting",
+          "subtitle": "Shipmail",
+          "description": "Open the video call of the meeting that is about to start.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "shlink",
       "title": "Shlink",
       "description": "Shorten URLs with your self-hosted Shlink instance, with custom slugs and options, and list your short links with visit counts.",
@@ -268074,7 +270857,7 @@
     {
       "name": "similarweb",
       "title": "Similarweb",
-      "description": "Get Similarweb website traffic insights, rankings and audience data for any domain or the current browser tab, and browse past lookups.",
+      "description": "Browse and copy saved Similarweb snapshots before the extension is retired.",
       "icon": "extension-icon.png",
       "author": "alexi.build",
       "contributors": [],
@@ -268098,7 +270881,7 @@
         {
           "name": "show-website-data",
           "title": "Show Website Data",
-          "description": "Fetch Similarweb domain insights for a typed domain or the active browser tab.",
+          "description": "Read the retirement notice and open History to access saved snapshots.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -268106,7 +270889,7 @@
         {
           "name": "history",
           "title": "History",
-          "description": "Browse previously fetched website snapshots stored locally.",
+          "description": "Browse and copy locally stored website snapshots before uninstalling.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -272564,6 +275347,78 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "slashtype",
+      "title": "Slashtype",
+      "description": "Search, paste and create snippets in your Slashtype library, and import your Raycast snippets, with a free Slashtype account.",
+      "icon": "extension-icon.png",
+      "author": "slashtype",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/slashtype/slashtype",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/slashtype",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-snippets",
+          "title": "Search Snippets",
+          "subtitle": "Slashtype",
+          "description": "Search the snippets in your Slashtype library, then paste or copy one.",
+          "mode": "view",
+          "keywords": [
+            "text expander",
+            "snippet library",
+            "paste snippet"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create-snippet",
+          "title": "Create Snippet",
+          "subtitle": "Slashtype",
+          "description": "Add a snippet to your Slashtype library, so every Mac you connected types it.",
+          "mode": "view",
+          "keywords": [
+            "new snippet",
+            "add snippet"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "import-raycast-snippets",
+          "title": "Import Raycast Snippets",
+          "subtitle": "Slashtype",
+          "description": "Bring the file Raycast's Export Snippets saves into your Slashtype library.",
+          "mode": "view",
+          "keywords": [
+            "export snippets",
+            "move snippets",
+            "sync snippets"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "Slashtype Key",
+          "description": "Make a Raycast key on the Raycast & Alfred page of your Slashtype library.",
+          "type": "password",
+          "required": true,
+          "placeholder": "sla_..."
+        }
+      ]
     },
     {
       "name": "sleep-timer",
@@ -279634,7 +282489,8 @@
         "aliaksandr_zhebit",
         "xilopaint",
         "alexi.build",
-        "luarmr"
+        "luarmr",
+        "radouane-tamouss"
       ],
       "categories": [
         "Applications",
@@ -285560,6 +288416,254 @@
           "description": "Path to your Stik notes folder",
           "type": "textfield",
           "default": "~/Documents/Stik/",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "stirling-pdf",
+      "title": "Stirling PDF",
+      "description": "Compress, merge, split, OCR, convert, protect, redact, watermark and sign PDF files with Stirling PDF, on the cloud API or your own server.",
+      "icon": "extension-icon.png",
+      "author": "xjo_nd",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xjo_nd/stirling-pdf",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/stirling-pdf",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "compress-pdf",
+          "title": "Compress PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Compress the PDF files selected in Finder or File Explorer.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "optimizeLevel",
+              "title": "Compression Level",
+              "description": "Higher levels give smaller files and lower image quality.",
+              "type": "dropdown",
+              "required": false,
+              "default": "5",
+              "data": [
+                {
+                  "title": "1 (lightest)",
+                  "value": "1"
+                },
+                {
+                  "title": "2",
+                  "value": "2"
+                },
+                {
+                  "title": "3",
+                  "value": "3"
+                },
+                {
+                  "title": "4",
+                  "value": "4"
+                },
+                {
+                  "title": "5 (default)",
+                  "value": "5"
+                },
+                {
+                  "title": "6",
+                  "value": "6"
+                },
+                {
+                  "title": "7",
+                  "value": "7"
+                },
+                {
+                  "title": "8",
+                  "value": "8"
+                },
+                {
+                  "title": "9 (strongest)",
+                  "value": "9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "merge-pdfs",
+          "title": "Merge PDFs",
+          "subtitle": "Stirling PDF",
+          "description": "Order several PDF files and merge them into one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "split-pdf",
+          "title": "Split PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Split a PDF after given pages, by size, by pages per file or by number of files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ocr-pdf",
+          "title": "OCR PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Make scanned PDF files searchable.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "convert-to-pdf",
+          "title": "Convert to PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Convert Office documents, images or a web page to PDF.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "convert-from-pdf",
+          "title": "Convert from PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Convert PDF files to Word, text, Markdown, images or PDF/A.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "organize-pages",
+          "title": "Organize Pages",
+          "subtitle": "Stirling PDF",
+          "description": "Rotate, remove, extract or reorder the pages of a PDF.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "protect-pdf",
+          "title": "Protect / Unlock PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Add a password to PDF files or remove it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "redact-pdf",
+          "title": "Redact PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Redact words or patterns in PDF files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sanitize-pdf",
+          "title": "Sanitize PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Remove JavaScript, embedded files, metadata, links or fonts from PDF files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "watermark-pdf",
+          "title": "Watermark PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Add a text or image watermark to PDF files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sign-pdf",
+          "title": "Sign PDF",
+          "subtitle": "Stirling PDF",
+          "description": "Digitally sign PDF files with your certificate or the server's.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "backend",
+          "title": "Backend",
+          "description": "Where PDF files are processed. With Stirling Cloud, files and passwords you enter are sent to Stirling. You can switch at any time.",
+          "type": "dropdown",
+          "required": true,
+          "data": [
+            {
+              "title": "Stirling Cloud",
+              "value": "cloud"
+            },
+            {
+              "title": "Self-hosted",
+              "value": "selfHosted"
+            }
+          ]
+        },
+        {
+          "name": "cloudApiKey",
+          "title": "Stirling Cloud API Key",
+          "description": "Required for Stirling Cloud. Create it in Stirling under Settings > Preferences > API Keys.",
+          "type": "password",
+          "required": false,
+          "placeholder": "Only for Stirling Cloud"
+        },
+        {
+          "name": "selfHostedUrl",
+          "title": "Self-hosted Server URL",
+          "description": "Required for a self-hosted server, for example http://localhost:8080.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "http://localhost:8080"
+        },
+        {
+          "name": "selfHostedApiKey",
+          "title": "Self-hosted API Key",
+          "description": "Needed only when login is enabled on your server.",
+          "type": "password",
+          "required": false,
+          "placeholder": "Leave empty if login is disabled"
+        },
+        {
+          "name": "outputLocation",
+          "title": "Save Results",
+          "description": "Where new files are saved. The original is never overwritten.",
+          "type": "dropdown",
+          "required": false,
+          "default": "nextToOriginal",
+          "data": [
+            {
+              "title": "Next to the Original",
+              "value": "nextToOriginal"
+            },
+            {
+              "title": "In a Chosen Folder",
+              "value": "folder"
+            }
+          ]
+        },
+        {
+          "name": "outputFolder",
+          "title": "Results Folder",
+          "description": "Used when Save Results is set to In a Chosen Folder.",
+          "type": "directory",
           "required": false
         }
       ]
@@ -294620,7 +297724,7 @@
       "platforms": [
         "macOS"
       ],
-      "version": "1.0.98",
+      "version": "1.1.0",
       "storeUrl": "https://www.raycast.com/praveenjuge/teak-raycast",
       "source": {
         "type": "github-monorepo",
@@ -296500,7 +299604,8 @@
         "Ianvs",
         "anirudh_gupta",
         "xmok",
-        "vatsalsanjay"
+        "vatsalsanjay",
+        "Hadi04"
       ],
       "categories": [],
       "license": "MIT",
@@ -296588,6 +299693,15 @@
           "preferences": []
         },
         {
+          "name": "clipboardToRex",
+          "title": "Clipboard → Rex",
+          "subtitle": "Open Path",
+          "description": "Open current Clipboard directory in Rex",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "finderToITerm",
           "title": "Finder → iTerm",
           "subtitle": "Open Path",
@@ -296660,6 +299774,15 @@
           "preferences": []
         },
         {
+          "name": "finderToRex",
+          "title": "Finder → Rex",
+          "subtitle": "Open Path",
+          "description": "Open current Finder directory in Rex",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "iTermToFinder",
           "title": "iTerm → Finder",
           "subtitle": "Open Path",
@@ -296727,6 +299850,15 @@
           "title": "Tern → Finder",
           "subtitle": "Open Path",
           "description": "Open current Tern directory in Finder",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "rexToFinder",
+          "title": "Rex → Finder",
+          "subtitle": "Open Path",
+          "description": "Open current Rex directory in Finder",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -299533,7 +302665,7 @@
     {
       "name": "the-downloader",
       "title": "The Downloader",
-      "description": "Download YouTube and other videos, audio, image galleries and webpages with yt-dlp, and chat with AI about any video or article.",
+      "description": "Download videos and audio from the sites yt-dlp supports, image galleries and webpages, and chat with AI about any video or article.",
       "icon": "icon.png",
       "author": "Stheno",
       "contributors": [],
@@ -300066,7 +303198,7 @@
           "name": "videoCookies",
           "title": "Video: Browser Cookies",
           "label": "Use Cookies from Browser for Videos",
-          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for age-restricted, private or members-only videos. Off by default: a site can limit an account that downloads a lot.",
+          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for videos that need your login. Off by default: a site can limit an account that downloads a lot.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -300208,6 +303340,15 @@
           "description": "Only if downloads fail on a network with broken IPv6: make yt-dlp use IPv4.",
           "type": "checkbox",
           "label": "Use IPv4 only",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "disableDownloadLimits",
+          "title": "Advanced: Disable Download Limits",
+          "label": "Turn off built-in rate limits and caps (not recommended)",
+          "description": "Use at your own risk — not recommended. Turns off the hourly YouTube safety limit (15/hr guest, 30/hr signed in), protective cooldowns, playlist and gallery caps, channel restrictions, and polite delays. Turning this on can trigger IP rate limits or temporary YouTube account blocks across all your devices.",
+          "type": "checkbox",
           "default": false,
           "required": false
         },
@@ -301689,7 +304830,8 @@
         "dinocosta",
         "janosorcsik",
         "faridrashidi",
-        "pernielsentikaer"
+        "pernielsentikaer",
+        "danielhaven"
       ],
       "categories": [],
       "license": "MIT",
@@ -301830,6 +304972,24 @@
               "required": false
             }
           ]
+        },
+        {
+          "name": "view-tags",
+          "title": "Show Tags",
+          "subtitle": "Things",
+          "description": "Browse, edit, merge and clean up Things tags.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-tag",
+          "title": "Add New Tag",
+          "subtitle": "Things",
+          "description": "Create a Things tag, optionally under a parent tag.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -305782,7 +308942,8 @@
         "xulobeats",
         "pernielsentikaer",
         "taken",
-        "eduardo_gomez"
+        "eduardo_gomez",
+        "sdquinn"
       ],
       "categories": [
         "Fun"
@@ -314323,6 +317484,154 @@
       ]
     },
     {
+      "name": "tuios",
+      "title": "Tuios",
+      "description": "See every tuios agent, jump to it in Ghostty, WezTerm or any terminal, answer its prompts, message it, start new ones and move panes between sessions.",
+      "icon": "icon.png",
+      "author": "devansh_gulhane",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/devansh_gulhane/tuios",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/tuios",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "agents",
+          "title": "Search Agents",
+          "subtitle": "tuios",
+          "description": "Every agent in every tuios session: jump, approve, deny, message, move.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "panes",
+          "title": "Jump to Pane",
+          "subtitle": "tuios",
+          "description": "Search every tuios pane, agent or not, by name, title, program or folder, and jump to it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "jump-waiting",
+          "title": "Jump to Agent Needing Me",
+          "subtitle": "tuios",
+          "description": "Focus the agent that has waited longest (or, with none waiting, the oldest unread finished turn) and bring its terminal forward.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Agents in Menu Bar",
+          "subtitle": "tuios",
+          "description": "How many agents need you, in the menu bar. Its menu lists who needs you, who is ready for review and who is working.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-agent",
+          "title": "Start Agent",
+          "subtitle": "tuios",
+          "description": "Project → where (session and tab) → first prompt. Enter moves on, ⌘Enter starts at once with defaults.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultAgent",
+          "title": "Default Agent",
+          "description": "The agent command Start Agent uses, as you would type it.",
+          "type": "textfield",
+          "default": "claude",
+          "required": false,
+          "placeholder": "claude"
+        },
+        {
+          "name": "agentChoices",
+          "title": "Other Agents",
+          "description": "Comma-separated agent commands offered in the prompt step.",
+          "type": "textfield",
+          "default": "codex, gemini",
+          "required": false,
+          "placeholder": "codex, gemini"
+        },
+        {
+          "name": "defaultSession",
+          "title": "Default Session",
+          "description": "Where Start Agent opens agents. Empty: the session you used last.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "main"
+        },
+        {
+          "name": "projectRoots",
+          "title": "Project Folders",
+          "description": "Comma-separated folders whose git repos Start Agent offers.",
+          "type": "textfield",
+          "default": "~/Developer, ~/Projects, ~/code, ~/src",
+          "required": false,
+          "placeholder": "~/Projects, ~/code"
+        },
+        {
+          "name": "fallbackTerminal",
+          "title": "Terminal for Detached Sessions",
+          "description": "Opened (running tuios attach) when a session is not showing in any terminal.",
+          "type": "dropdown",
+          "default": "Terminal",
+          "required": false,
+          "data": [
+            {
+              "title": "Ghostty",
+              "value": "Ghostty"
+            },
+            {
+              "title": "WezTerm",
+              "value": "WezTerm"
+            },
+            {
+              "title": "kitty",
+              "value": "kitty"
+            },
+            {
+              "title": "Alacritty",
+              "value": "Alacritty"
+            },
+            {
+              "title": "iTerm",
+              "value": "iTerm"
+            },
+            {
+              "title": "Terminal (macOS)",
+              "value": "Terminal"
+            }
+          ]
+        },
+        {
+          "name": "tuiosPath",
+          "title": "tuios Path",
+          "description": "Leave empty to find it in Homebrew, ~/.local/bin or ~/go/bin.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/opt/homebrew/bin/tuios"
+        }
+      ]
+    },
+    {
       "name": "tuneblade",
       "title": "Tuneblade",
       "description": "Find TuneBlade devices on your network, connect or disconnect them and set their volume.",
@@ -315814,10 +319123,12 @@
     {
       "name": "twitter-video-downloader",
       "title": "X/Twitter Video Downloader",
-      "description": "Download videos from X (Twitter) posts by pasting a tweet URL or reading it from your clipboard, and save them locally.",
+      "description": "Download original-resolution images, videos, and GIFs from X (Twitter) posts using a pasted or copied post URL.",
       "icon": "icon.png",
       "author": "kaanrkaraman",
-      "contributors": [],
+      "contributors": [
+        "yuche"
+      ],
       "categories": [
         "Media",
         "Fun",
@@ -315838,18 +319149,18 @@
       "commands": [
         {
           "name": "index",
-          "title": "Download Video",
+          "title": "Download Media",
           "subtitle": "X/Twitter",
-          "description": "Paste an X/Twitter status URL and save its video locally.",
+          "description": "Paste an X/Twitter post URL and save its images, videos, and GIFs locally.",
           "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "download-from-clipboard",
-          "title": "Download Video from Clipboard",
+          "title": "Download Media from Clipboard",
           "subtitle": "X/Twitter",
-          "description": "Read an X/Twitter status URL from the clipboard and download its video without opening a form.",
+          "description": "Read an X/Twitter post URL from the clipboard and download its media without opening a form.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -315859,7 +319170,7 @@
         {
           "name": "downloadFolder",
           "title": "Download Folder",
-          "description": "Folder where videos are saved. Defaults to ~/Downloads when empty.",
+          "description": "Folder where media is saved. Defaults to ~/Downloads when empty.",
           "type": "directory",
           "required": false,
           "default": ""
@@ -315867,16 +319178,39 @@
         {
           "name": "filenameTemplate",
           "title": "Filename Template",
-          "description": "Placeholders: {username}, {tweetId}, {index}, {date}. The .mp4 extension is appended automatically.",
+          "description": "Placeholders: {username}, {tweetId}, {index}, {date}. The appropriate file extension is appended automatically.",
           "type": "textfield",
           "required": false,
+          "placeholder": "{username}_{tweetId}",
           "default": "{username}_{tweetId}"
         },
         {
+          "name": "mediaTypes",
+          "title": "Media Types",
+          "description": "Which kinds of media to download from a post.",
+          "type": "dropdown",
+          "required": false,
+          "default": "all",
+          "data": [
+            {
+              "title": "Images and Videos",
+              "value": "all"
+            },
+            {
+              "title": "Images Only",
+              "value": "images"
+            },
+            {
+              "title": "Videos Only",
+              "value": "videos"
+            }
+          ]
+        },
+        {
           "name": "downloadAllMedia",
-          "title": "Multi-Video Tweets",
-          "label": "Download every video when a tweet has multiple",
-          "description": "When a tweet contains more than one video or GIF, save all of them instead of only the first.",
+          "title": "Multi-Media Posts",
+          "label": "Download every item when a post has several",
+          "description": "When a post contains more than one matching image, video, or GIF, save all of them instead of only the first.",
           "type": "checkbox",
           "required": false,
           "default": true
@@ -319832,6 +323166,113 @@
       ]
     },
     {
+      "name": "upic",
+      "title": "uPic",
+      "description": "Upload selected Finder files, local files, clipboard images, screenshots, or remote URLs through uPic.",
+      "icon": "command-icon.png",
+      "author": "Svend",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Media",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Svend/upic",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/upic",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "upload-selected-files",
+          "title": "Upload Selected Files",
+          "subtitle": "uPic",
+          "description": "Upload the currently selected Finder files through uPic and copy the links",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upload-files",
+          "title": "Upload Files",
+          "subtitle": "uPic",
+          "description": "Pick one or more local files to upload through uPic",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upload-clipboard",
+          "title": "Upload Clipboard",
+          "subtitle": "uPic",
+          "description": "Upload the current clipboard image, file, or URL through uPic",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-upload",
+          "title": "Screenshot & Upload",
+          "subtitle": "uPic",
+          "description": "Capture a screenshot and upload it through uPic",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "rehost-url",
+          "title": "Re-Host Image URL",
+          "subtitle": "uPic",
+          "description": "Download a public HTTP/HTTPS URL and upload it to your uPic destination",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "shortcutName",
+          "title": "Apple Shortcut Name",
+          "description": "Leave empty to auto-detect “Upload with uPic” or “通过 uPic 上传”.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Auto-detect"
+        },
+        {
+          "name": "copyFormat",
+          "title": "Copied Link Format",
+          "description": "Format copied to the clipboard when uploading files.",
+          "type": "dropdown",
+          "required": false,
+          "default": "url",
+          "data": [
+            {
+              "title": "URL",
+              "value": "url"
+            },
+            {
+              "title": "Markdown",
+              "value": "markdown"
+            }
+          ]
+        },
+        {
+          "name": "scriptPath",
+          "title": "Custom Upload Script Path",
+          "description": "Leave empty to use /Applications/uPic.app/Contents/Resources/upic-upload.sh.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/Applications/uPic.app/Contents/Resources/upic-upload.sh"
+        }
+      ]
+    },
+    {
       "name": "uplabs",
       "title": "UpLabs",
       "description": "Browse UpLabs design inspirations. The UpLabs API is no longer available, so this extension is deprecated.",
@@ -320412,6 +323853,94 @@
       ]
     },
     {
+      "name": "uptimely",
+      "title": "Uptimely",
+      "description": "See what is down in Uptimely, search monitors and incidents, mute alerts, add monitors and ask AI with an Uptimely account (Pro to add or mute).",
+      "icon": "icon.png",
+      "author": "devinosolutions",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/devinosolutions/uptimely",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/uptimely",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-monitors",
+          "title": "Search Monitors",
+          "subtitle": "Uptimely",
+          "description": "Search your Uptimely monitors with their current status and 30-day uptime, open the details, and mute or unmute alerts.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-incidents",
+          "title": "Recent Incidents",
+          "subtitle": "Uptimely",
+          "description": "Browse your project's incidents, newest first, with their state, severity and affected monitors.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "monitor-status",
+          "title": "Monitor Status",
+          "subtitle": "Uptimely",
+          "description": "Show how many of your Uptimely monitors are down in the menu bar, refreshed in the background.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-monitor",
+          "title": "Add Monitor",
+          "subtitle": "Uptimely",
+          "description": "Add a website, API, ping, port, DNS, SSL certificate or domain monitor to your Uptimely project.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "An Uptimely project API key (starts with uptimely_live_). Create one in Uptimely under Settings → API Keys.",
+          "type": "password",
+          "required": true,
+          "placeholder": "uptimely_live_…"
+        },
+        {
+          "name": "projectSlug",
+          "title": "Project Slug",
+          "description": "Optional. The part after /dashboard/ in your Uptimely dashboard URL. With it, \"Open in Uptimely\" goes straight to the monitor or incident; without it, it opens your dashboard.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "my-project"
+        },
+        {
+          "name": "showUptimeInList",
+          "title": "List Options",
+          "label": "Show 30-day uptime in Search Monitors",
+          "description": "Computes each monitor's 30-day uptime from its status timeline. This costs one API request per monitor each time the list loads.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "uranium-raycast-plugin",
       "title": "NFT Primitive Tools",
       "description": "Mint NFTs from images, videos, audio or documents with Uranium, create ERC721 or ERC1155 collections, and manage assets on the permaweb.",
@@ -320703,6 +324232,95 @@
               "value": "2"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "url-space",
+      "title": "url.space",
+      "description": "Search, add, and manage your url.space links, tags, and collections.",
+      "icon": "extension-icon.png",
+      "author": "pawelgrzybek",
+      "contributors": [],
+      "categories": [
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/pawelgrzybek/url-space",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/url-space",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-links",
+          "title": "Search Links",
+          "subtitle": "url.space",
+          "description": "Search links in your url.space account.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-link",
+          "title": "Add Link",
+          "subtitle": "url.space",
+          "description": "Add link to your url.space account.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-add-link",
+          "title": "Quick Add Link",
+          "subtitle": "url.space",
+          "description": "Add the active browser tab to your url.space account without a form.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "go-to-dashboard",
+          "title": "Go to Dashboard",
+          "subtitle": "url.space",
+          "description": "Open your url.space dashboard in the browser.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "title": "API Token",
+          "description": "Create a token at my.url.space/settings.",
+          "type": "password",
+          "placeholder": "Enter your url.space API token",
+          "required": true
+        },
+        {
+          "name": "favouriteByDefault",
+          "title": "Favorite",
+          "label": "Mark new links as favorite by default",
+          "description": "Pre-select Favorite in Add Link and apply it in Quick Add Link.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "forLaterByDefault",
+          "title": "For Later",
+          "label": "Mark new links as for later by default",
+          "description": "Pre-select For Later in Add Link and apply it in Quick Add Link.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
         }
       ]
     },
@@ -325344,6 +328962,10 @@
             {
               "title": "Cursor",
               "value": "Cursor"
+            },
+            {
+              "title": "Grok Build",
+              "value": "Grok Build"
             },
             {
               "title": "IBM Bob",
@@ -330273,6 +333895,77 @@
           "name": "get-events-today",
           "title": "This Day In History",
           "description": "Get the historical events that happened on this day.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "whatproperty",
+      "title": "What Property",
+      "description": "Find UK property deals, check listings, research prices, rents and yields, and run investment calculators with What Property.",
+      "icon": "extension-icon.png",
+      "author": "ryanerras",
+      "contributors": [],
+      "categories": [
+        "Finance",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ryanerras/whatproperty",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/whatproperty",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "browse-deals",
+          "title": "Browse Checked Deals",
+          "subtitle": "What Property",
+          "description": "Browse UK homes for sale that What Property's daily scan checked in full and scored Pursue, by place and strategy. No account needed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-property",
+          "title": "Check Property",
+          "subtitle": "What Property",
+          "description": "Score a UK listing or address against five investment strategies. Uses the listing open in your browser when you give none.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-checks",
+          "title": "Search Checks",
+          "subtitle": "What Property",
+          "description": "Search the properties saved to your What Property account and open their scores and figures.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "area-market",
+          "title": "Look up Area Market",
+          "subtitle": "What Property",
+          "description": "Prices, rents, yields, growth and landlord rules for a council, town or postcode in Great Britain, from the Market Atlas. No account needed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "property-calculators",
+          "title": "Property Calculators",
+          "subtitle": "What Property",
+          "description": "Work out buy-to-let, HMO, BRRR, flip and serviced accommodation deals, mortgages, bridging, stamp duty and more. No account needed.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -337871,6 +341564,86 @@
       ]
     },
     {
+      "name": "x-search",
+      "title": "X Search",
+      "description": "Search X posts by word, hashtag, account, date, and engagement, or type your own search query, and open the results on x.com.",
+      "icon": "extension-icon-flat.png",
+      "author": "raulg",
+      "contributors": [],
+      "categories": [
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/raulg/x-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/x-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "advanced-search",
+          "title": "Advanced Search",
+          "description": "Fill in X's advanced search and open it on x.com.",
+          "mode": "view",
+          "keywords": [
+            "x",
+            "twitter",
+            "tweet",
+            "hashtag",
+            "query"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-search",
+          "title": "Quick Search",
+          "description": "Type a search query and open it on x.com.",
+          "mode": "no-view",
+          "keywords": [
+            "x",
+            "twitter",
+            "tweet",
+            "query"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "resultsTab",
+          "title": "Preferred Tab",
+          "description": "The results tab a search opens unless you choose another.",
+          "type": "dropdown",
+          "required": false,
+          "default": "top",
+          "data": [
+            {
+              "title": "Top",
+              "value": "top"
+            },
+            {
+              "title": "Latest",
+              "value": "latest"
+            }
+          ]
+        },
+        {
+          "name": "browser",
+          "title": "Preferred Browser",
+          "description": "Choose a web browser. Every installed application is listed, and one that cannot open the search link does not open it. Leave this empty to use your system browser.",
+          "placeholder": "System browser",
+          "type": "appPicker",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "xbox-friends",
       "title": "Xbox Friends",
       "description": "See which Xbox Live friends are online or away and what games they're playing, using the OpenXBL API.",
@@ -339988,6 +343761,89 @@
       ]
     },
     {
+      "name": "yap-dictation",
+      "title": "Yap Dictation",
+      "description": "Search, paste and copy what you dictated with the required Yap app, an offline dictation app for Mac, and open Yap.",
+      "icon": "extension-icon.png",
+      "author": "yapapp",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Applications"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/yapapp/yap-dictation",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/yap-dictation",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-dictations",
+          "title": "Search Dictations",
+          "subtitle": "Yap",
+          "description": "Search everything you dictated with Yap, newest first, and paste or copy it.",
+          "mode": "view",
+          "keywords": [
+            "dictation",
+            "history",
+            "voice typing",
+            "speech to text",
+            "transcript"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "paste-last-dictation",
+          "title": "Paste Last Dictation",
+          "subtitle": "Yap",
+          "description": "Paste your most recent Yap dictation into the app in front, for example when it went to the wrong place.",
+          "mode": "no-view",
+          "keywords": [
+            "dictation",
+            "voice typing",
+            "speech to text",
+            "recent"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "copy-last-dictation",
+          "title": "Copy Last Dictation",
+          "subtitle": "Yap",
+          "description": "Copy your most recent Yap dictation to the clipboard.",
+          "mode": "no-view",
+          "keywords": [
+            "dictation",
+            "voice typing",
+            "speech to text",
+            "clipboard"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "open-yap",
+          "title": "Open Yap",
+          "subtitle": "Yap",
+          "description": "Open the Yap dictation app.",
+          "mode": "no-view",
+          "keywords": [
+            "dictation",
+            "voice typing",
+            "speech to text",
+            "dictate"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "yaps",
       "title": "Yaps Memory",
       "description": "Search your local Yaps memory vault on Mac, view or copy notes, and save clipboard text as Markdown notes.",
@@ -340795,6 +344651,103 @@
           "name": "yield-calculator",
           "title": "Calculate Interests",
           "description": "This command helps you calculate your interests. APY or APR, on multiple time frames.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "yogurt",
+      "title": "Yogurt",
+      "description": "Search your meeting notes, ask questions across meetings, and control recording in Yogurt.",
+      "icon": "icon.png",
+      "author": "brownrout",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/brownrout/yogurt",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/yogurt",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-meetings",
+          "title": "Search Meetings",
+          "subtitle": "Yogurt",
+          "description": "Find meetings by title, notes or transcript.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-meetings",
+          "title": "Recent Meetings",
+          "subtitle": "Yogurt",
+          "description": "Read notes and copy transcripts from your latest meetings.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upcoming-meetings",
+          "title": "Upcoming Meetings",
+          "subtitle": "Yogurt",
+          "description": "See today's and tomorrow's calendar meetings and start recording.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-recording",
+          "title": "Start Recording",
+          "subtitle": "Yogurt",
+          "description": "Start recording a meeting in Yogurt.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-recording",
+          "title": "Stop Recording",
+          "subtitle": "Yogurt",
+          "description": "Stop recording and let Yogurt finish the notes.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pause-recording",
+          "title": "Pause Recording",
+          "subtitle": "Yogurt",
+          "description": "Pause the current recording.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "resume-recording",
+          "title": "Resume Recording",
+          "subtitle": "Yogurt",
+          "description": "Resume a paused recording.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-yogurt",
+          "title": "Ask Yogurt",
+          "subtitle": "Yogurt",
+          "description": "Ask a question across your meetings and see the meetings behind the answer.",
           "mode": "view",
           "keywords": [],
           "preferences": []
