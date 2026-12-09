@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T06:08:50.951Z",
+  "generatedAt": "2026-12-09T03:38:14.221Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "e5ecd13543ff2b4e06b52dcc8535740f355f0c0a"
+    "commit": "2c6f346762a384015614a76289698c9f61ef6dd6"
   },
-  "count": 3780,
+  "count": 3784,
   "extensions": [
     {
       "name": "0x0",
@@ -17035,6 +17035,158 @@
       ]
     },
     {
+      "name": "ardia",
+      "title": "Ardia",
+      "description": "Control Ardia tabs, profiles, groups, history, bookmarks and downloads with AI tools; requires Ardia and its CLI installed.",
+      "icon": "extension-icon.png",
+      "author": "nikow",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/nikow/ardia",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ardia",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "Ardia",
+          "description": "Search, activate, reload, mute, sleep and close tabs across all profiles.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-history",
+          "title": "Search History",
+          "subtitle": "Ardia",
+          "description": "Search Ardia's browsing history.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-bookmarks",
+          "title": "Search Bookmarks",
+          "subtitle": "Ardia",
+          "description": "Search, open and remove Ardia bookmarks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "downloads",
+          "title": "Downloads",
+          "subtitle": "Ardia",
+          "description": "List, open, reveal, pause, resume and cancel downloads.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "profiles",
+          "title": "Profiles",
+          "subtitle": "Ardia",
+          "description": "Switch profile, set default, open a URL in a profile, delete profiles.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "extensions",
+          "title": "Browser Extensions",
+          "subtitle": "Ardia",
+          "description": "Enable, pin, reload and remove browser extensions per profile.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "air-traffic",
+          "title": "Air Traffic Rules",
+          "subtitle": "Ardia",
+          "description": "List, test, reorder and remove Air Traffic Control rules.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "windows",
+          "title": "Windows",
+          "subtitle": "Ardia",
+          "description": "List, focus, close and create Ardia windows.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "groups",
+          "title": "Tab Groups",
+          "subtitle": "Ardia",
+          "description": "Create, edit, move, ungroup, close and delete tab groups.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Ardia Menu Bar",
+          "subtitle": "Ardia",
+          "description": "Show the active profile and switch profiles or open windows from the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "cleanup-tabs",
+          "title": "Clean up Tabs",
+          "subtitle": "Ardia",
+          "description": "Close duplicate tabs, close tabs by domain or put a profile's tabs to sleep, with preview.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-all",
+          "title": "Search Tabs and History",
+          "subtitle": "Ardia",
+          "description": "Search open tabs and browsing history in one list.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-window-in-profile",
+          "title": "New Window in Profile",
+          "subtitle": "Ardia",
+          "description": "Pick one of your Ardia profiles and open a new window in it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "ardiaPath",
+          "title": "Ardia CLI Path",
+          "description": "Optional. Absolute path to the ardia binary; auto-detected in ~/.local/bin, /opt/homebrew/bin and /usr/local/bin.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/Users/you/.local/bin/ardia"
+        }
+      ]
+    },
+    {
       "name": "are-na",
       "title": "Are.na",
       "description": "Search Are.na channels, blocks and users, save links and text as blocks, create channels and organize your research with Raycast AI.",
@@ -20930,6 +21082,240 @@
           "description": "Enter your AzTU LMS password",
           "type": "password",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "azure-devops-menu-bar",
+      "title": "Azure DevOps Menu Bar",
+      "description": "Monitor Azure DevOps PR reviews, pipelines, and approvals from the menu bar with an Azure DevOps account and personal access token.",
+      "icon": "icon.png",
+      "author": "niwre",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/niwre/azure-devops-menu-bar",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/azure-devops-menu-bar",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "menu-bar",
+          "title": "Azure DevOps Menu Bar",
+          "description": "See review assignments, pipeline approvals, and other pipeline requests in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pull-requests",
+          "title": "Pull Requests",
+          "subtitle": "Azure DevOps",
+          "description": "Find active pull requests assigned to you or your groups for review.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pipelines",
+          "title": "Pipelines",
+          "subtitle": "Azure DevOps",
+          "description": "Browse pipeline definitions, runs, approvals, and other requests.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "platform",
+          "title": "Platform",
+          "description": "Choose Azure DevOps Services or a self-hosted Azure DevOps Server.",
+          "type": "dropdown",
+          "required": false,
+          "default": "services",
+          "data": [
+            {
+              "title": "Azure DevOps Services",
+              "value": "services"
+            },
+            {
+              "title": "Azure DevOps Server 2022.1+",
+              "value": "server"
+            }
+          ]
+        },
+        {
+          "name": "organization",
+          "title": "Organization or Collection",
+          "description": "Enter the organization name or the Server collection name, not a URL.",
+          "placeholder": "contoso",
+          "type": "textfield",
+          "required": true
+        },
+        {
+          "name": "baseUrl",
+          "title": "Server Base URL",
+          "description": "For Server only. Enter the HTTPS installation URL before the collection segment.",
+          "type": "textfield",
+          "placeholder": "https://devops.example.com/tfs",
+          "required": false
+        },
+        {
+          "name": "pat",
+          "title": "Personal Access Token",
+          "description": "Enter an organization-scoped Azure DevOps PAT with the read scopes listed in Help.",
+          "placeholder": "Paste your read-only personal access token",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "project",
+          "title": "Project",
+          "description": "Enter the exact project name or GUID.",
+          "placeholder": "Platform Tools",
+          "type": "textfield",
+          "required": true
+        },
+        {
+          "name": "prOnlyProjects",
+          "title": "PR-Only Projects",
+          "description": "Additional project names or GUIDs in the same organization or collection, separated by commas. Only PRs assigned to one of your groups appear; pipelines stay in the main project.",
+          "placeholder": "Shared Libraries, Mobile",
+          "type": "textfield",
+          "required": false
+        },
+        {
+          "name": "repository",
+          "title": "Preferred Repository",
+          "description": "Optional repository name or GUID. Sets the initial filter without restricting monitoring.",
+          "placeholder": "web-app",
+          "type": "textfield",
+          "required": false
+        },
+        {
+          "name": "refreshMinutes",
+          "title": "Minimum Background Refresh Interval",
+          "description": "The minimum time between refresh starts when the last refresh succeeded. Raycast's schedule is approximate.",
+          "type": "dropdown",
+          "required": false,
+          "default": "10",
+          "data": [
+            {
+              "title": "1 Minute",
+              "value": "1"
+            },
+            {
+              "title": "5 Minutes",
+              "value": "5"
+            },
+            {
+              "title": "10 Minutes",
+              "value": "10"
+            },
+            {
+              "title": "20 Minutes",
+              "value": "20"
+            },
+            {
+              "title": "30 Minutes",
+              "value": "30"
+            },
+            {
+              "title": "60 Minutes",
+              "value": "60"
+            }
+          ]
+        },
+        {
+          "name": "notifyDirect",
+          "title": "Pull Request Notifications",
+          "label": "New direct reviewer assignment",
+          "description": "Notify when you become a direct reviewer.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyGroup",
+          "label": "New group reviewer assignment",
+          "description": "Notify when a group you belong to is assigned.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyApproval",
+          "title": "Pipeline Notifications",
+          "label": "Approval requested",
+          "description": "Notify when an approval is detected.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyPermission",
+          "label": "Permission or permit requested",
+          "description": "Notify when a run reports a resource authorization problem.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyIntervention",
+          "label": "Resume or intervention requested",
+          "description": "Notify about detected manual validations and interventions.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyCancellation",
+          "label": "Cancellation requested",
+          "description": "Notify when a run starts canceling.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifyFailed",
+          "label": "Pipeline failed",
+          "description": "Notify when a monitored run fails.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "notifySucceeded",
+          "label": "Pipeline succeeded",
+          "description": "Notify when a monitored run succeeds.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "notifyCanceled",
+          "label": "Pipeline canceled",
+          "description": "Notify when a monitored run finishes canceled.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "apiVersions",
+          "title": "REST API Version Overrides",
+          "description": "Optional troubleshooting overrides, e.g. build=7.0,release=7.0. Leave blank normally.",
+          "placeholder": "build=7.0,release=7.0",
+          "type": "textfield",
+          "required": false
         }
       ]
     },
@@ -37644,7 +38030,8 @@
       "author": "steffenble",
       "contributors": [
         "xmok",
-        "mikolaj_adamowicz"
+        "mikolaj_adamowicz",
+        "piotr_dros"
       ],
       "categories": [
         "Productivity",
@@ -154725,6 +155112,98 @@
       ]
     },
     {
+      "name": "kombine",
+      "title": "Kombine",
+      "description": "Search, add, complete and reschedule Kombine tasks with Today and quick add; requires a Kombine account and personal access token.",
+      "icon": "extension-icon.png",
+      "author": "adam_swiderski",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/adam_swiderski/kombine",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/kombine",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "today",
+          "title": "Today",
+          "subtitle": "Kombine",
+          "description": "Overdue and today's open tasks.",
+          "mode": "view",
+          "keywords": [
+            "due",
+            "overdue",
+            "todo"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tasks",
+          "title": "Search Tasks",
+          "subtitle": "Kombine",
+          "description": "Search all open tasks by title, description and tags.",
+          "mode": "view",
+          "keywords": [
+            "find",
+            "todo"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-add",
+          "title": "Quick Add Task",
+          "subtitle": "Kombine",
+          "description": "Add a task from one line: #tag, !high/!med/!low, today/tomorrow.",
+          "mode": "no-view",
+          "keywords": [
+            "new",
+            "todo"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create-task",
+          "title": "Create Task",
+          "subtitle": "Kombine",
+          "description": "Create a task with priority, energy, due date and tags.",
+          "mode": "view",
+          "keywords": [
+            "new",
+            "todo"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "token",
+          "title": "Personal Access Token",
+          "description": "Create one at https://app.kombine.dev, Settings > Account > Personal access tokens, with Tasks read & write.",
+          "type": "password",
+          "required": true,
+          "placeholder": "kmb_pat_…"
+        },
+        {
+          "name": "apiUrl",
+          "title": "API URL",
+          "description": "Kombine API base URL.",
+          "type": "textfield",
+          "required": false,
+          "default": "https://api.kombine.dev/v1",
+          "placeholder": "https://api.kombine.dev/v1"
+        }
+      ]
+    },
+    {
       "name": "kommand",
       "title": "Kommand",
       "description": "Show keyboard shortcuts for the frontmost app from your Kommand library, and search all saved shortcuts by app or category.",
@@ -166056,15 +166535,18 @@
       "icon": "lookaway-icon.png",
       "author": "kush",
       "contributors": [
-        "pernielsentikaer"
+        "pernielsentikaer",
+        "radouane-tamouss"
       ],
       "categories": [
         "Applications",
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
-      "version": "1.0.2",
+      "platforms": [
+        "macOS"
+      ],
+      "version": "1.0.3",
       "storeUrl": "https://www.raycast.com/kush/lookaway",
       "source": {
         "type": "github-monorepo",
@@ -177209,7 +177691,30 @@
           "keywords": [
             "2fa"
           ],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "pasteMethod",
+              "type": "dropdown",
+              "title": "Paste Method",
+              "description": "How to enter the code. Use Type as Keystrokes for fields that block paste or use one input per digit.",
+              "default": "paste",
+              "required": false,
+              "data": [
+                {
+                  "title": "Paste",
+                  "value": "paste"
+                },
+                {
+                  "title": "Type as Keystrokes",
+                  "value": "type"
+                },
+                {
+                  "title": "Copy Only",
+                  "value": "copy"
+                }
+              ]
+            }
+          ]
         }
       ],
       "preferences": [
@@ -188207,7 +188712,16 @@
           "subtitle": "Musou",
           "description": "Browse and run Musou blackout, focus, and video actions from one view.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "focus",
+            "blackout",
+            "oled",
+            "dim",
+            "monitor",
+            "display",
+            "cinema",
+            "status"
+          ],
           "preferences": []
         },
         {
@@ -188216,7 +188730,15 @@
           "subtitle": "Musou",
           "description": "Turn everything outside your active window pure black inside your current Space.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "focus",
+            "distraction",
+            "dim",
+            "window",
+            "hazeover",
+            "blackout",
+            "spotlight"
+          ],
           "preferences": []
         },
         {
@@ -188225,7 +188747,16 @@
           "subtitle": "Musou",
           "description": "Immediately drop all covered Mac displays to pure #000000 black.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "blackout",
+            "screen",
+            "monitor",
+            "oled",
+            "clamshell",
+            "display",
+            "dim",
+            "dark"
+          ],
           "preferences": []
         },
         {
@@ -188234,7 +188765,13 @@
           "subtitle": "Musou",
           "description": "Keep your current window lit beside your active work during Work Focus.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "pin",
+            "window",
+            "keep",
+            "focus",
+            "reference"
+          ],
           "preferences": []
         },
         {
@@ -188243,7 +188780,15 @@
           "subtitle": "Musou",
           "description": "Black out browser clutter and sidebars around your playing video.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "video",
+            "cinema",
+            "youtube",
+            "twitch",
+            "movie",
+            "browser",
+            "blackout"
+          ],
           "preferences": []
         },
         {
@@ -188252,7 +188797,15 @@
           "subtitle": "Musou",
           "description": "Instantly restore your desktop and lift any active Musou blackout.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "wake",
+            "restore",
+            "unblackout",
+            "unhide",
+            "screen",
+            "monitor",
+            "display"
+          ],
           "preferences": []
         },
         {
@@ -188261,7 +188814,15 @@
           "subtitle": "Musou",
           "description": "Send a local oledctl alert so an AI agent or script can gently wake Musou.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "alert",
+            "notify",
+            "oledctl",
+            "agent",
+            "build",
+            "wake",
+            "cli"
+          ],
           "preferences": []
         },
         {
@@ -188270,7 +188831,14 @@
           "subtitle": "Musou",
           "description": "Open Musou preferences to configure displays, effects, shortcuts, and alerts.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "settings",
+            "preferences",
+            "config",
+            "shortcuts",
+            "effects",
+            "displays"
+          ],
           "preferences": []
         }
       ],
@@ -217988,7 +218556,7 @@
     {
       "name": "petal",
       "title": "Petal - Offline Voice to Text",
-      "description": "Control Petal offline voice-to-text on your Mac: start and stop recording, search transcription history, switch models and copy the last transcription.",
+      "description": "Control Petal offline voice-to-text on your Mac: start and stop recording, search transcription history, switch models, and copy or paste the last transcription.",
       "icon": "petal-icon.png",
       "author": "aayush9029",
       "contributors": [],
@@ -218052,6 +218620,16 @@
           "title": "Copy Last Transcription",
           "subtitle": "Petal",
           "description": "Copy the latest Petal transcription to clipboard",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "petal-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "paste-last-transcription",
+          "title": "Paste Last Transcription",
+          "subtitle": "Petal",
+          "description": "Paste the latest Petal transcription into the frontmost app",
           "mode": "no-view",
           "keywords": [],
           "icon": "petal-icon.png",
@@ -233751,6 +234329,96 @@
               "value": "50"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "publishq",
+      "title": "PublishQ",
+      "description": "Create, schedule and publish social media posts with PublishQ, and browse your posts, media library, connected accounts and plan usage.",
+      "icon": "extension-icon.png",
+      "author": "alexand.ro",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/alexand.ro/publishq",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/publishq",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "create-post",
+          "title": "Create Post",
+          "subtitle": "PublishQ",
+          "description": "Write a post and save it as a draft, schedule it, or publish it now on your connected accounts.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-posts",
+          "title": "Search Posts",
+          "subtitle": "PublishQ",
+          "description": "Browse your posts by status with their media and stats, edit, reschedule, publish or retry them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-media",
+          "title": "Search Media",
+          "subtitle": "PublishQ",
+          "description": "Browse the images and videos in your PublishQ media library and start a post with one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "list-accounts",
+          "title": "List Accounts",
+          "subtitle": "PublishQ",
+          "description": "See the social accounts connected to PublishQ, by workspace, with their followers and stats.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-workspace",
+          "title": "Create Workspace",
+          "subtitle": "PublishQ",
+          "description": "Create a PublishQ workspace to keep a set of accounts together.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "show-usage",
+          "title": "Show Usage",
+          "subtitle": "PublishQ",
+          "description": "See your plan, this cycle's posts, accounts, storage and today's posts per platform.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "Your PublishQ API key. Create one at publishq.com/app/api-keys with the posts:read, posts:write, accounts:read, workspaces:read, workspaces:write, media:read and media:write scopes.",
+          "type": "password",
+          "placeholder": "pq_live_...",
+          "required": true
         }
       ]
     },
@@ -275413,9 +276081,9 @@
         {
           "name": "apiKey",
           "title": "Slashtype Key",
-          "description": "Make a Raycast key on the Raycast & Alfred page of your Slashtype library.",
+          "description": "Leave empty to connect in your browser. Or paste a key made on the Raycast & Alfred page of your Slashtype library.",
           "type": "password",
-          "required": true,
+          "required": false,
           "placeholder": "sla_..."
         }
       ]
@@ -283168,12 +283836,13 @@
     {
       "name": "spokenly",
       "title": "Spokenly",
-      "description": "Control Spokenly speech-to-text on your Mac: start dictation, search and paste transcripts, transcribe audio files, and switch transcription models.",
+      "description": "Start dictation in a Spokenly mode, browse and paste transcripts, transcribe files, and manage word replacements.",
       "icon": "spokenly.png",
       "author": "mattiacolombomc",
       "contributors": [
         "pernielsentikaer",
-        "itsdanielsultan"
+        "itsdanielsultan",
+        "arjan.flac"
       ],
       "categories": [
         "Productivity"
@@ -283194,8 +283863,17 @@
           "name": "toggle-dictation",
           "title": "Toggle Dictation",
           "subtitle": "Spokenly",
-          "description": "Start Spokenly's main dictation prompt",
+          "description": "Start or stop recording in Spokenly",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dictate-with-mode",
+          "title": "Dictate with Mode",
+          "subtitle": "Spokenly",
+          "description": "Choose a Spokenly mode and start recording with its dictation model and settings",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         },
@@ -283257,7 +283935,7 @@
           "name": "select-model",
           "title": "Select Dictation Model",
           "subtitle": "Spokenly",
-          "description": "Switch the active dictation transcription model",
+          "description": "Review recent models and open Spokenly to change the dictation model",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -283266,7 +283944,7 @@
           "name": "select-file-model",
           "title": "Select File Transcription Model",
           "subtitle": "Spokenly",
-          "description": "Switch the model used to transcribe files",
+          "description": "Review recent models and open Spokenly to change the file transcription model",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -283275,7 +283953,7 @@
           "name": "run-quick-command",
           "title": "Run Quick Command",
           "subtitle": "Spokenly",
-          "description": "Trigger one of your Spokenly quick commands",
+          "description": "Run a Spokenly mode or a quick command from an older version of Spokenly",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -283327,7 +284005,7 @@
           "name": "useShortcutFallback",
           "title": "Toggle Dictation Fallback",
           "label": "Simulate the global shortcut instead of using the URL scheme",
-          "description": "Use System Events to replay your Spokenly dictation shortcut. Required if the URL scheme cannot stop an in-progress dictation. Needs Accessibility permission for Raycast.",
+          "description": "Replay a compatible dictation shortcut using System Events. If it cannot be replayed, use Spokenly's toggle link. Needs Accessibility permission for Raycast.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -328871,7 +329549,8 @@
         "sillashead",
         "KamilDev",
         "muhammadrizo",
-        "Tambouil"
+        "Tambouil",
+        "alexi.build"
       ],
       "categories": [
         "Developer Tools"
