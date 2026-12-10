@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T03:38:14.221Z",
+  "generatedAt": "2026-12-10T07:35:58.932Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "2c6f346762a384015614a76289698c9f61ef6dd6"
+    "commit": "5d7b9f892e1b802f404b7619019663101948b61d"
   },
-  "count": 3784,
+  "count": 3791,
   "extensions": [
     {
       "name": "0x0",
@@ -15544,6 +15544,41 @@
       ]
     },
     {
+      "name": "appling",
+      "title": "Appling - Launch AI-Built Projects",
+      "description": "Search, start, stop and open the projects you built with AI, using Appling, a paid Mac app with a free 7-day trial.",
+      "icon": "icon.png",
+      "author": "appling",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/appling/appling",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/appling",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-applings",
+          "title": "Search Applings",
+          "subtitle": "Appling",
+          "description": "Find an appling and start, stop, restart or open it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "apply-inline-code",
       "title": "Apply Inline Code",
       "description": "Apply inline code formatting to selected text in apps and websites such as Notion, Slack and Asana with one keyboard shortcut.",
@@ -22029,6 +22064,200 @@
       "preferences": []
     },
     {
+      "name": "ballu-heater",
+      "title": "Ballu Heater",
+      "description": "Control a Ballu heater's temperature, mode, power and timer over your home network, with a free Tuya developer account.",
+      "icon": "extension-icon.png",
+      "author": "chrismessina",
+      "contributors": [],
+      "categories": [
+        "Other"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chrismessina/ballu-heater",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ballu-heater",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "menu-bar",
+          "title": "Show Ballu Heater in Menu Bar",
+          "subtitle": "Ballu Heater",
+          "description": "Show the room temperature in the menu bar and control the heater from its menu.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-temperature",
+          "title": "Set Temperature",
+          "subtitle": "Ballu Heater",
+          "description": "Set the heater's target temperature in your display unit.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-mode",
+          "title": "Set Mode",
+          "subtitle": "Ballu Heater",
+          "description": "Switch the heater between Comfort, Eco, and Boost.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-power-level",
+          "title": "Set Power Level",
+          "subtitle": "Ballu Heater",
+          "description": "Choose 750 W or 1500 W heating power.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-timer",
+          "title": "Set Timer",
+          "subtitle": "Ballu Heater",
+          "description": "Turn the heater off after 1 to 6 hours, or cancel the timer.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-child-lock",
+          "title": "Toggle Child Lock",
+          "subtitle": "Ballu Heater",
+          "description": "Lock or unlock the heater's control panel.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-heater",
+          "title": "Toggle Heater",
+          "subtitle": "Ballu Heater",
+          "description": "Turn the heater on if it is off, or off if it is on.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "doctor",
+          "title": "Ballu Doctor",
+          "subtitle": "Ballu Heater",
+          "description": "Check the heater's settings and connection, and say what to fix.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "deviceId",
+          "type": "textfield",
+          "required": true,
+          "title": "Device ID",
+          "description": "From Tuya's console (Devices → All Devices). Smart Life calls it Virtual ID.",
+          "placeholder": "bf1234567890abcdef"
+        },
+        {
+          "name": "localKey",
+          "type": "password",
+          "required": true,
+          "title": "Local Key",
+          "description": "The device's Tuya local key, used to encrypt LAN traffic.",
+          "placeholder": "16 characters from Tuya's API Explorer"
+        },
+        {
+          "name": "ipAddress",
+          "type": "textfield",
+          "required": false,
+          "title": "IP Address",
+          "description": "Leave empty to find the heater automatically.",
+          "placeholder": "192.168.1.50"
+        },
+        {
+          "name": "temperatureUnit",
+          "type": "dropdown",
+          "required": false,
+          "title": "Temperature Unit",
+          "description": "Which unit to show temperatures in.",
+          "default": "follow",
+          "data": [
+            {
+              "title": "Follow the heater",
+              "value": "follow"
+            },
+            {
+              "title": "Fahrenheit",
+              "value": "f"
+            },
+            {
+              "title": "Celsius",
+              "value": "c"
+            }
+          ]
+        },
+        {
+          "name": "preventOverheating",
+          "type": "checkbox",
+          "required": false,
+          "title": "Safety",
+          "description": "Caps the target at 80°F (27°C), including after a mode change.",
+          "default": true,
+          "label": "Prevent overheating"
+        },
+        {
+          "name": "protocolVersion",
+          "type": "dropdown",
+          "required": false,
+          "title": "Protocol Version",
+          "description": "The Tuya LAN protocol your heater speaks; 3.5 is typical.",
+          "default": "3.5",
+          "data": [
+            {
+              "title": "3.3",
+              "value": "3.3"
+            },
+            {
+              "title": "3.4",
+              "value": "3.4"
+            },
+            {
+              "title": "3.5",
+              "value": "3.5"
+            }
+          ]
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "strictRedaction",
+          "type": "checkbox",
+          "required": false,
+          "title": "Strict Redaction",
+          "label": "Also hide URL query strings and fragments in logs",
+          "description": "Turn on before reproducing an issue, then share only the new log lines.",
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "bamboo-self-hosted",
       "title": "Bamboo Search (Self Hosted)",
       "description": "Search projects, build plans and deployments on a self-hosted Atlassian Bamboo server.",
@@ -26064,6 +26293,104 @@
           "description": "Open selected items with BetterZip.",
           "mode": "no-view",
           "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "bevia",
+      "title": "Bevia",
+      "description": "Ask questions, get briefs, check and keep text, and see status, using the free Bevia desktop app running on your computer.",
+      "icon": "extension-icon.png",
+      "author": "jbbevia",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/jbbevia/bevia",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bevia",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "ask",
+          "title": "Ask Bevia",
+          "subtitle": "Bevia",
+          "description": "Ask a question and read the answer from your own notes and chats, with each source and date.",
+          "mode": "view",
+          "keywords": [
+            "question",
+            "search",
+            "recall",
+            "memory"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "brief",
+          "title": "Brief Me",
+          "subtitle": "Bevia",
+          "description": "See what your notes and chats already hold on a topic before you start work on it.",
+          "mode": "view",
+          "keywords": [
+            "brief",
+            "context",
+            "prepare",
+            "background"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "check-selected-text",
+          "title": "Check Selected Text",
+          "subtitle": "Bevia",
+          "description": "See what in your notes and chats is near the selected text, and the disagreements they already hold.",
+          "mode": "view",
+          "keywords": [
+            "check",
+            "claim",
+            "verify",
+            "selection"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "keep",
+          "title": "Keep in Bevia",
+          "subtitle": "Bevia",
+          "description": "Keep the selected text, or something you type, in Bevia.",
+          "mode": "view",
+          "keywords": [
+            "save",
+            "remember",
+            "note",
+            "capture"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "status",
+          "title": "Show Bevia Status",
+          "subtitle": "Bevia",
+          "description": "See whether Bevia is open, which World it has open, and how much is waiting to be read.",
+          "mode": "view",
+          "keywords": [
+            "status",
+            "world",
+            "connect",
+            "pair"
+          ],
           "preferences": []
         }
       ],
@@ -36441,7 +36768,7 @@
     {
       "name": "caaals",
       "title": "Caaals Food Tracker",
-      "description": "Log food with AI in the Caaals calorie tracker, re-log favorites, browse your diary, log weight, and see remaining calories in the menu bar.",
+      "description": "Log food, plan meals, ask your coach and follow your progress in Caaals.",
       "icon": "icon.png",
       "author": "chuck-38",
       "contributors": [],
@@ -36464,7 +36791,16 @@
           "name": "log-food",
           "title": "Log Food",
           "subtitle": "Caaals",
-          "description": "Log food to your diary using AI text analysis",
+          "description": "Describe what you ate. Each food is found, checked by you and logged as one meal.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "log-food-from-image",
+          "title": "Log Food from Image",
+          "subtitle": "Caaals",
+          "description": "Log a meal from a photo on the clipboard or selected in Finder.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -36473,7 +36809,16 @@
           "name": "quick-log",
           "title": "Quick Log",
           "subtitle": "Caaals",
-          "description": "Re-log favorites and recent foods in one keystroke, no AI wait",
+          "description": "Log your usual, a favorite, a recent food or a saved meal again in one keystroke. No AI wait.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "what-fits",
+          "title": "What Fits",
+          "subtitle": "Caaals",
+          "description": "See which of your own meals fit what is left today or tomorrow, then log one or plan it.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -36482,7 +36827,25 @@
           "name": "browse-diary",
           "title": "Browse Diary",
           "subtitle": "Caaals",
-          "description": "View and manage recent diary entries",
+          "description": "Look through your recent days. Change an amount, move, copy or delete an entry, and mark planned meals as eaten.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-coach",
+          "title": "Ask Coach",
+          "subtitle": "Caaals",
+          "description": "Ask your coach a question and pick up earlier conversations. The coach comes with Premium.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "progress",
+          "title": "Progress",
+          "subtitle": "Caaals",
+          "description": "Your weight trend and where it is heading, your on-plan days this week and last week's check-in.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -36491,7 +36854,16 @@
           "name": "log-weight",
           "title": "Log Weight",
           "subtitle": "Caaals",
-          "description": "Record today's weight and see your trend",
+          "description": "Record today's weigh-in.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "log-measurements",
+          "title": "Log Measurements",
+          "subtitle": "Caaals",
+          "description": "Record today's tape measurements: waist, hips, chest, arm and thigh.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -36500,7 +36872,7 @@
           "name": "today",
           "title": "Today's Calories in Menu Bar",
           "subtitle": "Caaals",
-          "description": "Adds a menu bar item with your remaining calories and macros. Running the command activates or refreshes it.",
+          "description": "Adds a menu bar item with what is left today: calories against your day's target, protein, planned meals and your week. Running the command turns it on or refreshes it.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": [
@@ -36542,7 +36914,7 @@
         {
           "name": "apiToken",
           "title": "API Token",
-          "description": "Personal API token generated from Settings in the Caaals app",
+          "description": "Personal API token generated from You > Integrations in the Caaals app",
           "type": "password",
           "required": true
         }
@@ -43831,6 +44203,88 @@
           "mode": "no-view",
           "keywords": [],
           "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "chess-openings",
+      "title": "Chess Openings",
+      "description": "Search chess openings by ECO code, name, or moves, and step through them on an interactive board.",
+      "icon": "extension-icon.png",
+      "author": "SilentMoonset",
+      "contributors": [],
+      "categories": [
+        "Data",
+        "Productivity",
+        "Fun"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/SilentMoonset/chess-openings",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/chess-openings",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-openings",
+          "title": "Search Chess Openings",
+          "subtitle": "ECO",
+          "description": "Search chess openings by ECO code, opening name, or moves.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "pieceStyle",
+              "type": "dropdown",
+              "title": "Board Theme",
+              "description": "Color scheme of the board squares",
+              "required": false,
+              "default": "brown",
+              "data": [
+                {
+                  "title": "Classic Brown",
+                  "value": "brown"
+                },
+                {
+                  "title": "Green",
+                  "value": "green"
+                },
+                {
+                  "title": "Blue",
+                  "value": "blue"
+                },
+                {
+                  "title": "Gray",
+                  "value": "gray"
+                }
+              ]
+            },
+            {
+              "name": "defaultOrientation",
+              "type": "dropdown",
+              "title": "Default Orientation",
+              "description": "Board orientation when opening a line (flip any time with ⌘F)",
+              "required": false,
+              "default": "white",
+              "data": [
+                {
+                  "title": "White's Perspective",
+                  "value": "white"
+                },
+                {
+                  "title": "Black's Perspective",
+                  "value": "black"
+                }
+              ]
+            }
+          ]
         }
       ],
       "preferences": []
@@ -79273,7 +79727,9 @@
         "Documentation"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/Fatpandac/docsearch",
       "source": {
         "type": "github-monorepo",
@@ -79289,7 +79745,7 @@
           "description": "Search Antd documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/antd.png",
+          "icon": "logo/antd.png",
           "preferences": []
         },
         {
@@ -79299,7 +79755,7 @@
           "description": "Search Antdv documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/antdv.png",
+          "icon": "logo/antdv.png",
           "preferences": []
         },
         {
@@ -79309,7 +79765,7 @@
           "description": "Search Apollo documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/apollo.png",
+          "icon": "logo/apollo.png",
           "preferences": []
         },
         {
@@ -79319,7 +79775,7 @@
           "description": "Search Arthas documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/arthas.png",
+          "icon": "logo/arthas.png",
           "preferences": []
         },
         {
@@ -79329,7 +79785,7 @@
           "description": "Search Astro documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/astro.png",
+          "icon": "logo/astro.png",
           "preferences": []
         },
         {
@@ -79339,7 +79795,7 @@
           "description": "Search Bootstrap documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/bootstrap.png",
+          "icon": "logo/bootstrap.png",
           "preferences": []
         },
         {
@@ -79349,7 +79805,7 @@
           "description": "Search Clerk documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/clerk.png",
+          "icon": "logo/clerk.png",
           "preferences": []
         },
         {
@@ -79359,7 +79815,7 @@
           "description": "Search Dubbo documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/dubbo.png",
+          "icon": "logo/dubbo.png",
           "preferences": []
         },
         {
@@ -79369,7 +79825,7 @@
           "description": "Search Echarts documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/echarts.png",
+          "icon": "logo/echarts.png",
           "preferences": []
         },
         {
@@ -79379,7 +79835,7 @@
           "description": "Search Flet documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/flet.png",
+          "icon": "logo/flet.png",
           "preferences": []
         },
         {
@@ -79389,7 +79845,7 @@
           "description": "Search GitBook documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/gitbook.png",
+          "icon": "logo/gitbook.png",
           "preferences": []
         },
         {
@@ -79399,7 +79855,7 @@
           "description": "Search Homebrew documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/homebrew.png",
+          "icon": "logo/homebrew.png",
           "preferences": []
         },
         {
@@ -79409,7 +79865,7 @@
           "description": "Search IPFS documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/ipfs.png",
+          "icon": "logo/ipfs.png",
           "preferences": []
         },
         {
@@ -79419,7 +79875,7 @@
           "description": "Search Laravel documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/laravel.png",
+          "icon": "logo/laravel.png",
           "preferences": []
         },
         {
@@ -79429,7 +79885,7 @@
           "description": "Search Nuxt documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/nuxt.png",
+          "icon": "logo/nuxt.png",
           "preferences": []
         },
         {
@@ -79439,7 +79895,7 @@
           "description": "Search NvChad documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/nvchad.png",
+          "icon": "logo/nvchad.png",
           "preferences": []
         },
         {
@@ -79449,7 +79905,7 @@
           "description": "Search Pnpm documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/pnpm.png",
+          "icon": "logo/pnpm.png",
           "preferences": []
         },
         {
@@ -79459,7 +79915,7 @@
           "description": "Search Prettier documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/prettier.png",
+          "icon": "logo/prettier.png",
           "preferences": []
         },
         {
@@ -79469,7 +79925,7 @@
           "description": "Search RSSHub documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/rsshub.png",
+          "icon": "logo/rsshub.png",
           "preferences": []
         },
         {
@@ -79479,7 +79935,7 @@
           "description": "Search Raycast documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/raycast.png",
+          "icon": "logo/raycast.png",
           "preferences": []
         },
         {
@@ -79489,7 +79945,7 @@
           "description": "Search React documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/react.png",
+          "icon": "logo/react.png",
           "preferences": []
         },
         {
@@ -79499,7 +79955,7 @@
           "description": "Search React Bootstrap documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/react_bootstrap.png",
+          "icon": "logo/react_bootstrap.png",
           "preferences": []
         },
         {
@@ -79509,7 +79965,7 @@
           "description": "Search React Native documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/react.png",
+          "icon": "logo/react.png",
           "preferences": []
         },
         {
@@ -79519,7 +79975,7 @@
           "description": "Search Remix documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/remix.png",
+          "icon": "logo/remix.png",
           "preferences": []
         },
         {
@@ -79529,7 +79985,7 @@
           "description": "Search Slidev documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/slidev.png",
+          "icon": "logo/slidev.png",
           "preferences": []
         },
         {
@@ -79539,7 +79995,7 @@
           "description": "Search Taro documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/taro.png",
+          "icon": "logo/taro.png",
           "preferences": []
         },
         {
@@ -79549,7 +80005,7 @@
           "description": "Search Supabase documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/supabase.png",
+          "icon": "logo/supabase.png",
           "preferences": []
         },
         {
@@ -79559,7 +80015,7 @@
           "description": "Search TailwindCSS documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/tailwindcss.png",
+          "icon": "logo/tailwindcss.png",
           "preferences": []
         },
         {
@@ -79569,7 +80025,7 @@
           "description": "Search Tauri documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/tauri.png",
+          "icon": "logo/tauri.png",
           "preferences": []
         },
         {
@@ -79579,7 +80035,7 @@
           "description": "Search Unidata documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/unidata.png",
+          "icon": "logo/unidata.png",
           "preferences": []
         },
         {
@@ -79589,7 +80045,7 @@
           "description": "Search Vite documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vite.png",
+          "icon": "logo/vite.png",
           "preferences": []
         },
         {
@@ -79599,7 +80055,7 @@
           "description": "Search Vitest documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vitest.png",
+          "icon": "logo/vitest.png",
           "preferences": []
         },
         {
@@ -79609,7 +80065,7 @@
           "description": "Search Vue Router documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vue.png",
+          "icon": "logo/vue.png",
           "preferences": []
         },
         {
@@ -79619,7 +80075,7 @@
           "description": "Search Vue documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vue.png",
+          "icon": "logo/vue.png",
           "preferences": []
         },
         {
@@ -79629,7 +80085,7 @@
           "description": "Search VueUse documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vueuse.png",
+          "icon": "logo/vueuse.png",
           "preferences": []
         },
         {
@@ -79639,7 +80095,7 @@
           "description": "Search Vuepress documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/vuepress.png",
+          "icon": "logo/vuepress.png",
           "preferences": []
         },
         {
@@ -79649,7 +80105,7 @@
           "description": "Search ElementPlus documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/element.png",
+          "icon": "logo/element.png",
           "preferences": []
         },
         {
@@ -79659,7 +80115,7 @@
           "description": "Search Neovim documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/nvim.png",
+          "icon": "logo/nvim.png",
           "preferences": []
         },
         {
@@ -79669,7 +80125,7 @@
           "description": "Search Less documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/less.png",
+          "icon": "logo/less.png",
           "preferences": []
         },
         {
@@ -79679,7 +80135,7 @@
           "description": "Search Sass documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/sass.png",
+          "icon": "logo/sass.png",
           "preferences": []
         },
         {
@@ -79689,7 +80145,7 @@
           "description": "Search Deno documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/deno.png",
+          "icon": "logo/deno.png",
           "preferences": []
         },
         {
@@ -79699,7 +80155,7 @@
           "description": "Search TypeScript documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/typescript.png",
+          "icon": "logo/typescript.png",
           "preferences": []
         },
         {
@@ -79709,7 +80165,7 @@
           "description": "Search NextJS documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/nextjs.png",
+          "icon": "logo/nextjs.png",
           "preferences": []
         },
         {
@@ -79719,7 +80175,7 @@
           "description": "Search MassTransit documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/masstransit.png",
+          "icon": "logo/masstransit.png",
           "preferences": []
         },
         {
@@ -79729,7 +80185,7 @@
           "description": "Search Pinia documentation",
           "mode": "view",
           "keywords": [],
-          "icon": "/logo/pinia.png",
+          "icon": "logo/pinia.png",
           "preferences": []
         }
       ],
@@ -92272,10 +92728,19 @@
         },
         {
           "name": "background-runs",
-          "title": "Show Background Runs",
+          "title": "Fabric History",
           "subtitle": "Fabric Patterns",
-          "description": "See fabric runs started in the background, copy or paste finished results, or stop a running one.",
+          "description": "See the fabric runs that finished in the last 7 days, copy or paste an answer, or stop a background run.",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Fabric Runs",
+          "subtitle": "Fabric Patterns",
+          "description": "Shows running background fabric runs and your most recent finished ones in the menu bar, so you can open or stop them.",
+          "mode": "menu-bar",
           "keywords": [],
           "preferences": []
         }
@@ -92286,7 +92751,8 @@
           "type": "textfield",
           "required": false,
           "title": "Fabric Path",
-          "description": "Absolute path to the fabric binary. Left at the default, it also finds Homebrew's Intel install at /usr/local/bin/fabric-ai; a path you type here is used as is.",
+          "placeholder": "/opt/homebrew/bin/fabric-ai",
+          "description": "Absolute path to the fabric binary. Left blank or at the default on an Intel Mac, it also finds Homebrew's Intel install at /usr/local/bin/fabric-ai; a path you type here is used as is.",
           "default": "/opt/homebrew/bin/fabric-ai"
         },
         {
@@ -92321,8 +92787,26 @@
           "required": false,
           "title": "Save Folder",
           "placeholder": "~/Documents/Fabric",
-          "description": "Where saved results and background-run results are written. Paste or type a path; ~ and file:// URLs work.",
+          "description": "Where saved results and background-run results are written. Paste or type a path; ~ and file:// URLs work. Left blank, ~/Documents/Fabric.",
           "default": "~/Documents/Fabric"
+        },
+        {
+          "name": "defaultModel",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Model",
+          "description": "The model for a pattern that isn't pinned to one. Raycast AI needs Raycast AI on your plan, and runs it can't take (images, background runs, very long text, chains, sessions, Thinking, Web Search or a Config with Top P or Strip <think> tags) use fabric's default instead. A pinned model, one you pick in the run form, or a Config's model always wins; fabric's own per-pattern models aren't seen, so pin the pattern instead.",
+          "default": "fabric",
+          "data": [
+            {
+              "title": "fabric's Default",
+              "value": "fabric"
+            },
+            {
+              "title": "Raycast AI",
+              "value": "raycast-ai"
+            }
+          ]
         },
         {
           "name": "longInputs",
@@ -92349,6 +92833,46 @@
           "title": "Custom Patterns Folder",
           "placeholder": "~/.config/fabric/custom",
           "description": "fabric's Custom Patterns folder. Must match fabric's own setting (fabric --setup › Custom Patterns). Paste or type a path; ~ and file:// URLs work."
+        },
+        {
+          "name": "recentCount",
+          "title": "Menu Bar: Recent Runs Shown",
+          "description": "How many finished runs the Fabric Runs menu lists under Recent.",
+          "type": "dropdown",
+          "required": false,
+          "default": "5",
+          "data": [
+            {
+              "title": "5",
+              "value": "5"
+            },
+            {
+              "title": "10",
+              "value": "10"
+            },
+            {
+              "title": "20",
+              "value": "20"
+            }
+          ]
+        },
+        {
+          "name": "recentKind",
+          "title": "Menu Bar: Recent Runs Include",
+          "description": "Whether the Fabric Runs menu lists every run, or only the ones that ran in the background (web pages, YouTube, audio and video, or Run in Background).",
+          "type": "dropdown",
+          "required": false,
+          "default": "all",
+          "data": [
+            {
+              "title": "All Runs",
+              "value": "all"
+            },
+            {
+              "title": "Background Runs Only",
+              "value": "background"
+            }
+          ]
         }
       ]
     },
@@ -102510,6 +103034,65 @@
       ]
     },
     {
+      "name": "folmatic",
+      "title": "Folmatic",
+      "description": "Jump to folders, favorites, tabs and downloads in the Folmatic file manager, or run saved searches, Batch Rename presets, Automation rules and any command.",
+      "icon": "folmatic.png",
+      "author": "folmatic",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/folmatic/folmatic",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/folmatic",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "folmatic-hub",
+          "title": "Folmatic",
+          "description": "Browse every Folmatic feature, or type one with its arguments to run it at once, such as fav dow, open ~/Code or cmd view.icon.",
+          "mode": "view",
+          "keywords": [
+            "file manager",
+            "folder",
+            "favorites",
+            "tabs",
+            "downloads"
+          ],
+          "icon": "folmatic.png",
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "folmaticConfigDir",
+          "title": "Config Folder",
+          "description": "Only needed when Folmatic runs with FOLMATIC_CONFIG_DIR. Otherwise, the extension uses the folder that Folmatic uses. To pick a hidden folder such as ~/.config, press ⌘⇧. in the folder picker.",
+          "type": "directory",
+          "required": false,
+          "placeholder": "~/.config/folmatic"
+        },
+        {
+          "name": "folmaticDownloadsFolder",
+          "title": "Downloads Folder",
+          "description": "The folder that the dl and latest features list.",
+          "type": "directory",
+          "required": false,
+          "placeholder": "~/Downloads",
+          "default": "~/Downloads"
+        }
+      ]
+    },
+    {
       "name": "folnaro",
       "title": "Folnaro",
       "description": "Search invoices, quotes and customers, track time and capture receipts in Folnaro, the invoicing app for freelancers in Germany.",
@@ -112343,7 +112926,8 @@
         "olafvanmidden",
         "Berenger",
         "Robot-Inventor",
-        "ViGeng"
+        "ViGeng",
+        "chrismessina"
       ],
       "categories": [
         "Developer Tools",
@@ -113681,7 +114265,8 @@
         "immint023",
         "mheidinger",
         "j3lte",
-        "0xdhrv"
+        "0xdhrv",
+        "chrismessina"
       ],
       "categories": [
         "Developer Tools"
@@ -113714,35 +114299,37 @@
           "type": "password",
           "required": false,
           "title": "Personal Access Token",
-          "description": "Optional. Leave empty to sign in with GitHub OAuth. Set a token for GitHub Enterprise or to use a PAT instead."
+          "description": "Leave empty to sign in with GitHub. Required for GitHub Enterprise."
         },
         {
           "name": "baseUrl",
           "type": "textfield",
           "required": false,
           "title": "GitHub Base URL",
-          "description": "Optional Base URL for GitHub Enterprise (e.g. https://github.acme-inc.com/api/v3). Defaults to the public GitHub."
+          "description": "For GitHub Enterprise only, e.g. https://github.acme-inc.com/api/v3."
         },
         {
           "name": "users",
           "type": "textfield",
           "required": false,
-          "title": "Users / Organizations to search in",
-          "description": "Limit the search to a comma-separated list of users or organizations, e.g. 'mheidinger, raycast'. Tip: Use '@me' to search only your own repositories."
-        },
-        {
-          "name": "includeForks",
-          "type": "checkbox",
-          "required": false,
-          "label": "Include Forks",
-          "description": "Include forked repositories in search results."
+          "title": "Limit to Owners",
+          "description": "Comma-separated users or organizations, e.g. 'raycast, @me'."
         },
         {
           "name": "additionalFilters",
           "type": "textfield",
           "required": false,
           "title": "Additional Filters",
-          "description": "Additional filters to limit the repositories search, e.g. 'language:typescript'. See https://ray.so/0XgqB6q for all filters."
+          "description": "Qualifiers added to every search, e.g. 'language:typescript'."
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -130640,7 +131227,7 @@
     {
       "name": "heyclaude",
       "title": "HeyClaude",
-      "description": "Search the HeyClaude registry of Claude agents, MCP servers, skills, hooks, rules, slash commands and statuslines, and copy install commands or configs.",
+      "description": "Search, copy, and install Claude agents, MCP servers, skills, hooks, rules, commands, guides, and statuslines from HeyClaude.",
       "icon": "icon.png",
       "author": "jsonbored",
       "contributors": [],
@@ -130664,7 +131251,7 @@
         {
           "name": "search",
           "title": "Search HeyClaude",
-          "description": "Browse HeyClaude entries and copy install commands, configs, or full usable assets.",
+          "description": "Browse HeyClaude entries, install MCP servers in Claude Code, Codex, Cursor, or Antigravity, and copy configs or full usable assets.",
           "mode": "view",
           "keywords": [
             "claude",
@@ -130691,7 +131278,7 @@
         {
           "name": "search-mcp",
           "title": "Search MCP Servers",
-          "description": "Browse HeyClaude MCP servers and copy install or config details.",
+          "description": "Browse HeyClaude MCP servers, install them in major AI coding harnesses, and copy install or config details.",
           "mode": "view",
           "keywords": [
             "mcp",
@@ -130865,7 +131452,16 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "feedUrlOverride",
+          "title": "Feed URL Override",
+          "description": "Optional advanced feed URL for preview deployments or local ray develop smoke tests. Must end with /data/raycast-index.json.",
+          "type": "textfield",
+          "placeholder": "https://preview.example.com/data/raycast-index.json",
+          "required": false
+        }
+      ]
     },
     {
       "name": "hidden-icons",
@@ -143686,7 +144282,7 @@
     {
       "name": "isthara",
       "title": "Isthara",
-      "description": "Order from Isthara food courts with your Isthara account: search dishes, pay with points or UPI, track orders in the menu bar, or ask AI.",
+      "description": "Order from Isthara food courts with your Isthara account: search dishes, pay with points or UPI, track your orders, or ask AI.",
       "icon": "isthara-icon.png",
       "author": "anupchavan",
       "contributors": [],
@@ -143695,7 +144291,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/anupchavan/isthara",
       "source": {
@@ -148000,47 +148597,6 @@
           "required": false
         }
       ]
-    },
-    {
-      "name": "joey-vocab",
-      "title": "Joey Vocab",
-      "description": "Look up words in the Joey dictionary and add vocabulary flashcards to your Joey decks, including from selected text.",
-      "icon": "extension-icon.png",
-      "author": "tai",
-      "contributors": [],
-      "categories": [
-        "Productivity"
-      ],
-      "license": "MIT",
-      "platforms": [
-        "macOS"
-      ],
-      "storeUrl": "https://www.raycast.com/tai/joey-vocab",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/joey-vocab",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "add-card",
-          "title": "Search Word",
-          "description": "Search and add vocabulary cards to your Joey deck",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "search-selected-word",
-          "title": "Search Selected Word",
-          "description": "Look up the selected word in Joey dictionary",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": []
     },
     {
       "name": "johnny-decimal",
@@ -178180,7 +178736,7 @@
     {
       "name": "metrix-bar",
       "title": "Metrix.Bar",
-      "description": "Search your local Metrix.Bar dashboards and open their panels or settings.",
+      "description": "Search, control, and refresh local Metrix.Bar dashboards, browse registries, and inspect Plus inboxes.",
       "icon": "icon.png",
       "author": "miantiao",
       "contributors": [],
@@ -178203,7 +178759,31 @@
         {
           "name": "search-dashboards",
           "title": "Search Dashboards",
-          "description": "Open a dashboard panel, configure a disabled dashboard, or create a Quicklink.",
+          "description": "Search, open, refresh, toggle, pin, rename, group, or inspect installed Metrix.Bar dashboards.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "refresh-all-dashboards",
+          "title": "Refresh All Dashboards",
+          "description": "Trigger an immediate refresh for all enabled Metrix.Bar dashboards.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-registries",
+          "title": "Browse Registries",
+          "description": "Browse Official, Awesome, and custom Metrix.Bar registries and install dashboards.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-inboxes",
+          "title": "Search Inboxes",
+          "description": "Copy Metrix.Bar Plus inbox addresses or webhooks and inspect recent messages.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -182816,6 +183396,39 @@
           ]
         }
       ]
+    },
+    {
+      "name": "mobile-deeplinks",
+      "title": "Mobile Deeplinks",
+      "description": "Open mobile deeplinks on iOS and Android devices with Xcode or adb, preview QR codes, and save favorites.",
+      "icon": "icon.png",
+      "author": "leo_mathurin",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/leo_mathurin/mobile-deeplinks",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mobile-deeplinks",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-deeplink",
+          "title": "Open Deeplink",
+          "description": "Open any custom URL scheme or universal link on iOS Simulator, Android Emulator or device, and physical iPhone",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "mobile-provisions",
@@ -206641,6 +207254,123 @@
       ]
     },
     {
+      "name": "opencode-config",
+      "title": "OpenCode Config",
+      "description": "Edit global and project OpenCode settings with forms, switch config presets, and migrate outdated keys.",
+      "icon": "icon.png",
+      "author": "ootws",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ootws/opencode-config",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/opencode-config",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "manage-config",
+          "title": "Manage OpenCode Config",
+          "subtitle": "OpenCode",
+          "description": "Browse and edit global, CLI and project OpenCode configuration.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "switch-preset",
+          "title": "Switch Config Preset",
+          "subtitle": "OpenCode",
+          "description": "Apply a saved or built-in config preset to the global, TUI or a project config, with a preview of the changes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-project-config",
+          "title": "Open Project Config",
+          "subtitle": "OpenCode",
+          "description": "Browse your folders like in Finder and open a project's OpenCode config.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "config-doctor",
+          "title": "OpenCode Config Doctor",
+          "subtitle": "OpenCode",
+          "description": "Find outdated keys, invalid settings and plain-text secrets in your OpenCode config, and fix them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "opencodePath",
+          "title": "OpenCode Binary",
+          "description": "Path to the opencode executable. Leave empty to look it up on PATH.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/opt/homebrew/bin/opencode"
+        },
+        {
+          "name": "projectRoots",
+          "title": "Project Roots",
+          "description": "Comma-separated folders to scan for projects with OpenCode config.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "~/Projects, ~/Developer"
+        },
+        {
+          "name": "includeRecentProjects",
+          "title": "Projects",
+          "label": "Show Folders I've Used OpenCode In",
+          "description": "List the folders you've started OpenCode sessions in, read from OpenCode's session history.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "scanDepth",
+          "title": "Scan Depth",
+          "description": "How many folder levels below each project root to search.",
+          "type": "dropdown",
+          "required": false,
+          "default": "3",
+          "data": [
+            {
+              "title": "1",
+              "value": "1"
+            },
+            {
+              "title": "2",
+              "value": "2"
+            },
+            {
+              "title": "3",
+              "value": "3"
+            },
+            {
+              "title": "4",
+              "value": "4"
+            },
+            {
+              "title": "5",
+              "value": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "opencode-models",
       "title": "OpenCode Models",
       "description": "Use AI models from your local OpenCode installation in Raycast AI Chat, Quick AI, and AI Commands.",
@@ -230085,6 +230815,78 @@
       ]
     },
     {
+      "name": "previewplusplus",
+      "title": "Preview++",
+      "description": "Search and open Preview++ workspaces, workspace groups, and independent groups using the required Preview++ app.",
+      "icon": "extension_icon.png",
+      "author": "cptchangotra",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/cptchangotra/previewplusplus",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/previewplusplus",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-workspace-or-group",
+          "title": "Open Workspace or Group",
+          "subtitle": "Preview++",
+          "description": "Search and open any Preview++ workspace, workspace group, or independent group.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-workspace",
+          "title": "Open Workspace",
+          "subtitle": "Preview++",
+          "description": "Search and open a saved Preview++ workspace.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-group",
+          "title": "Open Group",
+          "subtitle": "Preview++",
+          "description": "Search and open a Preview++ workspace group or independent group.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultOpenMode",
+          "type": "dropdown",
+          "title": "Default Open Behavior",
+          "description": "Choose whether opening a workspace or group switches the front window or opens a new window.",
+          "default": "switch",
+          "required": false,
+          "data": [
+            {
+              "title": "Switch Active Window (Recommended)",
+              "value": "switch"
+            },
+            {
+              "title": "Always Open New Window",
+              "value": "newWindow"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "primer",
       "title": "Primer",
       "description": "Search GitHub's Primer design system docs, components and React component props.",
@@ -252402,11 +253204,12 @@
     {
       "name": "reddit-search",
       "title": "Reddit Search",
-      "description": "Search Reddit posts, find and favorite subreddits, and search within a subreddit, with sorting by relevance, hot, top or latest.",
+      "description": "Search Reddit posts and subreddits, browse feeds, read comment threads, and manage your inbox with optional official Reddit OAuth2.",
       "icon": "reddit_icon_512.png",
       "author": "ewlcheng",
       "contributors": [
-        "chrismessina"
+        "chrismessina",
+        "ooodnakov"
       ],
       "categories": [
         "Fun",
@@ -252429,7 +253232,8 @@
         {
           "name": "index",
           "title": "Search Reddit",
-          "description": "Search Reddit posts and list the results with the option to sort or open them on Reddit.",
+          "subtitle": "Reddit",
+          "description": "Search Reddit posts and filter results locally, with options to sort, read comment threads, or open on Reddit.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -252437,6 +253241,7 @@
         {
           "name": "search-subreddits",
           "title": "Search Subreddits",
+          "subtitle": "Reddit",
           "description": "Search for subreddits, then browse or favorite them.",
           "mode": "view",
           "keywords": [],
@@ -252448,6 +253253,33 @@
           "subtitle": "Reddit",
           "description": "Search within a subreddit and open the results on Reddit.",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-feed",
+          "title": "Browse Feed",
+          "subtitle": "Reddit",
+          "description": "Browse Popular, All, Home, favorite, or subscribed subreddits and read nested comment threads.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "my-inbox",
+          "title": "Inbox & Saved",
+          "subtitle": "Reddit",
+          "description": "View your Reddit inbox, comment replies, direct messages, saved posts, upvoted items, and subscriptions.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "account",
+          "title": "Reddit Account",
+          "subtitle": "Reddit",
+          "description": "Sign in with optional official Reddit OAuth2, verify account status, and manage API tokens.",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         }
@@ -252468,6 +253300,71 @@
           "required": false,
           "description": "Show detailed logs in the console for debugging.",
           "label": "Enable extra diagnostics in the console",
+          "default": false
+        },
+        {
+          "name": "oauthClientId",
+          "title": "Reddit OAuth Client ID",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Client ID from reddit.com/prefs/apps",
+          "description": "Optional installed app Client ID from https://www.reddit.com/prefs/apps for official OAuth2 sign-in (redirect URI: https://raycast.com/redirect?packageName=Extension)."
+        },
+        {
+          "name": "defaultFeed",
+          "title": "Default Feed",
+          "type": "dropdown",
+          "required": false,
+          "description": "Initial feed shown when opening Browse Feed.",
+          "default": "popular",
+          "data": [
+            {
+              "title": "Popular",
+              "value": "popular"
+            },
+            {
+              "title": "All",
+              "value": "all"
+            },
+            {
+              "title": "Home (Requires Sign-In)",
+              "value": "home"
+            }
+          ]
+        },
+        {
+          "name": "defaultSort",
+          "title": "Default Feed Sort",
+          "type": "dropdown",
+          "required": false,
+          "description": "Default sorting mode for Browse Feed.",
+          "default": "hot",
+          "data": [
+            {
+              "title": "Hot",
+              "value": "hot"
+            },
+            {
+              "title": "New",
+              "value": "new"
+            },
+            {
+              "title": "Top",
+              "value": "top"
+            },
+            {
+              "title": "Rising",
+              "value": "rising"
+            }
+          ]
+        },
+        {
+          "name": "showNsfw",
+          "title": "NSFW Content",
+          "type": "checkbox",
+          "required": false,
+          "label": "Show NSFW (18+) posts in Browse Feed",
+          "description": "Include posts marked NSFW when browsing feeds via OAuth2.",
           "default": false
         }
       ]
@@ -280977,7 +281874,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/mariooc14/space-messenger",
       "source": {
@@ -281011,6 +281909,15 @@
           "subtitle": "Webex",
           "description": "Find a Webex contact and compose a direct message.",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "refresh-recent-contacts",
+          "title": "Refresh Recent Contacts",
+          "subtitle": "Webex",
+          "description": "Refreshes recent direct contacts in the background.",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         },
@@ -282416,7 +283323,8 @@
       "author": "sparkmailapp",
       "contributors": [
         "andriy_druk",
-        "keito4"
+        "keito4",
+        "twio142"
       ],
       "categories": [
         "Communication",
@@ -282449,6 +283357,24 @@
           "title": "Search Mail",
           "subtitle": "Spark",
           "description": "Keyword and semantic search across every folder and account.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "find-verification-code",
+          "title": "Find Verification Code",
+          "subtitle": "Spark",
+          "description": "Paste or copy the code from an email received in the last 10 minutes. Opens a list only when there are several.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pick-verification-code",
+          "title": "Pick Verification Code",
+          "subtitle": "Spark",
+          "description": "List codes from emails received in the last 10 minutes to paste or copy one.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -282516,6 +283442,24 @@
           "type": "textfield",
           "required": false,
           "placeholder": "Auto-detect"
+        },
+        {
+          "name": "codeAction",
+          "title": "Verification Code Action",
+          "description": "What Find Verification Code does with a single code, and what Enter does in Pick Verification Code.",
+          "type": "dropdown",
+          "required": false,
+          "default": "paste",
+          "data": [
+            {
+              "title": "Paste to Frontmost App",
+              "value": "paste"
+            },
+            {
+              "title": "Copy to Clipboard",
+              "value": "copy"
+            }
+          ]
         }
       ]
     },
@@ -299462,16 +300406,16 @@
           "preferences": [
             {
               "name": "openInNewWindow",
-              "description": "Open each connection in a new window instead of a tab.",
+              "description": "TablePlus only: open each connection in a new window instead of a tab. Ignored by DBeaver and Terminal.",
               "type": "checkbox",
               "required": false,
-              "title": "Window Behavior",
+              "title": "Window Behavior (TablePlus only)",
               "label": "Open connections in a new window",
               "default": true
             },
             {
               "name": "colorLocal",
-              "description": "Status-bar hex color for the Local environment.",
+              "description": "TablePlus status-bar hex color for the Local environment.",
               "type": "textfield",
               "required": false,
               "title": "Local Color",
@@ -299479,7 +300423,7 @@
             },
             {
               "name": "colorTesting",
-              "description": "Status-bar hex color for the Testing environment.",
+              "description": "TablePlus status-bar hex color for the Testing environment.",
               "type": "textfield",
               "required": false,
               "title": "Testing Color",
@@ -299487,7 +300431,7 @@
             },
             {
               "name": "colorDevelopment",
-              "description": "Status-bar hex color for the Development environment.",
+              "description": "TablePlus status-bar hex color for the Development environment.",
               "type": "textfield",
               "required": false,
               "title": "Development Color",
@@ -299495,7 +300439,7 @@
             },
             {
               "name": "colorStaging",
-              "description": "Status-bar hex color for the Staging environment.",
+              "description": "TablePlus status-bar hex color for the Staging environment.",
               "type": "textfield",
               "required": false,
               "title": "Staging Color",
@@ -299503,7 +300447,7 @@
             },
             {
               "name": "colorProduction",
-              "description": "Status-bar hex color for the Production environment.",
+              "description": "TablePlus status-bar hex color for the Production environment.",
               "type": "textfield",
               "required": false,
               "title": "Production Color",
@@ -299567,6 +300511,28 @@
           "type": "appPicker",
           "required": true,
           "title": "Terminal"
+        },
+        {
+          "name": "databaseApp",
+          "description": "The application used to open databases. Terminal (proxy only) starts the Teleport proxy in your terminal for any other client.",
+          "type": "dropdown",
+          "required": false,
+          "title": "Database Client",
+          "default": "tableplus",
+          "data": [
+            {
+              "title": "TablePlus",
+              "value": "tableplus"
+            },
+            {
+              "title": "DBeaver",
+              "value": "dbeaver"
+            },
+            {
+              "title": "Terminal (proxy only)",
+              "value": "terminal"
+            }
+          ]
         }
       ]
     },
@@ -305665,6 +306631,15 @@
           "title": "Add New Tag",
           "subtitle": "Things",
           "description": "Create a Things tag, optionally under a parent tag.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "show-deadlines-list",
+          "title": "Show Deadlines List",
+          "subtitle": "Things",
+          "description": "Open to-dos that have a deadline, sorted by due date.",
           "mode": "view",
           "keywords": [],
           "preferences": []
