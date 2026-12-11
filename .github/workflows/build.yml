@@ -70,7 +70,7 @@ jobs:
     - name: Sync node version and setup cache
       uses: actions/setup-node@v4
       with:
-        node-version: 24
+        node-version-file: .nvmrc
         cache: pnpm
 
     - name: Install frontend dependencies
@@ -136,7 +136,7 @@ jobs:
               fi
             done
 
-        # 2) sidecar 可执行（如 node-v24.11.1，主程序除外）：V8 JIT 需要 entitlements
+        # 2) sidecar 可执行（如 node-v26.15.0，主程序除外）：V8 JIT 需要 entitlements
         /usr/bin/find "$APP/Contents/MacOS" -type f ! -name "$NAME" -print0 \
           | while IFS= read -r -d '' f; do
               codesign --force --options runtime --timestamp \

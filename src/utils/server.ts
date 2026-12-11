@@ -32,9 +32,9 @@ const createCommand = async () => {
     const resDir = await resourceDir();
     const entryPath = path.join(resDir, '_up_/src-node/dist/index.cjs');
     // shellx 以 unlocked 模式初始化（init(true)），spawn 时直接 Command::new(program) 执行原始
-    // program 字符串，完全跳过 sidecar / scope 解析。因此 'binaries/node-v24.11.1' 会被当成相对
+    // program 字符串，完全跳过 sidecar / scope 解析。因此 'binaries/node-v26.15.0' 会被当成相对
     // 路径而 ENOENT。这里必须传 node 可执行文件的绝对路径：Resources 同级的 MacOS 目录。
-    const nodePath = path.join(resDir, '../MacOS/node-v24.11.1');
+    const nodePath = path.join(resDir, '../MacOS/node-v26.15.0');
     logger.info('entryPath', entryPath, 'nodePath', nodePath);
     command = Command.create(nodePath, [entryPath], {
       env: { LSUIElement: '1' },

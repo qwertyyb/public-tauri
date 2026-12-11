@@ -38,7 +38,7 @@
   "devDependencies": {
     "@public-tauri/core": "workspace:^",
     "@public-tauri/schema": "workspace:^",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "tsdown": "catalog:"
   },
   "publishConfig": {

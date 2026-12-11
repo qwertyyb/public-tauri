@@ -14,7 +14,7 @@ description: >-
 
 ## 运行开发环境
 
-**前置**：Node.js ≥ 20、pnpm、Rust/Tauri 2 工具链（见根目录 `README.md`）。
+**前置**：Node.js 26.15.0（根目录 `.nvmrc`）、pnpm、Rust/Tauri 2 工具链（见根目录 `README.md`）。
 
 **标准入口**（根目录）：
 

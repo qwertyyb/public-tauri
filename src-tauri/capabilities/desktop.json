@@ -131,7 +131,7 @@
       "identifier": "shellx:allow-spawn",
       "allow": [
         {
-          "name": "binaries/node-v24.11.1",
+          "name": "binaries/node-v26.15.0",
           "args": true,
           "sidecar": true
         }

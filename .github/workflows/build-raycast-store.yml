@@ -39,7 +39,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
 
       - name: Build Raycast store index
         run: pnpm dlx tsx scripts/build-raycast-store.ts --raycast-root .tmp/raycast-extensions --out store/raycast/index.json

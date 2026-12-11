@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "type": "module",
   "engines": {
-    "node": "24"
+    "node": "26"
   },
   "scripts": {
     "dev": "NODE_ENV=development tsx src/index.ts",
@@ -25,7 +25,7 @@
     "@koa/cors": "^5.0.0",
     "@koa/router": "^13.1.1",
     "@nut-tree-fork/nut-js": "^4.2.6",
-    "better-sqlite3": "^12.2.0",
+    "better-sqlite3": "^12.11.1",
     "fs-extra": "^11.3.1",
     "koa": "^3.0.1",
     "pino": "^9.7.0",
@@ -34,7 +34,7 @@
     "socket.io": "^4.8.1"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "@types/better-sqlite3": "^7.6.13",
     "@types/fs-extra": "^11.0.4",
     "@types/koa": "^3.0.0",

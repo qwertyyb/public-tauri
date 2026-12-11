@@ -17,7 +17,7 @@ hoist: true
 
 linkWorkspacePackages: true
 
-nodeVersion: 24.11.1
+nodeVersion: 26.15.0
 
 allowBuilds:
   better-sqlite3: true

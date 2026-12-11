@@ -17,6 +17,7 @@
       * Assuming locally installed
       */
       "runtimeExecutable": "pnpm",
+      "runtimeVersion": "26",
 
       "runtimeArgs": [
         "exec",
