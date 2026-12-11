@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T07:35:58.932Z",
+  "generatedAt": "2026-12-11T09:09:52.024Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "5d7b9f892e1b802f404b7619019663101948b61d"
+    "commit": "4facad53036b229bc0ad0c75a771242d01e7a14c"
   },
-  "count": 3791,
+  "count": 3803,
   "extensions": [
     {
       "name": "0x0",
@@ -5389,6 +5389,103 @@
               "value": "paste"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "ai-gateway-pulse",
+      "title": "AI Gateway Pulse",
+      "description": "Monitor OpenAI-compatible API gateways, inspect available models, and compare costs against OpenRouter model pricing.",
+      "icon": "extension-icon.png",
+      "author": "uncaughtape",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/uncaughtape/ai-gateway-pulse",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ai-gateway-pulse",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "gateway-status",
+          "title": "Gateway Status",
+          "subtitle": "AI Gateway Pulse",
+          "description": "Probe your OpenAI-compatible gateway /v1/models latency and inspect live available models",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "cost-router",
+          "title": "Cost-Optimal Model Router",
+          "subtitle": "AI Gateway Pulse",
+          "description": "Compare baseline API spend against lower-cost and free high-context OpenRouter models",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "gatewayType",
+          "title": "Gateway Type",
+          "description": "Select the OpenAI-compatible gateway you operate",
+          "type": "dropdown",
+          "required": false,
+          "default": "openai-compatible",
+          "data": [
+            {
+              "title": "OpenAI-Compatible (Generic)",
+              "value": "openai-compatible"
+            },
+            {
+              "title": "LiteLLM Proxy",
+              "value": "litellm"
+            },
+            {
+              "title": "Ollama / Local OpenAI-Compatible",
+              "value": "local"
+            },
+            {
+              "title": "Custom OpenAI-Compatible",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "name": "gatewayBaseUrl",
+          "title": "Gateway Base URL",
+          "description": "Root URL or /v1 endpoint of your authorized OpenAI-compatible gateway",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "http://127.0.0.1:8080"
+        },
+        {
+          "name": "gatewayApiKey",
+          "title": "Gateway API Key",
+          "description": "Stored securely in Raycast Preferences; sent only as Bearer header to your gateway /v1/models endpoint",
+          "type": "password",
+          "required": false,
+          "placeholder": "sk-..."
+        },
+        {
+          "name": "defaultBaselineModel",
+          "title": "Default Baseline Model",
+          "description": "OpenRouter model ID used as your baseline spend benchmark",
+          "type": "textfield",
+          "required": false,
+          "default": "anthropic/claude-sonnet-4.5",
+          "placeholder": "anthropic/claude-sonnet-4.5"
         }
       ]
     },
@@ -21229,20 +21326,12 @@
           "required": false
         },
         {
-          "name": "repository",
-          "title": "Preferred Repository",
-          "description": "Optional repository name or GUID. Sets the initial filter without restricting monitoring.",
-          "placeholder": "web-app",
-          "type": "textfield",
-          "required": false
-        },
-        {
           "name": "refreshMinutes",
           "title": "Minimum Background Refresh Interval",
           "description": "The minimum time between refresh starts when the last refresh succeeded. Raycast's schedule is approximate.",
           "type": "dropdown",
           "required": false,
-          "default": "10",
+          "default": "1",
           "data": [
             {
               "title": "1 Minute",
@@ -26402,7 +26491,9 @@
       "description": "Read and search Bhagavad Gita verses by chapter, with Sanskrit slokas, translations and optional AI explanations (requires Raycast AI).",
       "icon": "command-icon.png",
       "author": "swayam_mehta",
-      "contributors": [],
+      "contributors": [
+        "radouane-tamouss"
+      ],
       "categories": [
         "Other",
         "Productivity"
@@ -33387,7 +33478,6 @@
         "pernielsentikaer",
         "stelo",
         "vyacheslav",
-        "j3lte",
         "alexandercato",
         "ViGeng",
         "ridemountainpig",
@@ -33615,6 +33705,10 @@
             {
               "title": "kitty",
               "value": "kitty"
+            },
+            {
+              "title": "Rex",
+              "value": "rex"
             },
             {
               "title": "Terminal",
@@ -35853,6 +35947,135 @@
       ]
     },
     {
+      "name": "bulk-image-upscaler",
+      "title": "Bulk Image Upscaler",
+      "description": "Plan 4K/8K/print scale factors offline for free, and batch upscale images with AI via Bulk Image Upscaler (paid cloud service; 10 free signup credits).",
+      "icon": "extension-icon.png",
+      "author": "sevenery_open",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/sevenery_open/bulk-image-upscaler",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bulk-image-upscaler",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "plan-upscale",
+          "title": "Plan 4K / 8K Resolution",
+          "subtitle": "Bulk Image Upscaler",
+          "description": "Inspect selected images offline to calculate 4K, 8K, or 300 DPI scale factors without an API key.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upscale-images",
+          "title": "Batch Upscale Images",
+          "subtitle": "Bulk Image Upscaler",
+          "description": "Preview credit quotes and batch upscale JPG, PNG, and WebP images with AI.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "view-modes",
+          "title": "View AI Upscaling Modes",
+          "subtitle": "Bulk Image Upscaler",
+          "description": "Browse active AI upscaling modes, scale ranges, megapixel caps, and credit hints.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": false,
+          "title": "Personal API Key",
+          "description": "Generate a Personal API Key (biu_live_...) in your Bulk Image Upscaler Dashboard at bulkimageupscaler.com/dashboard. Required only for cloud batch upscaling.",
+          "placeholder": "biu_live_..."
+        },
+        {
+          "name": "defaultMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default AI Mode",
+          "description": "Default upscaling mode used for scale planning and batch upscaling.",
+          "default": "standard",
+          "data": [
+            {
+              "title": "Standard (2x–8x, 1+ cr)",
+              "value": "standard"
+            },
+            {
+              "title": "Crisp (Auto, 1 cr)",
+              "value": "crisp"
+            },
+            {
+              "title": "SeedVR2 (Auto restoration, 1 cr)",
+              "value": "seedvr2"
+            },
+            {
+              "title": "Portrait (2x–16x, 5+ cr)",
+              "value": "portrait"
+            },
+            {
+              "title": "High Scale (2x/4x/6x, 5+ cr)",
+              "value": "high_scale"
+            },
+            {
+              "title": "Creative (2x/4x/8x/16x, 3 cr/MP)",
+              "value": "creative"
+            }
+          ]
+        },
+        {
+          "name": "defaultTarget",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Resolution Target",
+          "description": "Default target long edge for offline scale planning.",
+          "default": "4k",
+          "data": [
+            {
+              "title": "4K (3840 px)",
+              "value": "4k"
+            },
+            {
+              "title": "8K (7680 px)",
+              "value": "8k"
+            },
+            {
+              "title": "Print 16x20 @ 300 DPI (6000 px)",
+              "value": "print16x20"
+            }
+          ]
+        },
+        {
+          "name": "defaultOutputSubfolder",
+          "type": "textfield",
+          "required": false,
+          "title": "Default Output Subfolder",
+          "description": "Subfolder created next to the first input image when no custom output directory is chosen.",
+          "default": "upscaled",
+          "placeholder": "upscaled"
+        }
+      ]
+    },
+    {
       "name": "bulkpublish",
       "title": "BulkPublish",
       "description": "Write, schedule and publish social media posts to all your BulkPublish channels, and keep an eye on your queue, without leaving Raycast.",
@@ -36117,10 +36340,14 @@
       "author": "anhthang",
       "contributors": [],
       "categories": [
+        "Data",
         "Fun"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/anhthang/bundesliga",
       "source": {
         "type": "github-monorepo",
@@ -36165,6 +36392,101 @@
           "required": false,
           "type": "textfield",
           "default": "60ETUJ4j5YagIHdu-PROD"
+        },
+        {
+          "name": "appstateid",
+          "title": "Application State ID",
+          "description": "Key identifier for the data to be displayed by the extension. Checkout the README for a step-by-step guide on how to obtain this value.",
+          "required": false,
+          "type": "textfield",
+          "placeholder": "ng-state",
+          "default": "ng-state"
+        },
+        {
+          "name": "club",
+          "title": "Favorite Club",
+          "description": "The club the League Table and My Club widgets follow.",
+          "required": false,
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            },
+            {
+              "title": "1. FC Köln",
+              "value": "DFL-CLU-000008"
+            },
+            {
+              "title": "1. FC Union Berlin",
+              "value": "DFL-CLU-00000V"
+            },
+            {
+              "title": "1. FSV Mainz 05",
+              "value": "DFL-CLU-000006"
+            },
+            {
+              "title": "Bayer 04 Leverkusen",
+              "value": "DFL-CLU-00000B"
+            },
+            {
+              "title": "Borussia Dortmund",
+              "value": "DFL-CLU-000007"
+            },
+            {
+              "title": "Borussia Mönchengladbach",
+              "value": "DFL-CLU-000004"
+            },
+            {
+              "title": "Eintracht Frankfurt",
+              "value": "DFL-CLU-00000F"
+            },
+            {
+              "title": "FC Augsburg",
+              "value": "DFL-CLU-000010"
+            },
+            {
+              "title": "FC Bayern München",
+              "value": "DFL-CLU-00000G"
+            },
+            {
+              "title": "FC Schalke 04",
+              "value": "DFL-CLU-000009"
+            },
+            {
+              "title": "Hamburger SV",
+              "value": "DFL-CLU-00000C"
+            },
+            {
+              "title": "RB Leipzig",
+              "value": "DFL-CLU-000017"
+            },
+            {
+              "title": "SC Paderborn 07",
+              "value": "DFL-CLU-00000L"
+            },
+            {
+              "title": "Sport-Club Freiburg",
+              "value": "DFL-CLU-00000A"
+            },
+            {
+              "title": "SV Elversberg",
+              "value": "DFL-CLU-000N6L"
+            },
+            {
+              "title": "SV Werder Bremen",
+              "value": "DFL-CLU-00000E"
+            },
+            {
+              "title": "TSG Hoffenheim",
+              "value": "DFL-CLU-000002"
+            },
+            {
+              "title": "VfB Stuttgart",
+              "value": "DFL-CLU-00000D"
+            }
+          ]
         }
       ]
     },
@@ -38043,7 +38365,6 @@
       "icon": "icon.png",
       "author": "thomaslombart",
       "contributors": [
-        "j3lte",
         "tofrankie",
         "xmok"
       ],
@@ -38897,7 +39218,6 @@
       "icon": "command-icon.png",
       "author": "Coun1er",
       "contributors": [
-        "j3lte",
         "ridemountainpig"
       ],
       "categories": [
@@ -39287,6 +39607,50 @@
           "description": "Maximum number of recent posts to load (default: 90)",
           "placeholder": "90",
           "default": "90"
+        },
+        {
+          "name": "headlineLayout",
+          "title": "Headlines Layout",
+          "description": "Choose how headlines appear in Root Search.",
+          "type": "dropdown",
+          "required": false,
+          "default": "rows",
+          "data": [
+            {
+              "value": "rows",
+              "title": "Rows"
+            },
+            {
+              "value": "tiles",
+              "title": "Tiles"
+            }
+          ]
+        },
+        {
+          "name": "headlineCategory",
+          "title": "Headlines Category",
+          "description": "Filter the recent feed by an exact category name. Leave blank for all.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. Hardware"
+        },
+        {
+          "name": "headlineShowDate",
+          "title": "Headline Details",
+          "description": "Show a calendar icon with the full publication date and time on hover.",
+          "type": "checkbox",
+          "label": "Show publication time or date",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "headlineShowCategory",
+          "title": "Headline Details",
+          "description": "Show categories in the metadata tooltip.",
+          "type": "checkbox",
+          "label": "Show category",
+          "required": false,
+          "default": true
         }
       ]
     },
@@ -39784,7 +40148,8 @@
         "ridemountainpig",
         "bendrucker",
         "zeev",
-        "Astatine-213"
+        "Astatine-213",
+        "erics118"
       ],
       "categories": [
         "Developer Tools"
@@ -41808,9 +42173,7 @@
       "description": "Manage changedetection.io website change monitoring: list and create watches, preview changes, view diffs and history.",
       "icon": "changedetection.png",
       "author": "xmok",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Developer Tools",
         "Productivity"
@@ -59816,7 +60179,6 @@
       "author": "pernielsentikaer",
       "contributors": [
         "yusifaliyevpro",
-        "j3lte",
         "xmok"
       ],
       "categories": [
@@ -73203,7 +73565,6 @@
       "author": "djpowers",
       "contributors": [
         "pernielsentikaer",
-        "j3lte",
         "0xdhrv"
       ],
       "categories": [
@@ -73438,6 +73799,252 @@
           "placeholder": "you@company.com"
         }
       ]
+    },
+    {
+      "name": "devkin",
+      "title": "DevKin",
+      "description": "Open JSON, Base64, JWT, SQL, regex, time, and other developer tools in the installed DevKin app.",
+      "icon": "icon.png",
+      "author": "lsh2613",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/lsh2613/devkin",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/devkin",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "byte",
+          "title": "Byte Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the byte/bit/SI/IEC unit converter.",
+          "mode": "no-view",
+          "keywords": [
+            "unit",
+            "kb",
+            "mb",
+            "gb",
+            "kib",
+            "mib"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "length",
+          "title": "Length Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the length unit converter (mm/cm/m/km, in/ft/yd/mi).",
+          "mode": "no-view",
+          "keywords": [
+            "distance",
+            "mm",
+            "cm",
+            "m",
+            "km",
+            "in",
+            "ft",
+            "yd",
+            "mi",
+            "inch",
+            "foot",
+            "mile"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "base",
+          "title": "Base Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the numeric base / radix converter (binary, octal, decimal, hex).",
+          "mode": "no-view",
+          "keywords": [
+            "radix",
+            "binary",
+            "octal",
+            "decimal",
+            "hex",
+            "hexadecimal"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "json",
+          "title": "JSON Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the JSON tree viewer with auto-fix and search.",
+          "mode": "no-view",
+          "keywords": [
+            "format",
+            "tree",
+            "parse"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "base64",
+          "title": "Base64 String Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the Base64 string encode/decode pane.",
+          "mode": "no-view",
+          "keywords": [
+            "encode",
+            "decode",
+            "string"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "base64-image",
+          "title": "Base64 Image Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the Base64 image encode/decode pane (file, data URL, HTML, CSS, markdown).",
+          "mode": "no-view",
+          "keywords": [
+            "encode",
+            "decode",
+            "image",
+            "png",
+            "jpeg"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "jwt",
+          "title": "JWT Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the JWT decoder and signature verifier.",
+          "mode": "no-view",
+          "keywords": [
+            "token",
+            "verify",
+            "jose"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "sql",
+          "title": "SQL Formatter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the SQL pretty-printer.",
+          "mode": "no-view",
+          "keywords": [
+            "query",
+            "format",
+            "pretty"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "diff",
+          "title": "Text Diff",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the side-by-side text diff viewer.",
+          "mode": "no-view",
+          "keywords": [
+            "compare",
+            "difference",
+            "change",
+            "patch"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "text",
+          "title": "Text Inspector",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the live char/word/byte counter.",
+          "mode": "no-view",
+          "keywords": [
+            "characters",
+            "words",
+            "bytes",
+            "encoding"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "markdown",
+          "title": "Markdown Preview",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the live markdown renderer.",
+          "mode": "no-view",
+          "keywords": [
+            "md",
+            "render",
+            "preview"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "html",
+          "title": "HTML Preview",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the sandboxed HTML preview pane.",
+          "mode": "no-view",
+          "keywords": [
+            "render",
+            "preview",
+            "iframe"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "qr",
+          "title": "QR Code Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the QR code generator and decoder (URL, Wi-Fi, vCard, and more).",
+          "mode": "no-view",
+          "keywords": [
+            "qr",
+            "qrcode",
+            "barcode",
+            "scan",
+            "wifi",
+            "vcard"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "regex",
+          "title": "Regex Tester",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the regular expression tester with live match highlighting.",
+          "mode": "no-view",
+          "keywords": [
+            "regexp",
+            "pattern",
+            "match"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "time",
+          "title": "Time Converter",
+          "subtitle": "DevKin",
+          "description": "Open DevKin to the timestamp/date converter (epoch, ISO, UTC, KST).",
+          "mode": "no-view",
+          "keywords": [
+            "date",
+            "epoch",
+            "unix",
+            "utc",
+            "kst",
+            "iso",
+            "timestamp"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "devonthink",
@@ -76116,9 +76723,7 @@
       "description": "Look up DICOM tags by tag number or name, with their value representation (VR), for medical imaging work.",
       "icon": "dicom.png",
       "author": "sedghi",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Data",
         "Documentation",
@@ -76797,8 +77402,7 @@
       "icon": "command-icon.png",
       "author": "danielbahl",
       "contributors": [
-        "pernielsentikaer",
-        "j3lte"
+        "pernielsentikaer"
       ],
       "categories": [
         "Developer Tools"
@@ -82276,7 +82880,8 @@
         "dhaydl",
         "hugodemenez",
         "danieltsam",
-        "ray.dhruv"
+        "ray.dhruv",
+        "NormC"
       ],
       "categories": [
         "Productivity",
@@ -82405,6 +83010,41 @@
           "mode": "no-view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "paste-downloads-sequentially",
+          "title": "Paste Downloads Sequentially",
+          "description": "Pastes the latest downloaded file, then the next most recent each time you run it again. Folders are skipped",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "type": "dropdown",
+              "name": "pasteSequenceResetSeconds",
+              "title": "Restart Sequence After",
+              "description": "Start again from the latest download after this long without pasting",
+              "required": false,
+              "default": "60",
+              "data": [
+                {
+                  "title": "15 Seconds",
+                  "value": "15"
+                },
+                {
+                  "title": "1 Minute",
+                  "value": "60"
+                },
+                {
+                  "title": "5 Minutes",
+                  "value": "300"
+                },
+                {
+                  "title": "Never",
+                  "value": "0"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "show-latest-download",
@@ -84659,7 +85299,9 @@
       "description": "Search your Eagle asset library, browse folders and trash, switch libraries, and add images or files from a URL or the clipboard.",
       "icon": "command-icon.png",
       "author": "Yukai",
-      "contributors": [],
+      "contributors": [
+        "aic"
+      ],
       "categories": [
         "Productivity"
       ],
@@ -88947,6 +89589,14 @@
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "choose-watched-device",
+          "title": "Choose Watched Device",
+          "description": "Select the device shown in the Device Watch widget.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -88970,6 +89620,84 @@
           "description": "Include offline devices in the dashboard and menu bar.",
           "type": "checkbox",
           "label": "Include offline devices",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "batteryDisplay",
+          "title": "Battery Widget Display",
+          "description": "Choose how the Battery Levels widget shows percentages.",
+          "type": "dropdown",
+          "required": false,
+          "default": "ring",
+          "data": [
+            {
+              "value": "ring",
+              "title": "Rings"
+            },
+            {
+              "value": "dial",
+              "title": "Dials"
+            },
+            {
+              "value": "numbers",
+              "title": "Numbers"
+            }
+          ]
+        },
+        {
+          "name": "batteryDeviceFilter",
+          "title": "Battery Widget Devices",
+          "description": "Show reporting devices whose name or serial contains this text. Leave blank for all.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Device name or serial"
+        },
+        {
+          "name": "batteryShowPower",
+          "title": "Battery Widget Details",
+          "description": "Include reported power in the battery tooltip.",
+          "type": "checkbox",
+          "label": "Show input and output watts",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "watchedDeviceSerial",
+          "title": "Device Watch Serial Number",
+          "description": "Optional exact serial number. Leave blank to use Choose Watched Device.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Use device picker"
+        },
+        {
+          "name": "watchReadings",
+          "title": "Device Watch Readings",
+          "description": "Choose the measurements shown for the watched device.",
+          "type": "dropdown",
+          "required": false,
+          "default": "all",
+          "data": [
+            {
+              "value": "all",
+              "title": "Charge, input and output"
+            },
+            {
+              "value": "charge",
+              "title": "Battery charge only"
+            },
+            {
+              "value": "power",
+              "title": "Input and output only"
+            }
+          ]
+        },
+        {
+          "name": "watchShowChargeRing",
+          "title": "Device Watch Display",
+          "description": "Draw a ring beside the battery percentage.",
+          "type": "checkbox",
+          "label": "Show battery charge ring",
           "required": false,
           "default": true
         }
@@ -95572,8 +96300,7 @@
       "contributors": [
         "blekmus",
         "truls_aagedal",
-        "EvanZhouDev",
-        "j3lte"
+        "EvanZhouDev"
       ],
       "categories": [
         "Media",
@@ -103449,7 +104176,6 @@
         "ridemountainpig",
         "yusifaliyevpro",
         "xmok",
-        "j3lte",
         "hellonicolas"
       ],
       "categories": [
@@ -104016,7 +104742,6 @@
         "pernielsentikaer",
         "yusifaliyevpro",
         "ivens_joris",
-        "j3lte",
         "raycast_0ukl"
       ],
       "categories": [
@@ -104319,7 +105044,6 @@
       "icon": "command-icon.png",
       "author": "iamlas",
       "contributors": [
-        "j3lte",
         "Antitoxic9639",
         "guztaver",
         "pernielsentikaer"
@@ -105666,6 +106390,100 @@
           "type": "textfield",
           "placeholder": "http://192.168.1.100",
           "required": true
+        },
+        {
+          "name": "powerFlowDisplay",
+          "title": "Power Flow Display",
+          "description": "Trend lines keep up to one hour of measured readings on this Mac.",
+          "type": "dropdown",
+          "required": false,
+          "default": "numbers",
+          "data": [
+            {
+              "value": "numbers",
+              "title": "Numbers"
+            },
+            {
+              "value": "trend",
+              "title": "Trend lines"
+            }
+          ]
+        },
+        {
+          "name": "showSolar",
+          "title": "Power Flow Readings",
+          "description": "Include this reading in the Power Flow widget.",
+          "type": "checkbox",
+          "label": "Solar production",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "showGrid",
+          "title": "Power Flow Readings",
+          "description": "Include this reading in the Power Flow widget.",
+          "type": "checkbox",
+          "label": "Grid import or export",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "showHome",
+          "title": "Power Flow Readings",
+          "description": "Include this reading in the Power Flow widget.",
+          "type": "checkbox",
+          "label": "Home consumption",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "showBattery",
+          "title": "Power Flow Readings",
+          "description": "Include this reading in the Power Flow widget.",
+          "type": "checkbox",
+          "label": "Battery charge",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "hotWaterDisplay",
+          "title": "Hot Water Display",
+          "description": "Choose numbers or trends for the Ohmpilot widget.",
+          "type": "dropdown",
+          "required": false,
+          "default": "numbers",
+          "data": [
+            {
+              "value": "numbers",
+              "title": "Numbers"
+            },
+            {
+              "value": "trend",
+              "title": "Trend lines"
+            }
+          ]
+        },
+        {
+          "name": "hotWaterReadings",
+          "title": "Hot Water Readings",
+          "description": "Choose which reported Ohmpilot measurements to show.",
+          "type": "dropdown",
+          "required": false,
+          "default": "both",
+          "data": [
+            {
+              "value": "both",
+              "title": "Temperature and heater draw"
+            },
+            {
+              "value": "temperature",
+              "title": "Temperature only"
+            },
+            {
+              "value": "heater",
+              "title": "Heater draw only"
+            }
+          ]
         }
       ]
     },
@@ -109425,7 +110243,6 @@
       "author": "Theon",
       "contributors": [
         "pernielsentikaer",
-        "j3lte",
         "icebrick",
         "xmok"
       ],
@@ -110043,7 +110860,8 @@
         "mathisfoxius",
         "joaogf.dev",
         "pernielsentikaer",
-        "addozhang"
+        "addozhang",
+        "merchako"
       ],
       "categories": [
         "Productivity",
@@ -110541,7 +111359,6 @@
       "author": "josephschmitt",
       "contributors": [
         "tm.wrnr",
-        "j3lte",
         "samuelkraft",
         "ridemountainpig",
         "spookywy",
@@ -112901,7 +113718,6 @@
         "dennis_zoma",
         "litomore",
         "dmitrii_mitrofanov",
-        "j3lte",
         "stelo",
         "vlasischar",
         "javalangruntimeexception",
@@ -113244,6 +114060,14 @@
               "description": "Show the unread count in the menu bar.",
               "default": true,
               "required": false
+            },
+            {
+              "name": "maxitems",
+              "description": "Maximum notifications shown in the menu.",
+              "type": "textfield",
+              "required": false,
+              "title": "Max Notifications",
+              "placeholder": "10"
             }
           ]
         },
@@ -114264,7 +115088,6 @@
       "contributors": [
         "immint023",
         "mheidinger",
-        "j3lte",
         "0xdhrv",
         "chrismessina"
       ],
@@ -114710,9 +115533,7 @@
       "description": "Check if GitHub is down: see the current GitHub status, incidents and scheduled maintenance.",
       "icon": "command-icon.png",
       "author": "FezVrasta",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Developer Tools"
       ],
@@ -114900,7 +115721,6 @@
         "1weiho",
         "pnowy",
         "ridemountainpig",
-        "j3lte",
         "ernest0n",
         "JonathanXDR",
         "danilorequena",
@@ -117343,7 +118163,6 @@
       "icon": "icon.png",
       "author": "thomas",
       "contributors": [
-        "j3lte",
         "markusjura",
         "fabitosh",
         "geekyed",
@@ -117915,7 +118734,6 @@
         "drewbabel",
         "hayden_barnes",
         "pernielsentikaer",
-        "j3lte",
         "0xdhrv",
         "xmok",
         "hayk_safaryan",
@@ -118087,7 +118905,6 @@
       "icon": "command-icon.png",
       "author": "frouo",
       "contributors": [
-        "erics118",
         "jschmidtcordeiro",
         "NirRosh",
         "josh_carty",
@@ -123362,7 +124179,7 @@
     {
       "name": "google-workspace",
       "title": "Google Workspace",
-      "description": "Search and download Google Drive files, create Google Docs, Sheets, Slides and Forms, and see starred files in the menu bar.",
+      "description": "Search and download files, browse starred files, create Google Docs, Sheets, Slides and Forms, and find people in your Workspace directory.",
       "icon": "google-logo.png",
       "author": "thomaslombart",
       "contributors": [
@@ -123374,7 +124191,8 @@
         "ViGeng",
         "xilopaint",
         "faridrashidi",
-        "anupchavan"
+        "anupchavan",
+        "victor_schmidt"
       ],
       "categories": [
         "Productivity"
@@ -123444,6 +124262,15 @@
           "mode": "view",
           "keywords": [],
           "icon": "google-drive.png",
+          "preferences": []
+        },
+        {
+          "name": "search-google-directory",
+          "title": "Search Google Directory",
+          "description": "Search your Google Workspace directory and paste colleagues' emails",
+          "mode": "view",
+          "keywords": [],
+          "icon": "google-logo.png",
           "preferences": []
         },
         {
@@ -124648,7 +125475,7 @@
     {
       "name": "granola",
       "title": "Granola",
-      "description": "Search Granola meeting notes, people and companies, create notes, and export notes and transcripts, with AI tools for your meetings.",
+      "description": "Search Granola meeting notes, people and companies, create notes, prep for upcoming meetings, and export notes and transcripts, with widgets and AI tools.",
       "icon": "extension-icon.png",
       "author": "Rob",
       "contributors": [
@@ -124724,6 +125551,14 @@
           "name": "search-companies",
           "title": "Search Companies",
           "description": "Search companies from your Granola meetings",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "meeting-prep",
+          "title": "Meeting Prep",
+          "description": "See who's in an upcoming meeting, your history with them and earlier notes, and write an AI prep brief",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -130572,7 +131407,6 @@
       "author": "johndoe123789",
       "contributors": [
         "mil3na",
-        "j3lte",
         "Cybrarist"
       ],
       "categories": [
@@ -130581,7 +131415,9 @@
         "Web"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/johndoe123789/heroicons",
       "source": {
         "type": "github-monorepo",
@@ -131909,7 +132745,8 @@
       "author": "svenhofman",
       "contributors": [
         "pernielsentikaer",
-        "dany"
+        "dany",
+        "radouane-tamouss"
       ],
       "categories": [
         "Productivity"
@@ -134603,7 +135440,16 @@
           "description": "Open the interactive Raycast Hotkeys keyboard visualizer in its own window",
           "mode": "no-view",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "mcpBearerToken",
+              "type": "password",
+              "placeholder": "Paste your MCP bearer token",
+              "required": false,
+              "title": "MCP Bearer Token",
+              "description": "Optional token for the local Raycast MCP server. Quit and reopen the Hotkeys Map viewer after changing it."
+            }
+          ]
         },
         {
           "name": "menu-bar-hotkeys",
@@ -135155,7 +136001,6 @@
         "6farer",
         "patricklenz",
         "yuanming",
-        "j3lte",
         "dort",
         "xmok"
       ],
@@ -135165,7 +136010,9 @@
         "Other"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/harisvsulaiman/hubspot",
       "source": {
         "type": "github-monorepo",
@@ -136251,6 +137098,41 @@
       "preferences": []
     },
     {
+      "name": "hyperduck-history",
+      "title": "Hyperduck History",
+      "description": "Search and reopen the links sent to this Mac with Hyperduck",
+      "icon": "hyperduck-icon.png",
+      "author": "0xAdriaTorralba",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/0xAdriaTorralba/hyperduck-history",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/hyperduck-history",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "hyperduck-history",
+          "title": "Hyperduck History",
+          "subtitle": "Hyperduck",
+          "description": "List the links sent to this Mac with Hyperduck",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "hyperliquid",
       "title": "Hyperliquid",
       "description": "Browse Hyperliquid perp markets with live prices and charts, track wallet positions, PnL and liquidation prices, and pin prices to the menu bar.",
@@ -136749,7 +137631,6 @@
         "ridemountainpig",
         "pernielsentikaer",
         "xmok",
-        "j3lte",
         "kvoon3"
       ],
       "categories": [
@@ -136927,15 +137808,15 @@
       "description": "Search 2000+ IconPark icons offline, customize style and colors, and copy SVG code or save icons.",
       "icon": "icon-park.png",
       "author": "koinzhang",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Design Tools",
         "Media"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/koinzhang/iconpark",
       "source": {
         "type": "github-monorepo",
@@ -138953,8 +139834,7 @@
       "author": "BalliAsghar",
       "contributors": [
         "pernielsentikaer",
-        "Cau",
-        "j3lte"
+        "Cau"
       ],
       "categories": [
         "Applications",
@@ -139995,6 +140875,15 @@
           "subtitle": "Infiniterm",
           "description": "Open the Finder selection (or the front Finder window) on the workspace on screen.",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "join-host",
+          "title": "Join Host",
+          "subtitle": "Infiniterm",
+          "description": "Open a viewer window on the canvas running on another host: one you joined before, or a new one.",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         }
@@ -141113,7 +142002,6 @@
       "icon": "extension-icon.png",
       "author": "pernielsentikaer",
       "contributors": [
-        "erics118",
         "tonka3000",
         "litomore",
         "ridemountainpig",
@@ -149353,6 +150241,15 @@
           "type": "dropdown"
         },
         {
+          "default": false,
+          "description": "Put brackets of objects on their own lines and keep short arrays on one line, the way Prettier formats JSON",
+          "label": "Format like Prettier",
+          "name": "prettierStyle",
+          "required": false,
+          "title": "Style",
+          "type": "checkbox"
+        },
+        {
           "default": "10000",
           "description": "Maximum number of lines to display initially (for large JSON files)",
           "name": "maxInitialLines",
@@ -149967,9 +150864,7 @@
       "description": "Jump to websites, folders, files or apps using short abbreviations that adapt to how often you visit them.",
       "icon": "command-icon.png",
       "author": "HelloImSteven",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Productivity"
       ],
@@ -150389,14 +151284,15 @@
       "icon": "command-icon.png",
       "author": "rishabswift",
       "contributors": [
-        "j3lte",
         "xmok"
       ],
       "categories": [
         "Media"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/rishabswift/search-justwatch",
       "source": {
         "type": "github-monorepo",
@@ -159271,7 +160167,9 @@
       "description": "Browse files LaunchBar-style with the keyboard, preview them, and copy, move, rename or trash files, including the Finder selection.",
       "icon": "icon.png",
       "author": "imed",
-      "contributors": [],
+      "contributors": [
+        "jordan_lian"
+      ],
       "categories": [
         "Productivity",
         "System"
@@ -161527,7 +162425,6 @@
       "icon": "command-icon.png",
       "author": "yz3440",
       "contributors": [
-        "j3lte",
         "xmok",
         "ivanbeldad"
       ],
@@ -167336,8 +168233,7 @@
       "contributors": [
         "GastroGeek",
         "stelo",
-        "enkia",
-        "j3lte"
+        "enkia"
       ],
       "categories": [
         "Data",
@@ -167444,9 +168340,7 @@
       "description": "Get a random placeholder image link of any size from Lorem Picsum, or browse and copy images from the Lorem Picsum list.",
       "icon": "extension_icon.png",
       "author": "michaelfarquhar",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Data",
         "Design Tools",
@@ -167781,7 +168675,6 @@
         "lin",
         "xilopaint",
         "ridemountainpig",
-        "j3lte",
         "muhammadrizo"
       ],
       "categories": [
@@ -168806,7 +169699,6 @@
       "icon": "icon.png",
       "author": "say4n",
       "contributors": [
-        "j3lte",
         "xmok"
       ],
       "categories": [
@@ -171172,6 +172064,32 @@
           "preferences": []
         }
       ],
+      "preferences": []
+    },
+    {
+      "name": "magpie-quota-widget",
+      "title": "Magpie Quotas",
+      "description": "Monitor remaining or used quota percentages and pay-as-you-go balances for your connected Magpie AI providers.",
+      "icon": "extension-icon.png",
+      "author": "lelandofoz",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/lelandofoz/magpie-quota-widget",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/magpie-quota-widget",
+        "ref": "main"
+      },
+      "commands": [],
       "preferences": []
     },
     {
@@ -174289,8 +175207,7 @@
       "author": "creasty",
       "contributors": [
         "201549BL",
-        "3llomi",
-        "j3lte"
+        "3llomi"
       ],
       "categories": [
         "Design Tools"
@@ -178303,16 +179220,20 @@
     {
       "name": "meta-music",
       "title": "Meta Music",
-      "description": "View and edit ID3 tags of audio files, such as title, artist, album, genre, year, composer and track number.",
+      "description": "View and edit the tags of audio files (MP3, FLAC, M4A, Ogg, Opus, WAV), such as title, artist, album, genre, year, composer and track number.",
       "icon": "meta-music.png",
       "author": "teziovsky",
-      "contributors": [],
+      "contributors": [
+        "borewit"
+      ],
       "categories": [
         "Media",
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/teziovsky/meta-music",
       "source": {
         "type": "github-monorepo",
@@ -185720,7 +186641,7 @@
           "name": "token",
           "type": "password",
           "title": "Access Token",
-          "description": "Your monobank Access Token. Required for the \"Show Accounts\", \"Show Statement\", \"Show Budgets\", \"Show Subscriptions\", \"Show Statistics\", \"Sync Statements\", \"Jar Progress Menu Bar\" and \"Subscriptions Menu Bar\" commands and for AI questions about your accounts, transactions, budgets and subscriptions.",
+          "description": "Your monobank Access Token. Required for the \"Show Accounts\", \"Show Statement\", \"Show Budgets\", \"Show Subscriptions\", \"Show Statistics\", \"Sync Statements\", \"Jar Progress Menu Bar\" and \"Subscriptions Menu Bar\" commands, every widget except \"Currency Rates\" and for AI questions about your accounts, transactions, budgets and subscriptions.",
           "placeholder": "Enter Your Access Token",
           "required": false
         },
@@ -190262,7 +191183,6 @@
       "author": "Kang",
       "contributors": [
         "iwyvi",
-        "j3lte",
         "hsuq",
         "pernielsentikaer",
         "ViGeng",
@@ -191263,9 +192183,7 @@
       "description": "View NASA's Astronomy Picture of the Day (APOD), NASA news, astronauts and spacecraft in space, and upcoming rocket launches.",
       "icon": "nasa_logo.png",
       "author": "mSarheed",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Data",
         "Media",
@@ -191381,14 +192299,15 @@
       "icon": "command-icon.png",
       "author": "jns",
       "contributors": [
-        "j3lte",
         "pernielsentikaer"
       ],
       "categories": [
         "Communication"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/jns/nato-phonetic-alphabet",
       "source": {
         "type": "github-monorepo",
@@ -191466,13 +192385,17 @@
       "author": "magneto",
       "contributors": [
         "2JS",
-        "jinkyumpark"
+        "jinkyumpark",
+        "creatorKoo"
       ],
       "categories": [
         "Web"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/magneto/naver-search",
       "source": {
         "type": "github-monorepo",
@@ -191551,6 +192474,24 @@
           "default": true,
           "label": "Use Clipboard Fallback",
           "description": "Enable this checkbox to use clipboard fallback when the selected text is empty."
+        },
+        {
+          "name": "dictionaryPrimaryAction",
+          "type": "dropdown",
+          "required": false,
+          "default": "openInBrowser",
+          "title": "Dictionary Primary Action",
+          "description": "Default action when pressing Enter on a dictionary result.",
+          "data": [
+            {
+              "title": "Open in Browser",
+              "value": "openInBrowser"
+            },
+            {
+              "title": "Copy Word to Clipboard",
+              "value": "copyWord"
+            }
+          ]
         }
       ]
     },
@@ -195052,7 +195993,6 @@
       "author": "devmoath",
       "contributors": [
         "kgrhartlage",
-        "erics118",
         "alankyshum"
       ],
       "categories": [
@@ -196284,6 +197224,39 @@
       "preferences": []
     },
     {
+      "name": "noise-key",
+      "title": "Noise Key",
+      "description": "Toggle noise cancellation on AirPods and Bose headphones with one shortcut.",
+      "icon": "extension-icon.png",
+      "author": "nunuscloud",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/nunuscloud/noise-key",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/noise-key",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "toggle-noise-cancellation",
+          "title": "Toggle Noise Cancellation",
+          "description": "Switch noise cancellation on or off for the AirPods or Bose headphones in use.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "nordic-energy-prices",
       "title": "Nordic Energy Prices",
       "description": "See today's hourly electricity prices in Denmark, Sweden, Norway and Finland for your selected price region.",
@@ -197076,7 +198049,6 @@
       "contributors": [
         "mathieudutour",
         "metakirby5",
-        "erics118",
         "alexs",
         "yakitrak",
         "tleo19",
@@ -199777,7 +200749,6 @@
       "icon": "obs-control.png",
       "author": "Yukai",
       "contributors": [
-        "j3lte",
         "cyrusyip"
       ],
       "categories": [
@@ -203102,7 +204073,7 @@
     {
       "name": "omnifocus",
       "title": "OmniFocus",
-      "description": "Add tasks to your OmniFocus inbox or projects with due dates and tags, and list the tasks in your OmniFocus perspectives.",
+      "description": "Add tasks to your OmniFocus inbox or projects with due dates and tags, list the tasks in your perspectives, and see today's tasks in a widget.",
       "icon": "extension-icon.png",
       "author": "nicolas-marien",
       "contributors": [
@@ -204674,7 +205645,6 @@
       "contributors": [
         "ridemountainpig",
         "tm.wrnr",
-        "j3lte",
         "0xdhrv"
       ],
       "categories": [
@@ -209333,6 +210303,193 @@
       ]
     },
     {
+      "name": "orb",
+      "title": "Orb",
+      "description": "Search Orb's tabs and Spaces, open windows, and copy links with Orb 0.2.0 or later installed.",
+      "icon": "orb.png",
+      "author": "dennisyilmaz",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dennisyilmaz/orb",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/orb",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "Orb",
+          "description": "Search the tabs of every Space, loaded or not, and switch to one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-spaces",
+          "title": "Search Spaces",
+          "subtitle": "Orb",
+          "description": "Search the Spaces of the front Orb window's profile and switch to one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-window",
+          "title": "New Window",
+          "subtitle": "Orb",
+          "description": "Open a new Orb window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-private-window",
+          "title": "New Private Window",
+          "subtitle": "Orb",
+          "description": "Open a new private Orb window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-tab-url",
+          "title": "Copy Current Tab URL",
+          "subtitle": "Orb",
+          "description": "Copy the address of the tab in the front Orb window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-tab-markdown",
+          "title": "Copy Current Tab as Markdown",
+          "subtitle": "Orb",
+          "description": "Copy the tab in the front Orb window as a Markdown link.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Spaces Menu Bar",
+          "subtitle": "Orb",
+          "description": "Show Orb's Spaces and their tabs in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dump-dom",
+          "title": "Dump Page DOM",
+          "subtitle": "Orb",
+          "description": "Load a page in a headless orb-cli session and show its rendered DOM.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-cli-path",
+          "title": "Copy CLI Path",
+          "subtitle": "Orb",
+          "description": "Copy the path of orb-cli, the browser executable for Playwright and Puppeteer.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-in-space",
+          "title": "Open in Space",
+          "subtitle": "Orb",
+          "description": "Open an address in a new tab of the Space you pick. Needs Orb 0.2.1.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-clean-link",
+          "title": "Copy Clean Link",
+          "subtitle": "Orb",
+          "description": "Copy the front tab's address with tracking parameters removed. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "close-tab",
+          "title": "Close Current Tab",
+          "subtitle": "Orb",
+          "description": "Close the tab the front Orb window shows. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "duplicate-tab",
+          "title": "Duplicate Current Tab",
+          "subtitle": "Orb",
+          "description": "Open the front tab's address in a new tab. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "blocker-status",
+          "title": "Show Blocked Count",
+          "subtitle": "Orb",
+          "description": "Show how many requests Orb's blocker stopped on the front tab's page. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-tweak",
+          "title": "Toggle Tweak",
+          "subtitle": "Orb",
+          "description": "Turn the Tweak of the front tab's site on or off. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "edit-tweak",
+          "title": "Tweak This Site",
+          "subtitle": "Orb",
+          "description": "Open Orb's Tweak editor on the front tab. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "zap-element",
+          "title": "Zap Element",
+          "subtitle": "Orb",
+          "description": "Pick an element to hide on the front tab's page. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "what-orb-sends",
+          "title": "Show What Orb Sends",
+          "subtitle": "Orb",
+          "description": "Open the window that lists the requests Orb itself makes. Needs Orb 0.2.1.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "orbit",
       "title": "Memory Machine",
       "description": "Search your screen history in the Memory Machine Mac app, open history at a specific date or time, and open Memory Machine settings.",
@@ -209875,7 +211032,6 @@
       "icon": "orion-icon.png",
       "author": "plonq",
       "contributors": [
-        "erics118",
         "gianni_sanrochman",
         "ponyma"
       ],
@@ -219237,6 +220393,91 @@
       ]
     },
     {
+      "name": "perspectask",
+      "title": "PerspecTask",
+      "description": "Create and search PerspecTask tasks, track time from the menu bar, review changes, and log KPIs with a PerspecTask account.",
+      "icon": "extension-icon.png",
+      "author": "alexand.ro",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/alexand.ro/perspectask",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/perspectask",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "create-task",
+          "title": "Create Task",
+          "subtitle": "PerspecTask",
+          "description": "Add a task with a deadline, a priority and an optional parent task.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "extension-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "search-tasks",
+          "title": "Search Tasks",
+          "subtitle": "PerspecTask",
+          "description": "Browse your tasks by deadline, then complete them, change their status, priority or deadline, or start a timer.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "extension-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "timer",
+          "title": "Timer",
+          "subtitle": "PerspecTask",
+          "description": "See the running timer and today's tracked time in the menu bar, and stop or start a timer from there.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "icon": "extension-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "search-timers",
+          "title": "Search Timers",
+          "subtitle": "PerspecTask",
+          "description": "See your recent timers and the time tracked today, and correct a timer's start or end.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "extension-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "recent-changes",
+          "title": "Recent Changes",
+          "subtitle": "PerspecTask",
+          "description": "See what changed in your tasks over the last days, newest first.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "extension-icon.png",
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "Your PerspecTask API key. Create one in the PerspecTask app under Account, API Keys, and select all scopes.",
+          "type": "password",
+          "placeholder": "pt_live_...",
+          "required": true
+        }
+      ]
+    },
+    {
       "name": "pestphp-documentation",
       "title": "Pest Documentation",
       "description": "Search the Pest PHP testing framework documentation and open pages in your browser.",
@@ -223495,14 +224736,15 @@
       "icon": "pixabay.png",
       "author": "tonka3000",
       "contributors": [
-        "mjherich",
-        "j3lte"
+        "mjherich"
       ],
       "categories": [
         "Design Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/tonka3000/pixabay",
       "source": {
         "type": "github-monorepo",
@@ -223692,7 +224934,6 @@
       "icon": "placeholder-icon.png",
       "author": "koinzhang",
       "contributors": [
-        "j3lte",
         "xmok"
       ],
       "categories": [
@@ -226800,7 +228041,6 @@
         "nathanjms",
         "cchalop1",
         "hayden_barnes",
-        "j3lte",
         "litomore",
         "ridemountainpig",
         "meganpearson",
@@ -229416,8 +230656,8 @@
     {
       "name": "power-management",
       "title": "Power Management",
-      "description": "Turn Low Power Mode on or off on your Mac, view low power mode settings, and see its status in the menu bar, with optional Touch ID authentication.",
-      "icon": "command-icon.png",
+      "description": "Control Low Power and High Power modes on your Mac and check battery charge, power source, and adapter wattage in the Power Status widget.",
+      "icon": "power-management-icon.png",
       "author": "sasivarnan",
       "contributors": [
         "erics118",
@@ -229428,7 +230668,9 @@
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/sasivarnan/power-management",
       "source": {
         "type": "github-monorepo",
@@ -229449,6 +230691,14 @@
           "name": "toggle-low-power-mode",
           "title": "Toggle Low Power Mode",
           "description": "Toggle low power mode",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-high-power-mode",
+          "title": "Toggle High Power Mode",
+          "description": "Switch between High Power Mode and Automatic for the current power source.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -230389,6 +231639,100 @@
             {
               "title": "Filter by Club",
               "value": "club"
+            }
+          ]
+        },
+        {
+          "name": "club",
+          "title": "Favorite Club",
+          "description": "The club the League Table and My Club widgets follow.",
+          "required": false,
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            },
+            {
+              "title": "Arsenal",
+              "value": "3"
+            },
+            {
+              "title": "Aston Villa",
+              "value": "7"
+            },
+            {
+              "title": "Bournemouth",
+              "value": "91"
+            },
+            {
+              "title": "Brentford",
+              "value": "94"
+            },
+            {
+              "title": "Brighton and Hove Albion",
+              "value": "36"
+            },
+            {
+              "title": "Chelsea",
+              "value": "8"
+            },
+            {
+              "title": "Coventry City",
+              "value": "9"
+            },
+            {
+              "title": "Crystal Palace",
+              "value": "31"
+            },
+            {
+              "title": "Everton",
+              "value": "11"
+            },
+            {
+              "title": "Fulham",
+              "value": "54"
+            },
+            {
+              "title": "Hull City",
+              "value": "88"
+            },
+            {
+              "title": "Ipswich Town",
+              "value": "40"
+            },
+            {
+              "title": "Leeds United",
+              "value": "2"
+            },
+            {
+              "title": "Liverpool",
+              "value": "14"
+            },
+            {
+              "title": "Manchester City",
+              "value": "43"
+            },
+            {
+              "title": "Manchester United",
+              "value": "1"
+            },
+            {
+              "title": "Newcastle United",
+              "value": "4"
+            },
+            {
+              "title": "Nottingham Forest",
+              "value": "17"
+            },
+            {
+              "title": "Sunderland",
+              "value": "56"
+            },
+            {
+              "title": "Tottenham Hotspur",
+              "value": "6"
             }
           ]
         }
@@ -233682,7 +235026,7 @@
           "name": "cliPath",
           "type": "textfield",
           "title": "CLI Path",
-          "description": "Leave as pass-cli: the extension picks your Mac's pass-cli or downloads 2.7.1.",
+          "description": "Leave as pass-cli: the extension picks your Mac's pass-cli or downloads 2.8.1.",
           "default": "pass-cli",
           "required": false
         },
@@ -234008,8 +235352,7 @@
       "icon": "icon.png",
       "author": "CzBiX",
       "contributors": [
-        "xmok",
-        "j3lte"
+        "xmok"
       ],
       "categories": [
         "Developer Tools"
@@ -235423,11 +236766,12 @@
     {
       "name": "pulse",
       "title": "Pulse",
-      "description": "Search stocks, ETFs, indices and crypto in US, Hong Kong, China, Japan, Korea and Taiwan markets, with live prices and today's chart.",
+      "description": "Search stocks, ETFs, indices, metals, forex and crypto in the US, Hong Kong, China, Japan, Korea, Taiwan and Europe, with live prices and today's chart.",
       "icon": "extension-icon.png",
       "author": "fatwang266",
       "contributors": [
-        "1weiho"
+        "1weiho",
+        "ridemountainpig"
       ],
       "categories": [
         "Finance"
@@ -235446,18 +236790,21 @@
       "commands": [
         {
           "name": "search-symbol",
-          "title": "Search Symbol",
+          "title": "Search Quotes",
           "subtitle": "Pulse",
-          "description": "Find a stock, index or crypto pair by ticker or by name in English, Chinese, Japanese or Korean, and see its price and today's chart.",
+          "description": "Find a stock, index, metal, currency pair or crypto pair by ticker or by name in English, Chinese, Japanese or Korean, and see its price and today's chart.",
           "mode": "view",
           "keywords": [
             "stock",
             "quote",
-            "ticker",
+            "symbol",
             "crypto",
-            "market",
+            "gold",
+            "forex",
             "股票",
             "行情",
+            "黄金",
+            "外汇",
             "株価",
             "주식"
           ],
@@ -242592,7 +243939,6 @@
         "shubham",
         "pernielsentikaer",
         "tdkn",
-        "j3lte",
         "rien7",
         "teziovsky",
         "pewpeo",
@@ -243033,7 +244379,6 @@
         "Calvein",
         "pernielsentikaer",
         "vimtor",
-        "j3lte",
         "stefanmatar",
         "YourMCGeek",
         "xilopaint",
@@ -243513,6 +244858,217 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "ratecast-crypto-currency-rates",
+      "title": "Ratecast - Crypto and Currency Rates",
+      "description": "Track live crypto and fiat currency rates in Root Search widgets and manage your watchlist.",
+      "icon": "icon.png",
+      "author": "andredezzy",
+      "contributors": [],
+      "categories": [
+        "Finance"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/andredezzy/ratecast-crypto-currency-rates",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ratecast-crypto-currency-rates",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "watchlist",
+          "title": "Manage Watchlist",
+          "description": "Search and manage crypto and fiat currencies in your widgets",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "baseCurrency",
+          "title": "Base Currency",
+          "description": "Currency used to display crypto prices and default fiat pairs.",
+          "type": "dropdown",
+          "required": false,
+          "default": "USD",
+          "data": [
+            {
+              "title": "USD — US Dollar ($)",
+              "value": "USD"
+            },
+            {
+              "title": "BRL — Brazilian Real (R$)",
+              "value": "BRL"
+            },
+            {
+              "title": "EUR — Euro (€)",
+              "value": "EUR"
+            },
+            {
+              "title": "GBP — British Pound (£)",
+              "value": "GBP"
+            },
+            {
+              "title": "JPY — Japanese Yen (¥)",
+              "value": "JPY"
+            },
+            {
+              "title": "CAD — Canadian Dollar (CA$)",
+              "value": "CAD"
+            },
+            {
+              "title": "AUD — Australian Dollar (A$)",
+              "value": "AUD"
+            },
+            {
+              "title": "CHF — Swiss Franc (CHF)",
+              "value": "CHF"
+            },
+            {
+              "title": "MXN — Mexican Peso (MX$)",
+              "value": "MXN"
+            },
+            {
+              "title": "ARS — Argentine Peso (ARS)",
+              "value": "ARS"
+            },
+            {
+              "title": "INR — Indian Rupee (₹)",
+              "value": "INR"
+            },
+            {
+              "title": "CNY — Chinese Yuan (¥)",
+              "value": "CNY"
+            },
+            {
+              "title": "KRW — South Korean Won (₩)",
+              "value": "KRW"
+            },
+            {
+              "title": "TRY — Turkish Lira (₺)",
+              "value": "TRY"
+            },
+            {
+              "title": "SGD — Singapore Dollar (S$)",
+              "value": "SGD"
+            },
+            {
+              "title": "HKD — Hong Kong Dollar (HK$)",
+              "value": "HKD"
+            },
+            {
+              "title": "PLN — Polish Zloty (zł)",
+              "value": "PLN"
+            },
+            {
+              "title": "SEK — Swedish Krona (kr)",
+              "value": "SEK"
+            },
+            {
+              "title": "NOK — Norwegian Krone (kr)",
+              "value": "NOK"
+            },
+            {
+              "title": "ZAR — South African Rand (R)",
+              "value": "ZAR"
+            }
+          ]
+        },
+        {
+          "name": "chartRange",
+          "title": "Chart Range",
+          "description": "Time range shown in the Rates: Charts widget.",
+          "type": "dropdown",
+          "required": false,
+          "default": "24h",
+          "data": [
+            {
+              "title": "24 Hours",
+              "value": "24h"
+            },
+            {
+              "title": "7 Days",
+              "value": "7d"
+            }
+          ]
+        },
+        {
+          "name": "cryptoProvider",
+          "title": "Open Crypto In",
+          "description": "Website opened when clicking a cryptocurrency in widgets or watchlist.",
+          "type": "dropdown",
+          "required": false,
+          "default": "coingecko",
+          "data": [
+            {
+              "title": "CoinGecko",
+              "value": "coingecko"
+            },
+            {
+              "title": "TradingView",
+              "value": "tradingview"
+            },
+            {
+              "title": "CoinMarketCap",
+              "value": "coinmarketcap"
+            },
+            {
+              "title": "Binance",
+              "value": "binance"
+            },
+            {
+              "title": "Google Finance",
+              "value": "google-finance"
+            },
+            {
+              "title": "Yahoo Finance",
+              "value": "yahoo-finance"
+            },
+            {
+              "title": "Coinbase",
+              "value": "coinbase"
+            }
+          ]
+        },
+        {
+          "name": "fiatProvider",
+          "title": "Open Fiat In",
+          "description": "Website opened when clicking a fiat currency pair in widgets or watchlist.",
+          "type": "dropdown",
+          "required": false,
+          "default": "yahoo-finance",
+          "data": [
+            {
+              "title": "Yahoo Finance",
+              "value": "yahoo-finance"
+            },
+            {
+              "title": "Google Finance",
+              "value": "google-finance"
+            },
+            {
+              "title": "TradingView",
+              "value": "tradingview"
+            },
+            {
+              "title": "Wise",
+              "value": "wise"
+            },
+            {
+              "title": "XE",
+              "value": "xe"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "rateyourmusic-search",
@@ -244678,10 +246234,12 @@
     {
       "name": "raycast-arcade",
       "title": "Raycast Arcade",
-      "description": "Play Tetris, Snake, 2048, Wordle and the Chrome Dino game as ASCII games in Raycast.",
+      "description": "Play Tetris, Snake, 2048, Wordle and Chrome Dino as ASCII games, and Flappy, Snake, Tetris and Pac-Man as widgets in root search.",
       "icon": "raycast-arcade.png",
       "author": "EvanZhouDev",
-      "contributors": [],
+      "contributors": [
+        "andreaselia"
+      ],
       "categories": [
         "Fun"
       ],
@@ -249056,7 +250614,8 @@
       "contributors": [
         "tim.shilov",
         "chromy",
-        "a13z"
+        "a13z",
+        "radouane-tamouss"
       ],
       "categories": [
         "Productivity"
@@ -249441,9 +251000,7 @@
       "description": "Look up Dutch car details by license plate (kenteken) using RDW open data.",
       "icon": "list-icon.png",
       "author": "jeffreyvanhees",
-      "contributors": [
-        "j3lte"
-      ],
+      "contributors": [],
       "categories": [
         "Data"
       ],
@@ -256402,6 +257959,58 @@
       "preferences": []
     },
     {
+      "name": "resilience-club",
+      "title": "Resilience Club",
+      "description": "Check off today's habits and tasks, and add new ones, with your Resilience Club account.",
+      "icon": "icon.png",
+      "author": "lecoupa",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/lecoupa/resilience-club",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/resilience-club",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "today",
+          "title": "Today's Habits and Tasks",
+          "subtitle": "Resilience Club",
+          "description": "See today's habits and tasks, and check them off.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-task",
+          "title": "Create Task",
+          "subtitle": "Resilience Club",
+          "description": "Add a task to one of your lists.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-resilience-club",
+          "title": "Open Resilience Club",
+          "subtitle": "Resilience Club",
+          "description": "Open a page or a task list on the Resilience Club website.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "resmo",
       "title": "Resmo",
       "description": "Search your cloud and SaaS resources in Resmo, view their details and open them in Resmo.",
@@ -260310,7 +261919,8 @@
         "gumadeiras",
         "adrenalin",
         "jsonMartin",
-        "Berenger"
+        "Berenger",
+        "marckohlbrugge"
       ],
       "categories": [
         "Applications",
@@ -260483,6 +262093,24 @@
               "description": "Cleans up the title with AI to make it more readable (Pro only)"
             }
           ]
+        },
+        {
+          "name": "copy-all-tab-urls",
+          "title": "Copy All Tab URLs to Clipboard",
+          "subtitle": "Safari",
+          "description": "Copy the URLs of all tabs in the current Safari window to your clipboard, one per line",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-all-tabs-as-links",
+          "title": "Copy All Tabs as Links to Clipboard",
+          "subtitle": "Safari",
+          "description": "Copy all tabs in the current Safari window as a Markdown list of links ([title](url)) to your clipboard",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
         },
         {
           "name": "close-other-tabs",
@@ -261431,7 +263059,6 @@
       "icon": "say-icon.png",
       "author": "litomore",
       "contributors": [
-        "j3lte",
         "shanto462"
       ],
       "categories": [
@@ -264960,7 +266587,7 @@
           "name": "open-url",
           "title": "Open URL",
           "subtitle": "Search Browser",
-          "description": "Open a URL or web search in Search Browser. Uses a clipboard URL if no argument is given.",
+          "description": "Open a URL or web search in Search Browser (normal or private/incognito tab). Uses a clipboard URL if no argument is given.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -264987,9 +266614,18 @@
           "name": "new-private-tab",
           "title": "New Private Tab",
           "subtitle": "Search Browser",
-          "description": "Open a new private tab in Search Browser",
+          "description": "Open a new private (incognito / safe) tab in Search Browser, optionally with a URL or search query",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "incognito",
+            "private",
+            "safe",
+            "safe tab",
+            "anonymous",
+            "stealth",
+            "private browsing",
+            "incognito tab"
+          ],
           "preferences": []
         },
         {
@@ -265472,7 +267108,6 @@
       "contributors": [
         "OBQun",
         "k8scat",
-        "j3lte",
         "stelo",
         "Sheraff"
       ],
@@ -265636,7 +267271,6 @@
         "luisFilipePT",
         "LunaticMuch",
         "jomifepe",
-        "j3lte",
         "litomore",
         "ridemountainpig",
         "dbrooks",
@@ -276916,12 +278550,14 @@
     {
       "name": "slashtype",
       "title": "Slashtype",
-      "description": "Search, paste and create snippets in your Slashtype library, and import your Raycast snippets, with a free Slashtype account.",
+      "description": "Search, paste, and create Slashtype snippets or import Raycast snippets for free, with cross-Mac and team sync on paid plans.",
       "icon": "extension-icon.png",
       "author": "slashtype",
       "contributors": [],
       "categories": [
-        "Productivity"
+        "Productivity",
+        "Communication",
+        "Developer Tools"
       ],
       "license": "MIT",
       "platforms": [
@@ -276942,9 +278578,12 @@
           "description": "Search the snippets in your Slashtype library, then paste or copy one.",
           "mode": "view",
           "keywords": [
-            "text expander",
-            "snippet library",
-            "paste snippet"
+            "text replacement",
+            "email templates",
+            "cloud snippets",
+            "abbreviations",
+            "paste snippet",
+            "atext"
           ],
           "preferences": []
         },
@@ -276956,7 +278595,9 @@
           "mode": "view",
           "keywords": [
             "new snippet",
-            "add snippet"
+            "add snippet",
+            "shortcut",
+            "templates"
           ],
           "preferences": []
         },
@@ -276967,9 +278608,11 @@
           "description": "Bring the file Raycast's Export Snippets saves into your Slashtype library.",
           "mode": "view",
           "keywords": [
+            "raycast snippets",
+            "sync snippets across macs",
             "export snippets",
-            "move snippets",
-            "sync snippets"
+            "migrate snippets",
+            "typinator"
           ],
           "preferences": []
         }
@@ -277631,7 +279274,7 @@
     {
       "name": "slurm",
       "title": "Slurm",
-      "description": "Monitor Slurm HPC jobs across multiple clusters over SSH, cancel jobs, view node CPU, memory and GPU utilization, and show job counts in the menu bar.",
+      "description": "Monitor Slurm jobs on HPC clusters over SSH: queue position, start estimates, live GPU usage, node utilization and menu bar counts.",
       "icon": "icon.png",
       "author": "p-koenig",
       "contributors": [],
@@ -277664,7 +279307,7 @@
           "name": "resources",
           "title": "HPC Info",
           "subtitle": "Slurm",
-          "description": "Hardware information for all active clusters.",
+          "description": "Node types and their allocation across all active clusters.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -277673,7 +279316,7 @@
           "name": "node-utilization",
           "title": "HPC Util",
           "subtitle": "Slurm",
-          "description": "Live per-node CPU load, memory utilization and GPU availability.",
+          "description": "Live GPU availability and utilization per node, with a per-cluster overview chart.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -280397,7 +282040,6 @@
       "icon": "command-icon.png",
       "author": "Aayush9029",
       "contributors": [
-        "j3lte",
         "xjo_nd"
       ],
       "categories": [
@@ -281604,7 +283246,8 @@
       "icon": "sourcetree_512x512x32.png",
       "author": "i906",
       "contributors": [
-        "xmok"
+        "xmok",
+        "radouane-tamouss"
       ],
       "categories": [
         "Developer Tools"
@@ -286840,7 +288483,6 @@
         "tonka3000",
         "pernielsentikaer",
         "stevensd2m",
-        "erics118",
         "hjoelh",
         "hobhouse",
         "jatindotdev",
@@ -286871,7 +288513,8 @@
         "clemenzi",
         "0xdhrv",
         "stefanbd",
-        "vedant_mahajan"
+        "vedant_mahajan",
+        "docmaddog"
       ],
       "categories": [
         "Media",
@@ -298106,7 +299749,6 @@
         "itsmingjie",
         "erics118",
         "brandenw",
-        "j3lte",
         "itsmatteomanf",
         "MatteoGauthier",
         "McKeev",
@@ -310864,6 +312506,78 @@
           "type": "checkbox",
           "required": false,
           "default": false
+        },
+        {
+          "name": "discussionLayout",
+          "title": "Discussions Layout",
+          "description": "Choose how club discussions appear in Root Search.",
+          "type": "dropdown",
+          "required": false,
+          "default": "tiles",
+          "data": [
+            {
+              "value": "rows",
+              "title": "Rows"
+            },
+            {
+              "value": "tiles",
+              "title": "Tiles"
+            }
+          ]
+        },
+        {
+          "name": "discussionFilter",
+          "title": "Discussions to Show",
+          "description": "Filter recent discussions by their reported reply count.",
+          "type": "dropdown",
+          "required": false,
+          "default": "all",
+          "data": [
+            {
+              "value": "all",
+              "title": "All recent discussions"
+            },
+            {
+              "value": "replies",
+              "title": "With replies"
+            }
+          ]
+        },
+        {
+          "name": "discussionShowAuthor",
+          "title": "Discussion Details",
+          "description": "Show the author in an icon tooltip.",
+          "type": "checkbox",
+          "label": "Show author",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "discussionShowReplies",
+          "title": "Discussion Details",
+          "description": "Show a reply accessory for discussions with at least one reported reply.",
+          "type": "checkbox",
+          "label": "Show reply count",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "promptLayout",
+          "title": "Saved Prompts Layout",
+          "description": "Choose how your saved prompt titles appear.",
+          "type": "dropdown",
+          "required": false,
+          "default": "tiles",
+          "data": [
+            {
+              "value": "tiles",
+              "title": "Tiles"
+            },
+            {
+              "value": "rows",
+              "title": "Rows"
+            }
+          ]
         }
       ]
     },
@@ -311153,7 +312867,6 @@
       "icon": "tinypng-icon.png",
       "author": "kawamataryo",
       "contributors": [
-        "j3lte",
         "thuggyduck",
         "muhammadrizo"
       ],
@@ -311841,7 +313554,6 @@
       "icon": "command-icon.png",
       "author": "Aayush9029",
       "contributors": [
-        "j3lte",
         "joeynotjoe",
         "VBenny42"
       ],
@@ -311850,7 +313562,9 @@
         "Other"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/Aayush9029/tmdb",
       "source": {
         "type": "github-monorepo",
@@ -316425,7 +318139,6 @@
       "author": "FezVrasta",
       "contributors": [
         "danpalmer",
-        "j3lte",
         "zhangjiepro",
         "moonkyu_song"
       ],
@@ -322977,6 +324690,220 @@
       ]
     },
     {
+      "name": "unharnessed",
+      "title": "Unharnessed",
+      "description": "Launch and monitor Unharnessed coding agent goals and runs, resume sessions, and follow your runs and usage in Root Search widgets.",
+      "icon": "extension-icon.png",
+      "author": "xjo_nd",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xjo_nd/unharnessed",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/unharnessed",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "start-goal",
+          "title": "Start Goal",
+          "subtitle": "Unharnessed",
+          "description": "Start an Unharnessed goal in a project folder. It runs in the background until the goal is complete, blocked or out of budget.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "runs",
+          "title": "Unharnessed Runs",
+          "subtitle": "Unharnessed",
+          "description": "Follow running and finished Unharnessed runs: status, tokens, cost, last message, and actions to resume or stop them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "runs-menu-bar",
+          "title": "Runs in Menu Bar",
+          "subtitle": "Unharnessed",
+          "description": "Show Unharnessed runs in the macOS menu bar and notify when a run completes, blocks or runs out of budget. macOS only.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "resume-session",
+          "title": "Resume Session",
+          "subtitle": "Unharnessed",
+          "description": "List saved Unharnessed sessions and resume one in the terminal or open its project in VS Code.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "autonomous-run",
+          "title": "Autonomous Run",
+          "subtitle": "Unharnessed",
+          "description": "Start an autonomous Unharnessed run that keeps going until your gate commands pass or a limit is hit.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-ask",
+          "title": "Quick Ask",
+          "subtitle": "Unharnessed",
+          "description": "Ask Unharnessed a one-off question in a project folder and read the answer when it is ready.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-default-model",
+          "title": "Set Default Model",
+          "subtitle": "Unharnessed",
+          "description": "Choose the model runs use when none is picked, from the models of the providers Unharnessed is logged in to.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "unharnessedPath",
+          "type": "textfield",
+          "required": false,
+          "title": "Unharnessed Binary",
+          "description": "Path to the unharnessed executable. ~ and %VARIABLES% are expanded.",
+          "placeholder": "~/.local/bin/unharnessed",
+          "default": {
+            "macOS": "~/.local/bin/unharnessed",
+            "Windows": "%LOCALAPPDATA%\\unharnessed\\current\\unharnessed.exe"
+          }
+        },
+        {
+          "name": "projectRoots",
+          "type": "textfield",
+          "required": true,
+          "title": "Project Roots",
+          "description": "Folders the extension may start runs in, separated by commas or semicolons, e.g. ~/Developer, ~/Work. Their subfolders are your projects, and a run can only start inside one of them.",
+          "placeholder": "~/Developer, ~/Work",
+          "default": {
+            "macOS": "~/Developer",
+            "Windows": "%USERPROFILE%\\Developer"
+          }
+        },
+        {
+          "name": "goalTokenBudget",
+          "type": "textfield",
+          "required": false,
+          "title": "Goal Token Budget",
+          "description": "Default token budget for every goal started from Raycast (passed as --goal-token-budget).",
+          "placeholder": "2000000",
+          "default": "2000000"
+        },
+        {
+          "name": "defaultThinking",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Reasoning Effort",
+          "description": "Passed as --thinking. Default keeps Unharnessed's own setting.",
+          "default": "default",
+          "data": [
+            {
+              "title": "Unharnessed Default",
+              "value": "default"
+            },
+            {
+              "title": "Off",
+              "value": "off"
+            },
+            {
+              "title": "Minimal",
+              "value": "minimal"
+            },
+            {
+              "title": "Low",
+              "value": "low"
+            },
+            {
+              "title": "Medium",
+              "value": "medium"
+            },
+            {
+              "title": "High",
+              "value": "high"
+            },
+            {
+              "title": "Extra High",
+              "value": "xhigh"
+            },
+            {
+              "title": "Max",
+              "value": "max"
+            }
+          ]
+        },
+        {
+          "name": "editor",
+          "type": "appPicker",
+          "required": false,
+          "title": "Editor",
+          "description": "App that opens a run's project folder, such as VS Code, Cursor or Zed. Leave empty for VS Code."
+        },
+        {
+          "name": "terminal",
+          "type": "dropdown",
+          "required": false,
+          "title": "Terminal",
+          "description": "Terminal used to resume a session. Ghostty, iTerm2 and Terminal on macOS; Windows Terminal and PowerShell on Windows.",
+          "default": {
+            "macOS": "ghostty",
+            "Windows": "windows-terminal"
+          },
+          "data": [
+            {
+              "title": "Ghostty (macOS)",
+              "value": "ghostty"
+            },
+            {
+              "title": "iTerm2 (macOS)",
+              "value": "iterm"
+            },
+            {
+              "title": "Terminal (macOS)",
+              "value": "terminal"
+            },
+            {
+              "title": "Windows Terminal (Windows)",
+              "value": "windows-terminal"
+            },
+            {
+              "title": "PowerShell (Windows)",
+              "value": "powershell"
+            }
+          ]
+        },
+        {
+          "name": "sessionsDir",
+          "type": "textfield",
+          "required": false,
+          "title": "Sessions Folder",
+          "description": "Override the folder Unharnessed saves sessions in. Leave empty for ~/.unharnessed/sessions.",
+          "placeholder": "~/.unharnessed/sessions"
+        }
+      ]
+    },
+    {
       "name": "unicode-symbols",
       "title": "Unicode Symbols Search",
       "description": "Search Unicode 17 symbols and special characters by name, such as arrows and math symbols, and copy or paste them.",
@@ -322985,7 +324912,6 @@
       "contributors": [
         "FezVrasta",
         "pernielsentikaer",
-        "j3lte",
         "xilopaint",
         "xmok",
         "muhammadrizo"
@@ -324890,12 +326816,20 @@
       ],
       "preferences": [
         {
-          "name": "shortcutName",
-          "title": "Apple Shortcut Name",
-          "description": "Leave empty to auto-detect “Upload with uPic” or “通过 uPic 上传”.",
+          "name": "destinationName",
+          "title": "Destination Name",
+          "description": "Optional uPic destination name used when upic CLI or Local Service is enabled (ignored when Apple Shortcut Override is set).",
           "type": "textfield",
           "required": false,
-          "placeholder": "Auto-detect"
+          "placeholder": "Use uPic default destination"
+        },
+        {
+          "name": "shortcutName",
+          "title": "Apple Shortcut Override",
+          "description": "Optional Apple Shortcut name. When set, uploads run through this Shortcut instead of upic CLI / Local Service and ignore Destination Name. Leave empty to use CLI / Local Service (with automatic Shortcut fallback when Local Service is off).",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Leave empty for CLI / Local Service"
         },
         {
           "name": "copyFormat",
@@ -330505,7 +332439,6 @@
         "oilbeater",
         "QIanGua",
         "hakob_nersesian",
-        "erics118",
         "tm.wrnr",
         "tleo19",
         "lin",
@@ -333883,7 +335816,6 @@
       "icon": "wayback-icon.png",
       "author": "pernielsentikaer",
       "contributors": [
-        "j3lte",
         "chrismessina",
         "tofrankie"
       ],
@@ -335043,6 +336975,59 @@
           "title": "Jina.ai API Key",
           "description": "Optional: Add your Jina.ai API key to avoid rate limiting",
           "type": "password",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "webrouter",
+      "title": "WebRouter",
+      "description": "Search the web and read pages as Markdown with WebRouter's free backends, without an API key; requires uv and Python 3.11 or newer.",
+      "icon": "extension-icon.png",
+      "author": "yogev-nimble",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/yogev-nimble/webrouter",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/webrouter",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-web",
+          "title": "Search Web",
+          "subtitle": "WebRouter",
+          "description": "Search the web and open, copy or read each result.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "read-page",
+          "title": "Read Page",
+          "subtitle": "WebRouter",
+          "description": "Read a web page as clean Markdown.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "uvPath",
+          "title": "uv Path",
+          "description": "Full path to uv. Leave empty to look in ~/.local/bin, /opt/homebrew/bin and /usr/local/bin.",
+          "type": "textfield",
+          "placeholder": "/opt/homebrew/bin/uv",
           "required": false
         }
       ]
@@ -336504,7 +338489,6 @@
       "contributors": [
         "snilan",
         "solid-pixel",
-        "j3lte",
         "sebdanielsson",
         "engeldlgado"
       ],
@@ -337049,6 +339033,14 @@
           "preferences": []
         },
         {
+          "name": "stop",
+          "title": "Stop Playback",
+          "description": "Stops playback",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "next-track",
           "title": "Next Track",
           "description": "Skips to the next track",
@@ -337222,7 +339214,6 @@
         "pernielsentikaer",
         "Ek217",
         "sergiivelykodnyi",
-        "j3lte",
         "peterbrinck",
         "r22",
         "0xdhrv"
@@ -340446,7 +342437,6 @@
       "author": "rishabswift",
       "contributors": [
         "thomas",
-        "j3lte",
         "raazi-muhammed"
       ],
       "categories": [
