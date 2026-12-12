@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T09:09:52.024Z",
+  "generatedAt": "2026-12-12T09:25:10.410Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "4facad53036b229bc0ad0c75a771242d01e7a14c"
+    "commit": "49dc935c5bbdbf41ee981b5fafdf6edcfb763715"
   },
-  "count": 3803,
+  "count": 3810,
   "extensions": [
     {
       "name": "0x0",
@@ -22518,7 +22518,9 @@
       "description": "Control your Bambu Lab 3D printer: monitor print status and temperatures, control print jobs, and send .gcode or .3mf files to print.",
       "icon": "extension-icon.png",
       "author": "johancvl",
-      "contributors": [],
+      "contributors": [
+        "litomore"
+      ],
       "categories": [],
       "license": "MIT",
       "platforms": [
@@ -22558,32 +22560,32 @@
         {
           "name": "ipAddress",
           "type": "textfield",
-          "required": true,
-          "title": "IP Address",
-          "description": "Local IP address of your printer (LAN Mode)",
+          "required": false,
+          "title": "Legacy IP Address",
+          "description": "IP address from the previous single-printer setup",
           "placeholder": "192.168.1.50"
         },
         {
           "name": "accessCode",
           "type": "password",
-          "required": true,
-          "title": "Access Code",
-          "description": "Access code found in printer settings",
+          "required": false,
+          "title": "Legacy Access Code",
+          "description": "Access code from the previous single-printer setup",
           "placeholder": "12345678"
         },
         {
           "name": "serialNumber",
           "type": "textfield",
-          "required": true,
-          "title": "Serial Number",
-          "description": "Printer serial number (e.g. 00M...)",
+          "required": false,
+          "title": "Legacy Serial Number",
+          "description": "Serial number from the previous single-printer setup",
           "placeholder": "00M00A1B2C3D"
         },
         {
           "name": "useAmsDefault",
           "label": "Automatic Material System",
-          "title": "Use AMS",
-          "description": "Enable AMS by default when starting a print",
+          "title": "Use AMS on Legacy Printer",
+          "description": "AMS default from the previous single-printer setup",
           "type": "checkbox",
           "required": false,
           "default": false
@@ -25567,6 +25569,17 @@
           "preferences": []
         },
         {
+          "name": "monitor-current-tab",
+          "title": "Monitor Current Tab",
+          "subtitle": "Better Stack",
+          "description": "Add a monitor for the page open in your browser.",
+          "mode": "view",
+          "keywords": [
+            "better uptime"
+          ],
+          "preferences": []
+        },
+        {
           "name": "incidents",
           "title": "Show Incidents",
           "subtitle": "Better Stack",
@@ -25609,6 +25622,30 @@
             "better uptime"
           ],
           "preferences": []
+        },
+        {
+          "name": "on-call-schedule",
+          "title": "On-Call Schedule",
+          "subtitle": "Better Stack",
+          "description": "See who's on call now and who's up next.",
+          "mode": "view",
+          "keywords": [
+            "better uptime",
+            "oncall"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "switch-team",
+          "title": "Switch Team",
+          "subtitle": "Better Stack",
+          "description": "Choose which team to show everywhere, or all teams.",
+          "mode": "view",
+          "keywords": [
+            "better uptime",
+            "team"
+          ],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -25618,6 +25655,14 @@
           "required": true,
           "title": "Better Stack API Token",
           "description": "Find it in Better Stack under API tokens → Team-based tokens → Incidents API tokens."
+        },
+        {
+          "name": "teamId",
+          "type": "textfield",
+          "required": false,
+          "title": "Team ID",
+          "placeholder": "t123",
+          "description": "Limits everything to one team, for API tokens that can access more than one. It's the part after /team/ in the address of your Better Stack dashboard, like t123. A team picked with the Switch Team command takes priority."
         }
       ]
     },
@@ -34734,7 +34779,7 @@
     {
       "name": "browser-bookmarks",
       "title": "Browser Bookmarks",
-      "description": "Integrate bookmarks from Brave, ChatGPT Atlas, Chrome, Dia, DuckDuckGo, Edge, Firefox, Safari, Arc, Ardia, Vivaldi, Vivaldi Snapshot, Zen, Whale, Helium, or Search.",
+      "description": "Search bookmarks from Chrome, Safari, Firefox, Orion, and other browsers, with profile selection and folder filters.",
       "icon": "extension-icon.png",
       "author": "thomaslombart",
       "contributors": [
@@ -34758,7 +34803,8 @@
         "mguellsegarra",
         "teziovsky",
         "robertanderson",
-        "demaya"
+        "demaya",
+        "radouane-tamouss"
       ],
       "categories": [
         "Web"
@@ -52983,7 +53029,9 @@
       "description": "Search, resume and export OpenAI Codex threads, start new threads from a prompt or selection, manage MCP servers and projects, and view usage limits.",
       "icon": "extension-icon.png",
       "author": "asifk",
-      "contributors": [],
+      "contributors": [
+        "Exist"
+      ],
       "categories": [
         "Applications",
         "Developer Tools",
@@ -59100,7 +59148,17 @@
           "description": "Copy the current Notion page as a Markdown link in the format [title](url)",
           "mode": "no-view",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "includeWorkspaceName",
+              "type": "checkbox",
+              "required": false,
+              "title": "Link Title",
+              "label": "Include Workspace Name",
+              "description": "Keep the workspace name Notion appends after the page title. Off by default, so the link text is only the page title.",
+              "default": false
+            }
+          ]
         }
       ],
       "preferences": []
@@ -63452,6 +63510,86 @@
           "description": "Your CTA Train Tracker API key. Get one at http://www.transitchicago.com/developers/traintracker.aspx",
           "type": "password",
           "required": false
+        }
+      ]
+    },
+    {
+      "name": "cuelore",
+      "title": "Cuelore",
+      "description": "Search Cuelore and save links, images and tabs with a Cuelore account; saving beyond the free plan's 100 saves needs a paid plan.",
+      "icon": "icon.png",
+      "author": "Nowela",
+      "contributors": [],
+      "categories": [
+        "Design Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Nowela/cuelore",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/cuelore",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Cuelore",
+          "subtitle": "Cuelore",
+          "description": "Search your saved references by what they look like.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save-tab",
+          "title": "Save Current Tab",
+          "subtitle": "Cuelore",
+          "description": "Save the page open in your browser.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save-clipboard",
+          "title": "Save Clipboard",
+          "subtitle": "Cuelore",
+          "description": "Save the link or image on the clipboard.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save",
+          "title": "Save to Cuelore",
+          "subtitle": "Cuelore",
+          "description": "Save a link with a note and a board.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": true,
+          "title": "API Key",
+          "description": "In Cuelore: Settings, Developer, Create key.",
+          "placeholder": "insp_…"
+        },
+        {
+          "name": "siteUrl",
+          "type": "textfield",
+          "required": false,
+          "default": "https://cuelore.com",
+          "title": "Address",
+          "description": "Only change this for a self-hosted Cuelore.",
+          "placeholder": "https://cuelore.com"
         }
       ]
     },
@@ -74756,7 +74894,10 @@
             "match",
             "replace",
             "capture group",
-            "regex generator"
+            "regex generator",
+            "cheatsheet",
+            "lookbehind",
+            "named group"
           ],
           "preferences": []
         },
@@ -74836,6 +74977,42 @@
             "fingerprint",
             "chain",
             "san"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-meta-tags",
+          "title": "Meta Tag Generator",
+          "subtitle": "DevTools",
+          "description": "Open Meta Tag Generator in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "meta tags",
+            "open graph",
+            "og:image",
+            "twitter card",
+            "seo",
+            "head",
+            "social preview",
+            "canonical"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-keycode-info",
+          "title": "Keycode Info",
+          "subtitle": "DevTools",
+          "description": "Open Keycode Info in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "keycode",
+            "key code",
+            "keyboard event",
+            "event.key",
+            "event.code",
+            "which",
+            "keydown",
+            "javascript key"
           ],
           "preferences": []
         },
@@ -74937,7 +75114,11 @@
           "keywords": [
             "password",
             "passphrase",
-            "secure"
+            "secure",
+            "password strength",
+            "zxcvbn",
+            "crack time",
+            "entropy"
           ],
           "preferences": []
         },
@@ -74954,7 +75135,11 @@
             "fake data",
             "name",
             "email",
-            "url"
+            "url",
+            "placeholder image",
+            "svg placeholder",
+            "dummy image",
+            "image placeholder"
           ],
           "preferences": []
         },
@@ -74997,7 +75182,11 @@
             "nano id",
             "token",
             "random",
-            "id"
+            "id",
+            "mac address",
+            "mac generator",
+            "hardware address",
+            "ethernet"
           ],
           "preferences": []
         },
@@ -75024,6 +75213,27 @@
           "preferences": []
         },
         {
+          "name": "tool-otp-generator",
+          "title": "OTP Generator",
+          "subtitle": "DevTools",
+          "description": "Open OTP Generator in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "otp",
+            "totp",
+            "hotp",
+            "2fa",
+            "two-factor",
+            "mfa",
+            "authenticator",
+            "google authenticator",
+            "otpauth",
+            "rfc 6238",
+            "rfc 4226"
+          ],
+          "preferences": []
+        },
+        {
           "name": "tool-base64",
           "title": "Base64",
           "subtitle": "DevTools",
@@ -75035,7 +75245,12 @@
             "decode",
             "data uri",
             "base32",
-            "totp"
+            "totp",
+            "basic auth",
+            "authorization header",
+            "http auth",
+            "rfc 7617",
+            "curl -u"
           ],
           "preferences": []
         },
@@ -75112,7 +75327,13 @@
             "percent",
             "encode",
             "decode",
-            "query string"
+            "query string",
+            "safelinks",
+            "safe links",
+            "unwrap",
+            "redirect",
+            "proofpoint",
+            "urldefense"
           ],
           "preferences": []
         },
@@ -75270,6 +75491,25 @@
           "preferences": []
         },
         {
+          "name": "tool-docker-compose",
+          "title": "Docker Run to Compose",
+          "subtitle": "DevTools",
+          "description": "Open Docker Run to Compose in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "docker",
+            "docker run",
+            "compose",
+            "docker compose",
+            "compose.yaml",
+            "docker-compose.yml",
+            "podman",
+            "container",
+            "composerize"
+          ],
+          "preferences": []
+        },
+        {
           "name": "tool-ip-cidr",
           "title": "IP / CIDR Calculator",
           "subtitle": "DevTools",
@@ -75350,6 +75590,60 @@
             "hops",
             "spam",
             "phishing"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-http-status",
+          "title": "HTTP Status Codes",
+          "subtitle": "DevTools",
+          "description": "Open HTTP Status Codes in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "http status",
+            "status code",
+            "404",
+            "500",
+            "502",
+            "response code",
+            "rest",
+            "error code",
+            "rfc 9110"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-mime-types",
+          "title": "MIME Types",
+          "subtitle": "DevTools",
+          "description": "Open MIME Types in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "mime",
+            "content-type",
+            "media type",
+            "file extension",
+            "mimetype",
+            "content type header",
+            "magic bytes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-user-agent",
+          "title": "User-Agent Parser",
+          "subtitle": "DevTools",
+          "description": "Open User-Agent Parser in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "user agent",
+            "ua",
+            "browser",
+            "os",
+            "device",
+            "bot",
+            "crawler",
+            "user-agent string"
           ],
           "preferences": []
         },
@@ -75587,6 +75881,25 @@
           "preferences": []
         },
         {
+          "name": "tool-ascii-art",
+          "title": "ASCII Art",
+          "subtitle": "DevTools",
+          "description": "Open ASCII Art in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "ascii art",
+            "figlet",
+            "banner",
+            "text art",
+            "big text",
+            "cli banner",
+            "readme banner",
+            "toilet",
+            "code comment banner"
+          ],
+          "preferences": []
+        },
+        {
           "name": "tool-unit-converter",
           "title": "Unit Converter",
           "subtitle": "DevTools",
@@ -75750,7 +76063,32 @@
             "crc16",
             "modbus",
             "luhn",
-            "check digit"
+            "check digit",
+            "iban",
+            "bank account",
+            "mod 97",
+            "iso 13616",
+            "bban"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "tool-text-encryption",
+          "title": "Text Encryption",
+          "subtitle": "DevTools",
+          "description": "Open Text Encryption in DevTools.",
+          "mode": "no-view",
+          "keywords": [
+            "aes",
+            "encrypt",
+            "decrypt",
+            "cipher",
+            "aes-gcm",
+            "aes-256",
+            "openssl enc",
+            "password",
+            "pbkdf2",
+            "symmetric"
           ],
           "preferences": []
         },
@@ -83721,6 +84059,273 @@
           "description": "Add copied image or text from clipboard to Dropover",
           "mode": "no-view",
           "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "droppy",
+      "title": "Droppy",
+      "description": "Search clipboard history, browse the shelf, and control music and timers with the paid Droppy macOS app.",
+      "icon": "extension-icon.png",
+      "author": "droppy",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Applications"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/droppy/droppy",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/droppy",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-clipboard",
+          "title": "Search Clipboard",
+          "subtitle": "Droppy",
+          "description": "Search, paste, and pin items from Droppy's clipboard history.",
+          "mode": "view",
+          "keywords": [
+            "history",
+            "paste",
+            "copy"
+          ],
+          "preferences": [
+            {
+              "name": "primaryAction",
+              "type": "dropdown",
+              "required": false,
+              "title": "Primary Action",
+              "description": "What pressing Return does on a clipboard item.",
+              "default": "paste",
+              "data": [
+                {
+                  "title": "Paste to Active App",
+                  "value": "paste"
+                },
+                {
+                  "title": "Copy to Clipboard",
+                  "value": "copy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "browse-shelf",
+          "title": "Browse Shelf",
+          "subtitle": "Droppy",
+          "description": "Browse the files on Droppy's shelf and File Tray, then open, share, or transform them.",
+          "mode": "view",
+          "keywords": [
+            "file tray",
+            "files",
+            "notch"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "add-to-shelf",
+          "title": "Add Selection to Shelf",
+          "subtitle": "Droppy",
+          "description": "Add the files selected in Finder to Droppy's shelf.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-to-file-tray",
+          "title": "Add Selection to File Tray",
+          "subtitle": "Droppy",
+          "description": "Add the files selected in Finder to Droppy's floating File Tray.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "share-with-droppy-cloud",
+          "title": "Share with Droppy Cloud",
+          "subtitle": "Droppy",
+          "description": "Upload the files selected in Finder to Droppy Cloud and copy the share link.",
+          "mode": "no-view",
+          "keywords": [
+            "upload",
+            "link"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "transform-files",
+          "title": "Transform Files",
+          "subtitle": "Droppy",
+          "description": "Compress, convert, resize, or combine the files selected in Finder with Droppy's Transform.",
+          "mode": "view",
+          "keywords": [
+            "convert",
+            "compress",
+            "resize",
+            "pdf"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "now-playing",
+          "title": "Now Playing",
+          "subtitle": "Droppy",
+          "description": "See what's playing and control music, volume, and output with Droppy.",
+          "mode": "view",
+          "keywords": [
+            "music",
+            "media",
+            "spotify"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "play-pause",
+          "title": "Play or Pause",
+          "subtitle": "Droppy",
+          "description": "Play or pause what's playing on your Mac.",
+          "mode": "no-view",
+          "keywords": [
+            "music",
+            "media"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "next-track",
+          "title": "Next Track",
+          "subtitle": "Droppy",
+          "description": "Skip to the next track of what's playing on your Mac.",
+          "mode": "no-view",
+          "keywords": [
+            "music",
+            "skip"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "previous-track",
+          "title": "Previous Track",
+          "subtitle": "Droppy",
+          "description": "Go back to the previous track of what's playing on your Mac.",
+          "mode": "no-view",
+          "keywords": [
+            "music",
+            "back"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "timers",
+          "title": "Timers and Stay Awake",
+          "subtitle": "Droppy",
+          "description": "Start, pause, and stop Droppy's timers, Pomodoro sessions, stopwatch, and Stay Awake.",
+          "mode": "view",
+          "keywords": [
+            "pomodoro",
+            "focus",
+            "caffeinate",
+            "stopwatch"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "start-timer",
+          "title": "Start Timer",
+          "subtitle": "Droppy",
+          "description": "Start a countdown in Droppy's notch.",
+          "mode": "no-view",
+          "keywords": [
+            "countdown",
+            "pomodoro"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-stay-awake",
+          "title": "Toggle Stay Awake",
+          "subtitle": "Droppy",
+          "description": "Keep your Mac awake until you turn it off again, or turn Stay Awake off.",
+          "mode": "no-view",
+          "keywords": [
+            "caffeinate",
+            "sleep",
+            "awake"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-todos",
+          "title": "Search To-Dos",
+          "subtitle": "Droppy",
+          "description": "Search, create, and complete to-dos in Droppy.",
+          "mode": "view",
+          "keywords": [
+            "todo",
+            "tasks",
+            "reminders"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create-todo",
+          "title": "Create To-Do",
+          "subtitle": "Droppy",
+          "description": "Add a to-do to Droppy without leaving what you're doing.",
+          "mode": "no-view",
+          "keywords": [
+            "todo",
+            "task"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-notes",
+          "title": "Search Notes",
+          "subtitle": "Droppy",
+          "description": "Search, read, and create notes in Droppy.",
+          "mode": "view",
+          "keywords": [
+            "notes",
+            "write"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "capture-screen",
+          "title": "Capture Screen",
+          "subtitle": "Droppy",
+          "description": "Take a screenshot, record the screen, or copy text from the screen with Droppy.",
+          "mode": "view",
+          "keywords": [
+            "screenshot",
+            "record",
+            "ocr",
+            "text"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "manage-droplets",
+          "title": "Manage Droplets",
+          "subtitle": "Droppy",
+          "description": "Turn Droppy's droplets on or off, and find new ones in the Droplet Store.",
+          "mode": "view",
+          "keywords": [
+            "extensions",
+            "store",
+            "plugins"
+          ],
           "preferences": []
         }
       ],
@@ -127366,7 +127971,7 @@
     {
       "name": "guitar-tools",
       "title": "Guitar Tools",
-      "description": "Tune your guitar with a chromatic tuner on your Mac, using the microphone or an audio interface as input.",
+      "description": "Tune your guitar with a chromatic tuner and keep time with a metronome on your Mac, using the microphone or an audio interface as input.",
       "icon": "extension-icon.png",
       "author": "narghev",
       "contributors": [
@@ -127394,6 +127999,15 @@
           "description": "Start the chromatic tuner",
           "mode": "view",
           "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "metronome",
+          "title": "Metronome",
+          "description": "Keep time with a click or drum metronome that keeps playing after Raycast closes",
+          "mode": "view",
+          "keywords": [],
+          "icon": "metronome-icon.png",
           "preferences": []
         }
       ],
@@ -146849,6 +147463,79 @@
       ]
     },
     {
+      "name": "itsyhome",
+      "title": "Itsyhome",
+      "description": "Control Apple HomeKit and Home Assistant devices, scenes, and groups with Itsyhome Pro.",
+      "icon": "command-icon.png",
+      "author": "nickustinov",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/nickustinov/itsyhome",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/itsyhome",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "control-devices",
+          "title": "Control Devices",
+          "subtitle": "Itsyhome",
+          "description": "Search and control HomeKit and Home Assistant devices via Itsyhome",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "run-scene",
+          "title": "Run Scene",
+          "subtitle": "Itsyhome",
+          "description": "Execute a HomeKit or Home Assistant scene via Itsyhome",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-group",
+          "title": "Toggle Group",
+          "subtitle": "Itsyhome",
+          "description": "Toggle Itsyhome device groups on or off",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "host",
+          "type": "textfield",
+          "required": false,
+          "title": "Webhook Host",
+          "description": "Host of the Itsyhome local webhook server",
+          "placeholder": "127.0.0.1",
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "port",
+          "type": "textfield",
+          "required": false,
+          "title": "Webhook Port",
+          "description": "Port of the Itsyhome local webhook server",
+          "placeholder": "8423",
+          "default": "8423"
+        }
+      ]
+    },
+    {
       "name": "ivpn",
       "title": "IVPN",
       "description": "Connect and disconnect IVPN, pick a server or the fastest one, check VPN connection status and manage your IVPN account.",
@@ -157632,7 +158319,6 @@
       ],
       "categories": [
         "Data",
-        "Other",
         "Fun"
       ],
       "license": "MIT",
@@ -157688,7 +158374,102 @@
           "description": "Your Ocp-Apim-Subscription-Key for accessing LaLiga data.",
           "required": false,
           "type": "textfield",
+          "placeholder": "LaLiga API subscription key",
           "default": "c13c3a8e2f6b46da9c5c425cf61fab3e"
+        },
+        {
+          "name": "club",
+          "title": "Favorite Club",
+          "description": "The club the League Table and My Club widgets follow.",
+          "required": false,
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            },
+            {
+              "title": "Athletic Club",
+              "value": "athletic-club"
+            },
+            {
+              "title": "Atlético de Madrid",
+              "value": "atletico-de-madrid"
+            },
+            {
+              "title": "CA Osasuna",
+              "value": "c-a-osasuna"
+            },
+            {
+              "title": "Celta",
+              "value": "rc-celta"
+            },
+            {
+              "title": "Deportivo Alavés",
+              "value": "d-alaves"
+            },
+            {
+              "title": "Elche CF",
+              "value": "elche-c-f"
+            },
+            {
+              "title": "FC Barcelona",
+              "value": "fc-barcelona"
+            },
+            {
+              "title": "Getafe CF",
+              "value": "getafe-cf"
+            },
+            {
+              "title": "Levante UD",
+              "value": "levante-ud"
+            },
+            {
+              "title": "Málaga CF",
+              "value": "malaga-cf"
+            },
+            {
+              "title": "R. Racing Club",
+              "value": "r-racing-club"
+            },
+            {
+              "title": "Rayo Vallecano",
+              "value": "rayo-vallecano"
+            },
+            {
+              "title": "RC Deportivo",
+              "value": "rc-deportivo"
+            },
+            {
+              "title": "RCD Espanyol de Barcelona",
+              "value": "rcd-espanyol"
+            },
+            {
+              "title": "Real Betis",
+              "value": "real-betis"
+            },
+            {
+              "title": "Real Madrid",
+              "value": "real-madrid"
+            },
+            {
+              "title": "Real Sociedad",
+              "value": "real-sociedad"
+            },
+            {
+              "title": "Sevilla FC",
+              "value": "sevilla-fc"
+            },
+            {
+              "title": "Valencia CF",
+              "value": "valencia-cf"
+            },
+            {
+              "title": "Villarreal CF",
+              "value": "villarreal-cf"
+            }
+          ]
         }
       ]
     },
@@ -161638,12 +162419,11 @@
     {
       "name": "serie-a",
       "title": "Lega Serie A",
-      "description": "Follow Italian Serie A football: league table, fixtures, results, live commentary, clubs, Coppa Italia and European matches.",
+      "description": "Follow Italian Serie A football: league table, fixtures and results with live scores, clubs and squads, and the Coppa Italia.",
       "icon": "icon.png",
       "author": "anhthang",
       "contributors": [],
       "categories": [
-        "Other",
         "Data",
         "Fun"
       ],
@@ -161671,7 +162451,7 @@
         {
           "name": "result",
           "title": "Fixtures & Results",
-          "description": "Check match results, fixtures, and live commentary for Serie A games.",
+          "description": "Check match results, fixtures and live scores for Serie A games.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -161692,21 +162472,13 @@
           "keywords": [],
           "icon": "coppa_icon.png",
           "preferences": []
-        },
-        {
-          "name": "international",
-          "title": "International Matches",
-          "description": "Track Italian teams in international competitions.",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
         }
       ],
       "preferences": [
         {
           "name": "language",
           "title": "Language",
-          "description": "Select your preferred language for the app interface.",
+          "description": "Language of the legaseriea.it pages the extension opens.",
           "required": false,
           "type": "dropdown",
           "default": "en",
@@ -161722,12 +162494,98 @@
           ]
         },
         {
-          "name": "apikey",
-          "title": "API Key",
-          "description": "Enter API key to access detailed statistics and data.",
+          "name": "club",
+          "title": "Favorite Club",
+          "description": "The club the League Table and My Club widgets follow.",
           "required": false,
-          "type": "textfield",
-          "default": "6ec86554c866385c5e61216867c1dd3d7fc25cc6"
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            },
+            {
+              "title": "Atalanta",
+              "value": "b5846a2413804c2e8cab8b773b18370a"
+            },
+            {
+              "title": "Bologna",
+              "value": "4af71b35aab34ad5a7d06148abe66ad6"
+            },
+            {
+              "title": "Cagliari",
+              "value": "25aecd0eda3e4453aabd9a9d5e7fba0d"
+            },
+            {
+              "title": "Como",
+              "value": "367e70bf50b346209f8a0f16429850cb"
+            },
+            {
+              "title": "Fiorentina",
+              "value": "5bce12d5bd864c2297695d970f92576d"
+            },
+            {
+              "title": "Frosinone",
+              "value": "b283fcc0aeda401bb081fcd764e290db"
+            },
+            {
+              "title": "Genoa",
+              "value": "8c7aa94d22f44738951748e2ccdf319a"
+            },
+            {
+              "title": "Inter",
+              "value": "b7421caff23448c49134fa4f9095ee09"
+            },
+            {
+              "title": "Juventus",
+              "value": "0ae9210dce6f4f9b9d50aeeb19b0d371"
+            },
+            {
+              "title": "Lazio",
+              "value": "fe6490f2b16e45be9956a1cd04aaf3a2"
+            },
+            {
+              "title": "Lecce",
+              "value": "ced7bf0df3a140dfa48138311122133b"
+            },
+            {
+              "title": "Milan",
+              "value": "d0867ddf777c41789ca282b8276002b0"
+            },
+            {
+              "title": "Monza",
+              "value": "9ba470f39580450fac7654956ba574fa"
+            },
+            {
+              "title": "Napoli",
+              "value": "f791dab8f0e4449e9884dd8dbd42dbcc"
+            },
+            {
+              "title": "Parma",
+              "value": "3294993c79b14d918ccdc78da0fb90c5"
+            },
+            {
+              "title": "Roma",
+              "value": "8ddc09c1aa73448da2dff953edd95d82"
+            },
+            {
+              "title": "Sassuolo",
+              "value": "b70390ba4e3c4bc2947a37617d53e8a3"
+            },
+            {
+              "title": "Torino",
+              "value": "a55dcc2058e94976b572262fc564a74c"
+            },
+            {
+              "title": "Udinese",
+              "value": "630b1e3631db42498d1b7bc94595c5e0"
+            },
+            {
+              "title": "Venezia",
+              "value": "a28236708d214df3a2e2e04ceb7e5c54"
+            }
+          ]
         }
       ]
     },
@@ -163249,7 +164107,6 @@
       ],
       "categories": [
         "Data",
-        "Other",
         "Fun"
       ],
       "license": "MIT",
@@ -163290,7 +164147,94 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "club",
+          "title": "Favorite Club",
+          "description": "The club the League Table and My Club widgets follow.",
+          "required": false,
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            },
+            {
+              "title": "AJ Auxerre",
+              "value": "2"
+            },
+            {
+              "title": "Angers SCO",
+              "value": "37"
+            },
+            {
+              "title": "AS Monaco",
+              "value": "9"
+            },
+            {
+              "title": "ESTAC Troyes",
+              "value": "33"
+            },
+            {
+              "title": "FC Lorient",
+              "value": "7"
+            },
+            {
+              "title": "Havre Athletic Club",
+              "value": "5"
+            },
+            {
+              "title": "Le Mans FC",
+              "value": "26"
+            },
+            {
+              "title": "LOSC Lille",
+              "value": "158"
+            },
+            {
+              "title": "OGC Nice",
+              "value": "30"
+            },
+            {
+              "title": "Olympique de Marseille",
+              "value": "1"
+            },
+            {
+              "title": "Olympique Lyonnais",
+              "value": "159"
+            },
+            {
+              "title": "Paris FC",
+              "value": "90"
+            },
+            {
+              "title": "Paris Saint-Germain",
+              "value": "13"
+            },
+            {
+              "title": "RC Lens",
+              "value": "6"
+            },
+            {
+              "title": "RC Strasbourg Alsace",
+              "value": "15"
+            },
+            {
+              "title": "Stade Brestois 29",
+              "value": "44"
+            },
+            {
+              "title": "Stade Rennais FC",
+              "value": "14"
+            },
+            {
+              "title": "Toulouse FC",
+              "value": "16"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "linak-desk-controller",
@@ -196739,7 +197683,9 @@
       "description": "Log caffeine intake, estimate the caffeine left in your body, and see whether more coffee is likely to disturb your sleep.",
       "icon": "extension-icon.png",
       "author": "atsushi_kawamura",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Productivity"
       ],
@@ -196768,6 +197714,38 @@
           "name": "todays-caffeine",
           "title": "Today's Caffeine",
           "description": "View intake history and current residual caffeine levels",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "caffeine-timeline",
+          "title": "Caffeine Timeline",
+          "description": "See a 24-hour caffeine curve and an estimated last-cup cutoff",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "what-if",
+          "title": "What If",
+          "description": "Preview how adding a drink could change estimated caffeine at bedtime",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-log",
+          "title": "Quick Log Caffeine",
+          "description": "Log a preset or favorite drink with one action",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "caffeine-history",
+          "title": "Caffeine History",
+          "description": "View daily, weekly, and monthly caffeine charts and transfer intake history",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -243948,7 +244926,8 @@
         "xmok",
         "luiscarlospando",
         "janrokita",
-        "lemikeone"
+        "lemikeone",
+        "twio142"
       ],
       "categories": [],
       "license": "MIT",
@@ -254207,6 +255186,112 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "recordist",
+      "title": "Recordist",
+      "description": "Search Recordist meetings, start and stop recordings, and add markers with the Recordist desktop app running.",
+      "icon": "extension-icon.png",
+      "author": "recordist",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/recordist/recordist",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/recordist",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-meetings",
+          "title": "Search Meetings",
+          "subtitle": "Recordist",
+          "description": "Find a meeting by what was said, and read its summary, decisions and action items.",
+          "mode": "view",
+          "keywords": [
+            "notes",
+            "transcript",
+            "action items",
+            "decisions"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "start-recording",
+          "title": "Start Recording",
+          "subtitle": "Recordist",
+          "description": "Start a recording, or bring up Recordist's card to ask first, as you set it in Recordist.",
+          "mode": "no-view",
+          "keywords": [
+            "record",
+            "meeting"
+          ],
+          "preferences": [
+            {
+              "name": "alwaysAsk",
+              "title": "Asking First",
+              "label": "Always show Recordist's card before recording",
+              "description": "Recordist asks with its own card, and nothing records until you answer it there. Without this, the command starts at once when Recordist allows other programs to start recordings.",
+              "type": "checkbox",
+              "default": false,
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "stop-recording",
+          "title": "Stop Recording",
+          "subtitle": "Recordist",
+          "description": "Stop the recording, and let Recordist write it up.",
+          "mode": "no-view",
+          "keywords": [
+            "end",
+            "finish"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "add-marker",
+          "title": "Add Marker",
+          "subtitle": "Recordist",
+          "description": "Mark this moment in the recording, with an optional label.",
+          "mode": "no-view",
+          "keywords": [
+            "bookmark",
+            "flag",
+            "highlight"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "open-recordist",
+          "title": "Open Recordist",
+          "subtitle": "Recordist",
+          "description": "Bring Recordist to the front, or open its download page if it is not installed.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "title": "Token",
+          "description": "Leave empty to use the token Recordist keeps for your own tools. Or paste a token from Recordist: Settings, Integrations, New token for another program.",
+          "placeholder": "Recordist's own token",
+          "type": "password",
+          "required": false
+        }
+      ]
     },
     {
       "name": "rectangle",
@@ -293459,6 +294544,68 @@
       ]
     },
     {
+      "name": "subspace",
+      "title": "Subspace",
+      "description": "Search your hosts, connect over VNC or RDP, wake hosts and manage sessions in the Subspace app (version 0.1.2 or later).",
+      "icon": "icon.png",
+      "author": "tarikkavaz",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/tarikkavaz/subspace",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/subspace",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-hosts",
+          "title": "Search Hosts",
+          "subtitle": "Subspace",
+          "description": "Search your saved Subspace hosts and connect, connect view only, wake or edit them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-connect",
+          "title": "Quick Connect",
+          "subtitle": "Subspace",
+          "description": "Connect to an address that is not saved in Subspace, for example vnc://mac.local or rdp://server:3389.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-host",
+          "title": "Add Host",
+          "subtitle": "Subspace",
+          "description": "Fill in a new host and finish it in Subspace's host editor.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sessions-menu-bar",
+          "title": "Sessions in Menu Bar",
+          "subtitle": "Subspace",
+          "description": "Show open Subspace sessions in the menu bar, with focus and disconnect a click away.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "substack",
       "title": "Substack",
       "description": "Search Substack posts and profiles, create and edit newsletter drafts from Markdown, and manage multiple Substack accounts.",
@@ -295148,14 +296295,15 @@
     },
     {
       "name": "superwhisper",
-      "title": "Superwhisper - Offline Voice to Text",
-      "description": "Start superwhisper voice-to-text recordings, switch modes, search transcription history and copy or paste your last transcript on Mac.",
+      "title": "Superwhisper",
+      "description": "Start Superwhisper voice-to-text recordings, switch modes, search transcription history and meetings, and copy or paste your last transcript on Mac.",
       "icon": "superwhisper-light-icon.png",
       "author": "nchudleigh",
       "contributors": [
         "stelo",
         "nagauta",
-        "Aayush9029"
+        "Aayush9029",
+        "aic"
       ],
       "categories": [
         "Productivity"
@@ -295187,6 +296335,16 @@
           "title": "Search History",
           "subtitle": "superwhisper",
           "description": "Search through your recording history",
+          "mode": "view",
+          "keywords": [],
+          "icon": "superwhisper-light-icon.png",
+          "preferences": []
+        },
+        {
+          "name": "search-meetings",
+          "title": "Search Meetings",
+          "subtitle": "superwhisper",
+          "description": "Search your meetings and read their summaries, notes and transcripts",
           "mode": "view",
           "keywords": [],
           "icon": "superwhisper-light-icon.png",
@@ -295288,6 +296446,13 @@
           "type": "directory",
           "required": false,
           "default": "~/Documents/superwhisper/recordings"
+        },
+        {
+          "name": "cliPath",
+          "title": "Superwhisper CLI",
+          "description": "Path to the superwhisper command-line tool, used to read meetings. Leave empty to find it automatically.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -326184,6 +327349,254 @@
       ]
     },
     {
+      "name": "unroll-prayer-times",
+      "title": "Unroll Prayer Times",
+      "description": "See Islamic prayer times with a live countdown widget in Root Search, the next prayer in the menu bar, a monthly timetable and the Qibla direction.",
+      "icon": "extension-icon.png",
+      "author": "Unroll",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/Unroll/unroll-prayer-times",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/unroll-prayer-times",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "prayer-times",
+          "title": "Show Prayer Times",
+          "description": "Today's and tomorrow's prayer times, with how long until the next one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "next-prayer",
+          "title": "Next Prayer",
+          "description": "Tells you which prayer is next and how long until it starts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Show Next Prayer in Menu Bar",
+          "description": "Keeps the next prayer and a countdown to it in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "menuBarStyle",
+              "title": "Menu Bar Shows",
+              "description": "What sits beside the icon in the menu bar.",
+              "type": "dropdown",
+              "required": false,
+              "default": "countdown",
+              "data": [
+                {
+                  "title": "Prayer and Countdown (Asr 1h 12m)",
+                  "value": "countdown"
+                },
+                {
+                  "title": "Prayer and Time (Asr 14:32)",
+                  "value": "time"
+                },
+                {
+                  "title": "Countdown Only (1h 12m)",
+                  "value": "short"
+                },
+                {
+                  "title": "Icon Only",
+                  "value": "icon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "monthly-timetable",
+          "title": "Show Monthly Timetable",
+          "description": "Every prayer time for the month, day by day, ready to copy.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "qibla",
+          "title": "Find Qibla",
+          "description": "The direction of the Kaaba in Makkah from where you are, as a compass bearing.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "city",
+          "title": "City",
+          "description": "Where to show prayer times for. Leave it empty to use your approximate location from your internet connection.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Copenhagen, Denmark"
+        },
+        {
+          "name": "method",
+          "title": "Calculation Method",
+          "description": "How Fajr and Isha are worked out. Automatic uses your country's own method, or the Muslim World League where there is none.",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Automatic (Your Country's Own)",
+              "value": "auto"
+            },
+            {
+              "title": "Muslim World League",
+              "value": "3"
+            },
+            {
+              "title": "Diyanet İşleri Başkanlığı, Turkey",
+              "value": "13"
+            },
+            {
+              "title": "Islamic Society of North America",
+              "value": "2"
+            },
+            {
+              "title": "Umm Al-Qura University, Makkah",
+              "value": "4"
+            },
+            {
+              "title": "Egyptian General Authority of Survey",
+              "value": "5"
+            },
+            {
+              "title": "University of Islamic Sciences, Karachi",
+              "value": "1"
+            },
+            {
+              "title": "Moonsighting Committee Worldwide",
+              "value": "15"
+            },
+            {
+              "title": "Union des Organisations Islamiques de France",
+              "value": "12"
+            },
+            {
+              "title": "Gulf Region",
+              "value": "8"
+            },
+            {
+              "title": "Kuwait",
+              "value": "9"
+            },
+            {
+              "title": "Qatar",
+              "value": "10"
+            },
+            {
+              "title": "Dubai",
+              "value": "16"
+            },
+            {
+              "title": "Majlis Ugama Islam Singapura",
+              "value": "11"
+            },
+            {
+              "title": "JAKIM, Malaysia",
+              "value": "17"
+            },
+            {
+              "title": "Kementerian Agama Republik Indonesia",
+              "value": "20"
+            },
+            {
+              "title": "Spiritual Administration of Muslims of Russia",
+              "value": "14"
+            },
+            {
+              "title": "Tunisia",
+              "value": "18"
+            },
+            {
+              "title": "Algeria",
+              "value": "19"
+            },
+            {
+              "title": "Morocco",
+              "value": "21"
+            },
+            {
+              "title": "Comunidade Islâmica de Lisboa",
+              "value": "22"
+            },
+            {
+              "title": "Ministry of Awqaf, Jordan",
+              "value": "23"
+            },
+            {
+              "title": "Institute of Geophysics, University of Tehran",
+              "value": "7"
+            },
+            {
+              "title": "Jafari, Shia Ithna-Ashari",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "name": "school",
+          "title": "Asr",
+          "description": "Hanafi Asr starts when a shadow is twice its object's length, the standard Asr when it is the same length.",
+          "type": "dropdown",
+          "required": false,
+          "default": "0",
+          "data": [
+            {
+              "title": "Standard (Shafi'i, Maliki, Hanbali)",
+              "value": "0"
+            },
+            {
+              "title": "Hanafi",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "name": "timeFormat",
+          "title": "Time Format",
+          "description": "How times are written.",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Like My System",
+              "value": "auto"
+            },
+            {
+              "title": "24-Hour (14:32)",
+              "value": "24"
+            },
+            {
+              "title": "12-Hour (2:32 PM)",
+              "value": "12"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "unsplash",
       "title": "Unsplash",
       "description": "Search Unsplash photos and collections, download or copy images, view liked photos and set an Unsplash image or a random one as your wallpaper.",
@@ -335092,11 +336505,12 @@
     {
       "name": "wakatime",
       "title": "Wakatime",
-      "description": "View your WakaTime coding stats, top languages and projects over different time ranges, your leaderboard rank, and today's time in the menu bar.",
+      "description": "Track coding time with WakaTime widgets and charts, ask Raycast AI about your activity, and check your leaderboard rank.",
       "icon": "icon.png",
       "author": "iammola",
       "contributors": [
-        "olafvanmidden"
+        "olafvanmidden",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -335104,7 +336518,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/iammola/wakatime",
       "source": {
@@ -335121,6 +336536,20 @@
           "description": "Show your WakaTime Summary",
           "mode": "view",
           "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "coding-insights",
+          "title": "Show Coding Insights",
+          "subtitle": "WakaTime",
+          "description": "Chart your daily coding time and explore languages, projects, editors, categories, and operating systems.",
+          "mode": "view",
+          "keywords": [
+            "charts",
+            "graphs",
+            "stats",
+            "activity"
+          ],
           "preferences": []
         },
         {
@@ -335145,7 +336574,7 @@
           "name": "today-summary",
           "title": "Show Today Summary",
           "subtitle": "WakaTime",
-          "description": "Show Today's Summary in the Menu Bar",
+          "description": "Show today's coding time in the macOS menu bar.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -335154,11 +336583,11 @@
       "preferences": [
         {
           "name": "apiKey",
-          "required": true,
-          "title": "WakaTime API Key",
+          "required": false,
+          "title": "Personal Token or API Key",
           "type": "password",
-          "description": "Use your WakaTime API key to use your account",
-          "placeholder": "Enter your API key from https://wakatime.com/settings"
+          "description": "Leave blank to sign in with WakaTime. A personal token overrides sign-in. For a custom server, enter its API key.",
+          "placeholder": "Optional personal token or server key"
         },
         {
           "name": "apiBaseUrl",
@@ -335166,7 +336595,7 @@
           "type": "textfield",
           "required": false,
           "title": "WakaTime API Base URL",
-          "default": "https://wakatime.com/api/v1"
+          "default": "https://api.wakatime.com/api/v1"
         }
       ]
     },
@@ -346604,6 +348033,160 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "yab-control",
+      "title": "Yab Control",
+      "description": "Manage tabs, spaces and settings in the Yab browser, run agent tasks, and follow sessions and routines; requires the Yab app and its CLI.",
+      "icon": "extension-icon.png",
+      "author": "eduardo_javier_garcia_lopez",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/eduardo_javier_garcia_lopez/yab-control",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/yab-control",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-tabs",
+          "title": "Search Tabs",
+          "subtitle": "Yab",
+          "description": "Search the tabs open in Yab, then switch to, pin, rename, move or close them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "spaces",
+          "title": "Switch Space",
+          "subtitle": "Yab",
+          "description": "List Yab's spaces and switch to, rename or create one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-url",
+          "title": "Open URL",
+          "subtitle": "Yab",
+          "description": "Open a web address in your Yab window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "openAs",
+              "title": "Open As",
+              "description": "A tab opens in the current window once the page has loaded. A link is handed to Yab as if clicked in another app, so it follows Yab's own link settings and may open a Small Window.",
+              "type": "dropdown",
+              "required": false,
+              "default": "tab",
+              "data": [
+                {
+                  "title": "Tab in the Current Window",
+                  "value": "tab"
+                },
+                {
+                  "title": "Link from Another App",
+                  "value": "link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "settings",
+          "title": "Browser Settings",
+          "subtitle": "Yab",
+          "description": "Browse Yab's settings and change them without opening its Settings window.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "run-task",
+          "title": "Run Agent Task",
+          "subtitle": "Yab",
+          "description": "Hand a task to Yab's agent and follow its progress and answer.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sessions",
+          "title": "Agent Sessions",
+          "subtitle": "Yab",
+          "description": "Monitor running and recent agent tasks, read their output, then reply, steer, queue or stop them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "routines",
+          "title": "Agent Routines",
+          "subtitle": "Yab",
+          "description": "List, create, run and remove the tasks Yab's agent runs on a schedule.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "skills",
+          "title": "Agent Skills",
+          "subtitle": "Yab",
+          "description": "Browse the site and system skills Yab's agent follows.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "memory",
+          "title": "Search Agent Memory",
+          "subtitle": "Yab",
+          "description": "Search and read what Yab's agent remembers.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "status-menu-bar",
+          "title": "Agent Status",
+          "subtitle": "Yab",
+          "description": "Show in the menu bar whether Yab is running, how many tasks are working, and which ones need you.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "yabPath",
+          "title": "Yab Command Path",
+          "description": "Full path to the yab command. Leave empty to find it automatically in ~/.local/bin or inside /Applications/yab.app.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "~/.local/bin/yab"
+        },
+        {
+          "name": "showFavicons",
+          "title": "Tab Icons",
+          "label": "Show website icons",
+          "description": "Load each tab's website icon. This sends the site's hostname to a favicon service. Turn it off to keep hostnames on this Mac.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
     },
     {
       "name": "yabai",
