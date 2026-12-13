@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T09:25:10.410Z",
+  "generatedAt": "2026-12-13T07:32:07.417Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "49dc935c5bbdbf41ee981b5fafdf6edcfb763715"
+    "commit": "39363c18ea77f7bb8e5da866e6ec5289aadfc6e4"
   },
-  "count": 3810,
+  "count": 3813,
   "extensions": [
     {
       "name": "0x0",
@@ -14728,10 +14728,12 @@
     {
       "name": "apple-photos",
       "title": "Apple Photos",
-      "description": "Browse your recent Apple Photos in a grid, copy them, and paste the latest photo into any app on your Mac.",
+      "description": "Search your Apple Photos library the way the Photos app does, then copy or paste any photo or video into the app you're in.",
       "icon": "command-icon.png",
       "author": "wesbaker",
-      "contributors": [],
+      "contributors": [
+        "Undolog"
+      ],
       "categories": [
         "Media",
         "Productivity"
@@ -14750,9 +14752,9 @@
       "commands": [
         {
           "name": "search-photos",
-          "title": "Search Recent Photos",
+          "title": "Search Photos",
           "subtitle": "Apple Photos",
-          "description": "Browse your most recent photos in a grid",
+          "description": "Search your library as in the Photos app, or browse your latest photos and videos",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -14761,7 +14763,7 @@
           "name": "paste-photo",
           "title": "Paste Recent Photo",
           "subtitle": "Apple Photos",
-          "description": "Paste the most recent photo into the frontmost app",
+          "description": "Paste your latest photo into the frontmost app",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -14770,12 +14772,29 @@
       "preferences": [
         {
           "name": "photoCount",
-          "title": "Number of Photos",
-          "description": "How many recent photos to show in the grid",
-          "type": "textfield",
+          "title": "Recent Items",
+          "description": "How many of your latest items to show before you search",
+          "type": "dropdown",
           "required": false,
           "default": "24",
-          "placeholder": "24"
+          "data": [
+            {
+              "title": "12",
+              "value": "12"
+            },
+            {
+              "title": "24",
+              "value": "24"
+            },
+            {
+              "title": "48",
+              "value": "48"
+            },
+            {
+              "title": "96",
+              "value": "96"
+            }
+          ]
         }
       ]
     },
@@ -17547,7 +17566,9 @@
       "description": "Continue AI coding agent sessions through self-hosted Argo bridges or Herdr terminals: view output, send tasks and answer prompts.",
       "icon": "icon.png",
       "author": "fernando_jacob",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Developer Tools",
         "Productivity"
@@ -23456,6 +23477,39 @@
           "name": "search-bash-commands",
           "title": "Search Bash Commands",
           "description": "Quick access to bash commands. Search, filter by category, and copy.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "bastion",
+      "title": "Bastion",
+      "description": "View your focus session and daily limits, and start saved session presets, with the Bastion website blocker for macOS installed.",
+      "icon": "icon.png",
+      "author": "paulo_vinicius",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/paulo_vinicius/bastion",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bastion",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "start-preset",
+          "title": "Start Preset",
+          "description": "Start one of your Bastion session presets.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -31773,12 +31827,17 @@
       "description": "Search BoardGameGeek for board games and view details like player count, average play time and description.",
       "icon": "extension-icon.png",
       "author": "graham_hall",
-      "contributors": [],
+      "contributors": [
+        "radouane-tamouss"
+      ],
       "categories": [
         "Fun"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/graham_hall/board-game-geek",
       "source": {
         "type": "github-monorepo",
@@ -37059,7 +37118,7 @@
     {
       "name": "buzz",
       "title": "Buzz",
-      "description": "Browse Buzz channels, search messages, send messages and DMs, and set your status in the Buzz workspace.",
+      "description": "Browse Buzz channels, unread messages and mentions, search messages, send messages and DMs, set your status, and add widgets for your Buzz workspace.",
       "icon": "extension-icon.png",
       "author": "caasols",
       "contributors": [],
@@ -37078,6 +37137,24 @@
         "ref": "main"
       },
       "commands": [
+        {
+          "name": "browse-unread-messages",
+          "title": "Browse Unread Messages",
+          "subtitle": "Buzz",
+          "description": "See which Buzz channels and conversations have unread messages",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-mentions",
+          "title": "Search Mentions",
+          "subtitle": "Buzz",
+          "description": "Find a message you were tagged in by who sent it, where it was, or what it said",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
         {
           "name": "search-channels",
           "title": "Search Channels",
@@ -59700,7 +59777,7 @@
     {
       "name": "corsair",
       "title": "Corsair",
-      "description": "Search Gmail, Slack, GitHub, Notion and 850+ more apps in plain words, and manage to-dos, routines, memories and files (Corsair account required).",
+      "description": "Search Gmail, Slack, GitHub, Notion and 1,000+ more apps in plain words, connect new ones, and add Corsair to your AI tools (Corsair account required).",
       "icon": "extension-icon.png",
       "author": "pranayhaldiya",
       "contributors": [],
@@ -59738,31 +59815,6 @@
           "preferences": []
         },
         {
-          "name": "my-items",
-          "title": "My Items",
-          "description": "See your open Corsair to-dos, what needs you, and the records each one links.",
-          "mode": "view",
-          "keywords": [
-            "to-do",
-            "todo",
-            "tasks"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "add-item",
-          "title": "Add Item",
-          "description": "Add a to-do to your Corsair items from anywhere, in one line.",
-          "mode": "no-view",
-          "keywords": [
-            "to-do",
-            "todo",
-            "task",
-            "remind"
-          ],
-          "preferences": []
-        },
-        {
           "name": "apps",
           "title": "Manage Apps",
           "description": "See your connected apps and accounts, connect new apps, and check your Corsair credits.",
@@ -59772,30 +59824,6 @@
             "connect",
             "accounts",
             "credits"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "routines",
-          "title": "Search Routines",
-          "description": "See your routines and their recent runs, and pause, resume or remove them.",
-          "mode": "view",
-          "keywords": [
-            "automations",
-            "workflows",
-            "triggers"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "create-routine",
-          "title": "Create Routine",
-          "description": "Describe an automation in plain words, and Corsair builds it across your apps.",
-          "mode": "view",
-          "keywords": [
-            "automation",
-            "workflow",
-            "when"
           ],
           "preferences": []
         },
@@ -59832,15 +59860,6 @@
             "attach",
             "finder"
           ],
-          "preferences": []
-        },
-        {
-          "name": "menu-bar",
-          "title": "Items Needing You",
-          "subtitle": "Corsair",
-          "description": "Show how many Corsair items need you in the menu bar, with quick links to each.",
-          "mode": "menu-bar",
-          "keywords": [],
           "preferences": []
         },
         {
@@ -66193,7 +66212,7 @@
     {
       "name": "daily-karte",
       "title": "Daily Karte",
-      "description": "Record activities and review daily timelines and weekly calendars in Daily Karte. Requires a Google account.",
+      "description": "Record activities in Daily Karte, see today's totals in Root Search, and review your timeline and weekly calendar (Google account required).",
       "icon": "icon.png",
       "author": "ViGeng",
       "contributors": [],
@@ -115637,7 +115656,8 @@
       "icon": "icon.png",
       "author": "ViGeng",
       "contributors": [
-        "kero13"
+        "kero13",
+        "radouane-tamouss"
       ],
       "categories": [
         "Developer Tools",
@@ -155804,7 +155824,8 @@
         "0xdhrv",
         "just_me",
         "ryan_el_ghoul",
-        "Stheno"
+        "Stheno",
+        "ridemountainpig"
       ],
       "categories": [],
       "license": "MIT",
@@ -157345,7 +157366,7 @@
     {
       "name": "kommand",
       "title": "Kommand",
-      "description": "Show keyboard shortcuts for the frontmost app from your Kommand library, and search all saved shortcuts by app or category.",
+      "description": "Find keyboard shortcuts by app or category and open Kommand to add a shortcut for the current app or a global shortcut.",
       "icon": "extension-icon.png",
       "author": "umit_gul",
       "contributors": [],
@@ -157368,7 +157389,7 @@
         {
           "name": "show-shortcuts",
           "title": "Show Current App Shortcuts",
-          "description": "Show keyboard shortcuts for the current application",
+          "description": "Show saved shortcuts for the current app, with favorites first",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -157376,8 +157397,24 @@
         {
           "name": "search-shortcuts",
           "title": "Search All Shortcuts",
-          "description": "Search your library by shortcut, app, or category. Filter to global only.",
+          "description": "Search by shortcut, app, or category and filter for global shortcuts",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-shortcut",
+          "title": "Add Shortcut for Current App",
+          "description": "Open the shortcut editor in Kommand with the current app selected",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-global-shortcut",
+          "title": "Add Global Shortcut",
+          "description": "Open the global shortcut editor in Kommand",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -198734,6 +198771,117 @@
       "preferences": []
     },
     {
+      "name": "noteboxd-raycast",
+      "title": "Noteboxd",
+      "description": "Search Noteboxd fragrances, save to your cabinet, wishlist and collections, and log what you wear with a Noteboxd account.",
+      "icon": "command-icon.png",
+      "author": "noteboxd",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/noteboxd/noteboxd-raycast",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/noteboxd-raycast",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-fragrances",
+          "title": "Search Fragrances",
+          "subtitle": "Noteboxd",
+          "description": "Search the Noteboxd fragrance encyclopedia and save to Cabinet or Wishlist.",
+          "mode": "view",
+          "keywords": [
+            "perfume",
+            "fragrance",
+            "cologne",
+            "scent",
+            "fragrances",
+            "notes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "log-wearing",
+          "title": "Log Wearing Today",
+          "subtitle": "Noteboxd",
+          "description": "Quickly log today's fragrance from your Cabinet or catalog search.",
+          "mode": "view",
+          "keywords": [
+            "perfume",
+            "fragrance",
+            "cologne",
+            "scent"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "my-cabinet",
+          "title": "My Cabinet & Wishlist",
+          "subtitle": "Noteboxd",
+          "description": "Browse your Current, Tried, Finished, and Wishlist fragrances.",
+          "mode": "view",
+          "keywords": [
+            "perfume",
+            "fragrance",
+            "cologne",
+            "scent",
+            "cabinet",
+            "wishlist",
+            "notes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-save",
+          "title": "Quick Save Fragrance",
+          "subtitle": "Noteboxd",
+          "description": "Save a fragrance directly to Cabinet, Wishlist, or Collections.",
+          "mode": "view",
+          "keywords": [
+            "perfume",
+            "fragrance",
+            "cologne",
+            "scent"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar-wearing",
+          "title": "Wearing Today",
+          "subtitle": "Noteboxd",
+          "description": "View and log your Scent of the Day from the macOS menu bar.",
+          "mode": "menu-bar",
+          "keywords": [
+            "perfume",
+            "fragrance",
+            "cologne",
+            "scent"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": false,
+          "title": "Personal API Key (Optional)",
+          "description": "Optional nb_live_ personal API key fallback; leave blank to sign in via Noteboxd OAuth 2.1.",
+          "placeholder": "nb_live_..."
+        }
+      ]
+    },
+    {
       "name": "noteman",
       "title": "Noteman",
       "description": "Take local Markdown notes: quick capture into daily notes, create new notes and browse, search and edit your notes folder.",
@@ -237207,7 +237355,9 @@
           "keywords": [
             "ambiente",
             "clima",
-            "climate"
+            "climate",
+            "sustentabilidade",
+            "ecosfera"
           ],
           "preferences": []
         },
@@ -237226,20 +237376,6 @@
           "preferences": []
         },
         {
-          "name": "section-ecosfera",
-          "title": "Browse Ecosfera",
-          "subtitle": "Público",
-          "description": "Browse the latest Ecosfera articles from Público",
-          "mode": "view",
-          "keywords": [
-            "ecosfera",
-            "climate",
-            "clima",
-            "sustentabilidade"
-          ],
-          "preferences": []
-        },
-        {
           "name": "section-parlamento",
           "title": "Browse Parliament",
           "subtitle": "Público",
@@ -237252,12 +237388,13 @@
           "preferences": []
         },
         {
-          "name": "section-gente",
+          "name": "section-pessoas",
           "title": "Browse People",
           "subtitle": "Público",
           "description": "Browse the latest People articles from Público",
           "mode": "view",
           "keywords": [
+            "pessoas",
             "gente",
             "celebridades"
           ],
@@ -237434,10 +237571,10 @@
         {
           "name": "maxArticles",
           "title": "Max Articles",
-          "description": "Maximum number of articles to display in the list",
+          "description": "Maximum articles to display. Browse Latest News always shows 10, which is all the API returns for that feed.",
           "type": "dropdown",
           "required": false,
-          "default": "25",
+          "default": "10",
           "data": [
             {
               "title": "10",
@@ -298632,7 +298769,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/xmorse/synonyms",
       "source": {
         "type": "github-monorepo",
@@ -298749,7 +298888,7 @@
           "label": "Model for Anthropic",
           "name": "anthropicModel",
           "type": "textfield",
-          "default": "claude-3-haiku-20240307",
+          "default": "claude-haiku-4-5-20251001",
           "required": false,
           "description": "Model name for Anthropic"
         },
@@ -325977,6 +326116,24 @@
           "default": "2000000"
         },
         {
+          "name": "quotaWaitHours",
+          "type": "textfield",
+          "required": false,
+          "title": "Quota Wait",
+          "description": "Hours a goal or autonomous run may wait for the provider's usage limit to reset before giving up (passed as --background-wait-ms). Unharnessed waits 10 minutes by default. 0 keeps that default.",
+          "placeholder": "5",
+          "default": "5"
+        },
+        {
+          "name": "autoContinue",
+          "type": "checkbox",
+          "required": false,
+          "title": "Auto-Continue",
+          "label": "Continue goals that stopped on an error",
+          "description": "With Runs in Menu Bar enabled, a goal that ended in error or was lost in the last day is continued in the background, at most twice in a row, after the wait the provider asked for. Blocked and budget-limited goals always wait for you.",
+          "default": false
+        },
+        {
           "name": "defaultThinking",
           "type": "dropdown",
           "required": false,
@@ -334096,6 +334253,195 @@
       ]
     },
     {
+      "name": "vitals",
+      "title": "Vitals",
+      "description": "See what is using your Mac, app by app: top apps, ports, coding agents, AI plan limits and battery, from Vitals, a paid Mac app with a 3-day free trial.",
+      "icon": "icon.png",
+      "author": "attacomsian",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/attacomsian/vitals",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/vitals",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "top-apps",
+          "title": "Top Apps",
+          "subtitle": "Vitals",
+          "description": "The apps using the most CPU, memory, energy, disk or network, with every helper process counted in. Quit, suspend or show one in Vitals.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-my-mac",
+          "title": "Check My Mac",
+          "subtitle": "Vitals",
+          "description": "CPU, memory, GPU, disk, network, battery and heat at a glance, and anything Vitals has noticed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ports",
+          "title": "Ports",
+          "subtitle": "Vitals",
+          "description": "What is listening on each port, which project it belongs to, and whether other devices can reach it. Open or stop it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dev-servers",
+          "title": "Dev Servers",
+          "subtitle": "Vitals",
+          "description": "Project folders with something running, their ports and memory, and the dev servers nobody is using.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "coding-agents",
+          "title": "Coding Agents",
+          "subtitle": "Vitals",
+          "description": "Claude Code, Codex, Gemini and the other coding agents running now: their project, whether they are working or waiting for you, and what they started.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ai-limits",
+          "title": "AI Plan Limits",
+          "subtitle": "Vitals",
+          "description": "What is left of your Claude, Codex, Copilot, Cursor and other AI plans, and when each limit resets.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ai-limits-menu-bar",
+          "title": "AI Plan Limits in Menu Bar",
+          "subtitle": "Vitals",
+          "description": "The AI plan limit furthest gone, in the menu bar, with every plan a click away.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "network",
+          "title": "Network Addresses",
+          "subtitle": "Vitals",
+          "description": "Your Mac's IP, IPv6 and MAC addresses, router and DNS, to copy. The public IP address on request.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-ip-address",
+          "title": "Copy IP Address",
+          "subtitle": "Vitals",
+          "description": "Copies your Mac's IP address on the network it is connected to.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "battery",
+          "title": "Battery",
+          "subtitle": "Vitals",
+          "description": "The charge, how long it lasts, the battery's health, and the apps drawing the most power.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "homebrew-updates",
+          "title": "Homebrew Updates",
+          "subtitle": "Vitals",
+          "description": "The Homebrew packages with an update waiting, and what a cleanup would free.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mute-alerts",
+          "title": "Mute Vitals Alerts",
+          "subtitle": "Vitals",
+          "description": "Keeps Vitals' alerts out of the notch and Notification Center for an hour, or the minutes you give.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "unmute-alerts",
+          "title": "Unmute Vitals Alerts",
+          "subtitle": "Vitals",
+          "description": "Ends a mute of Vitals' alerts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "fans-full-speed",
+          "title": "Run Fans at Full Speed",
+          "subtitle": "Vitals",
+          "description": "Runs the fans at full speed for 15 minutes, or the minutes you give, before a build or a render. Needs Full System Metrics in Vitals.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "fans-automatic",
+          "title": "Set Fans to Automatic",
+          "subtitle": "Vitals",
+          "description": "Gives the fans back to the Mac.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-vitals",
+          "title": "Open Vitals",
+          "subtitle": "Vitals",
+          "description": "Opens the Vitals window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-dropdown",
+          "title": "Show or Hide Vitals Dropdown",
+          "subtitle": "Vitals",
+          "description": "Shows or hides Vitals' dropdown from the menu bar.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "vitalsPath",
+          "title": "vitals Command",
+          "description": "Where the vitals command is. Leave empty to use the one Vitals installs.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "~/Library/Application Support/Vitals/vitals"
+        }
+      ]
+    },
+    {
       "name": "vitra",
       "title": "Vitra",
       "description": "See today's Oura ring readiness, sleep and recovery scores, HRV and resting heart rate from the Vitra desktop app's local snapshot.",
@@ -336641,6 +336987,14 @@
         }
       ],
       "preferences": [
+        {
+          "name": "showImsak",
+          "description": "Include Imsak in prayer lists and current/next prayer calculations.",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "label": "Show Imsak"
+        },
         {
           "name": "showIcon",
           "description": "Show the mosque icon in the menu bar.",
@@ -342102,6 +342456,15 @@
               "value": "10080"
             }
           ]
+        },
+        {
+          "name": "elevateUpgradeAll",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Upgrade All",
+          "label": "Run Upgrade All as Administrator",
+          "description": "Request UAC elevation once for the entire Upgrade All batch instead of prompting per package. Note: upgrading per-user packages as Administrator may affect per-user install scopes."
         }
       ]
     },
