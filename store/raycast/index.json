@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T07:32:07.417Z",
+  "generatedAt": "2026-12-14T07:43:51.688Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "39363c18ea77f7bb8e5da866e6ec5289aadfc6e4"
+    "commit": "9bc9aa4a19c86fd79e26816a68b64d44e5b2da9c"
   },
-  "count": 3813,
+  "count": 3820,
   "extensions": [
     {
       "name": "0x0",
@@ -9557,6 +9557,74 @@
       "preferences": []
     },
     {
+      "name": "android-apk-installer",
+      "title": "Android APK Installer",
+      "description": "Install APK files selected in Finder on Android phones, tablets and TVs with ADB, over Wi-Fi or USB.",
+      "icon": "extension-icon.png",
+      "author": "dimik",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dimik/android-apk-installer",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/android-apk-installer",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "install-apk",
+          "title": "Install APK",
+          "description": "Install the APK files selected in Finder on your default Android device, or choose files if none are selected.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "android-devices",
+          "title": "Android Devices",
+          "description": "Set up ADB, find Android devices over Wi-Fi or USB, and choose the device that APKs are installed on.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "android-devices.png",
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "adbPath",
+          "title": "ADB Path",
+          "description": "Leave empty to find ADB automatically (Homebrew or Android Studio). Set it only if ADB lives somewhere else.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "allowDowngrade",
+          "title": "Installing",
+          "label": "Allow downgrades",
+          "description": "Let an older version replace a newer one that is already installed (adb install -d).",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "grantPermissions",
+          "label": "Grant all runtime permissions",
+          "description": "Grant every permission the app asks for at install time (adb install -g).",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "android-screen-capture",
       "title": "Android Screen Capture",
       "description": "Take screenshots and screen recordings of an Android device over ADB and copy them to your Mac clipboard.",
@@ -14773,7 +14841,7 @@
         {
           "name": "photoCount",
           "title": "Recent Items",
-          "description": "How many of your latest items to show before you search",
+          "description": "How many items to show at a time, before you search and as you scroll",
           "type": "dropdown",
           "required": false,
           "default": "24",
@@ -14793,6 +14861,24 @@
             {
               "title": "96",
               "value": "96"
+            }
+          ]
+        },
+        {
+          "name": "layout",
+          "title": "Layout",
+          "description": "Thumbnails in a grid, or a list with each item's details beside it",
+          "type": "dropdown",
+          "required": false,
+          "default": "grid",
+          "data": [
+            {
+              "title": "Grid",
+              "value": "grid"
+            },
+            {
+              "title": "List",
+              "value": "list"
             }
           ]
         }
@@ -17191,7 +17277,9 @@
       "description": "Control Ardia tabs, profiles, groups, history, bookmarks and downloads with AI tools; requires Ardia and its CLI installed.",
       "icon": "extension-icon.png",
       "author": "nikow",
-      "contributors": [],
+      "contributors": [
+        "dargan_crowley-long"
+      ],
       "categories": [
         "Web",
         "Productivity"
@@ -17324,6 +17412,33 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "open-in-ardia",
+          "title": "Open URL",
+          "subtitle": "Ardia",
+          "description": "Open a URL or a web search in a new Ardia tab. Uses the URL on the clipboard when nothing is typed.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-tab",
+          "title": "New Tab",
+          "subtitle": "Ardia",
+          "description": "Open a new tab in Ardia.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-incognito-window",
+          "title": "New Incognito Window",
+          "subtitle": "Ardia",
+          "description": "Open a new incognito window in Ardia.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -17334,6 +17449,36 @@
           "type": "textfield",
           "required": false,
           "placeholder": "/Users/you/.local/bin/ardia"
+        },
+        {
+          "name": "searchEngine",
+          "title": "Search Engine",
+          "description": "Used by Open URL when the text is not a URL.",
+          "type": "dropdown",
+          "required": false,
+          "default": "google",
+          "data": [
+            {
+              "title": "Google",
+              "value": "google"
+            },
+            {
+              "title": "DuckDuckGo",
+              "value": "duckduckgo"
+            },
+            {
+              "title": "Bing",
+              "value": "bing"
+            },
+            {
+              "title": "Brave Search",
+              "value": "brave"
+            },
+            {
+              "title": "Ecosia",
+              "value": "ecosia"
+            }
+          ]
         }
       ]
     },
@@ -24459,6 +24604,48 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "bedrock",
+      "title": "Bedrock",
+      "description": "Search the notes, PDFs, files and saved links Bedrock for Mac indexed (required; paid after a free 14-day trial).",
+      "icon": "extension-icon.png",
+      "author": "tbergeron",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/tbergeron/bedrock",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bedrock",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Bedrock",
+          "description": "Search your Bedrock items by words or meaning.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "bedrockPath",
+          "title": "Bedrock CLI",
+          "description": "The bedrock program. Leave empty to use the one inside Bedrock.app or ~/.local/bin/bedrock.",
+          "type": "file",
+          "required": false,
+          "default": ""
+        }
+      ]
     },
     {
       "name": "beehiiv",
@@ -32232,7 +32419,7 @@
           "type": "textfield",
           "required": false,
           "title": "yc CLI Path",
-          "description": "Optional absolute path to the yc binary. If empty, the extension searches $PATH for yc or ycp, then falls back to ~/.local/bin, /opt/homebrew/bin, and /usr/local/bin.",
+          "description": "Absolute path to yc. Leave empty to search $PATH and common install locations.",
           "placeholder": "/Users/you/.local/bin/yc"
         },
         {
@@ -32240,9 +32427,18 @@
           "type": "checkbox",
           "required": false,
           "default": false,
-          "title": "Verbose Logging",
-          "label": "Enable verbose logging",
-          "description": "Sensitive values are redacted. Useful for diagnosing search issues."
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging."
+        },
+        {
+          "name": "strictRedaction",
+          "type": "checkbox",
+          "required": false,
+          "title": "Strict Redaction",
+          "label": "Also hide URL query strings and fragments in logs",
+          "description": "Turn on before reproducing an issue, then share only the new log lines.",
+          "default": false
         }
       ]
     },
@@ -57463,6 +57659,105 @@
       "preferences": []
     },
     {
+      "name": "constellawp",
+      "title": "ConstellaWP",
+      "description": "Search WordPress sites in your ConstellaWP account, follow jobs, see vulnerabilities and fleet status, and run backups and updates on a paid plan.",
+      "icon": "extension-icon.png",
+      "author": "damiengorin",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/damiengorin/constellawp",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/constellawp",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-sites",
+          "title": "Search Sites",
+          "subtitle": "ConstellaWP",
+          "description": "Search your sites, check their status and run backups or updates",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "pending-updates",
+          "title": "View Pending Updates",
+          "subtitle": "ConstellaWP",
+          "description": "See which sites have updates waiting, and run them",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "activity",
+          "title": "View Activity",
+          "subtitle": "ConstellaWP",
+          "description": "Follow running and recent backups, updates and syncs",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "vulnerabilities",
+          "title": "View Vulnerabilities",
+          "subtitle": "ConstellaWP",
+          "description": "See known vulnerabilities across your sites",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "fleet-status",
+          "title": "Fleet Status",
+          "subtitle": "ConstellaWP",
+          "description": "Show what needs attention in the menu bar",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-dashboard",
+          "title": "Open Dashboard",
+          "subtitle": "ConstellaWP",
+          "description": "Open the ConstellaWP dashboard in your browser",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-accounts",
+          "title": "Manage Accounts",
+          "subtitle": "ConstellaWP",
+          "description": "Add, edit and choose the default ConstellaWP account",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "type": "password",
+          "required": false,
+          "title": "API Token",
+          "description": "Create one in ConstellaWP under Settings > API tokens, with the \"Read and maintenance\" access to run backups and updates. Use Manage Accounts for more than one account, in any region.",
+          "placeholder": "12|cwp_ca_…"
+        }
+      ]
+    },
+    {
       "name": "contentful",
       "title": "Contentful",
       "description": "Search Contentful content entries, media assets, users and roles in your space and open them in Contentful.",
@@ -76687,12 +76982,16 @@
       "description": "View your latest Dexcom glucose (CGM) readings and trends using Dexcom Share, without opening the Dexcom app.",
       "icon": "glucometer.png",
       "author": "pablo_medina",
-      "contributors": [],
+      "contributors": [
+        "ibll"
+      ],
       "categories": [
         "Other"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/pablo_medina/dexcom-reader",
       "source": {
         "type": "github-monorepo",
@@ -76732,6 +77031,42 @@
           "title": "Region",
           "label": "North America",
           "description": "Check if your Dexcom account is from North America"
+        },
+        {
+          "name": "unit",
+          "title": "Unit",
+          "description": "Which unit to show",
+          "type": "dropdown",
+          "required": false,
+          "default": "mg/dL",
+          "data": [
+            {
+              "title": "mg/dL",
+              "value": "mg/dL"
+            },
+            {
+              "title": "mmol/L",
+              "value": "mmol/L"
+            }
+          ]
+        },
+        {
+          "name": "low",
+          "title": "Low Threshold",
+          "description": "Readings below this are marked Low in the list, and the chart is red while the latest reading is below it. Enter it in either unit. (Default of 70 mg/dL or 3.9 mmol/L)",
+          "type": "textfield",
+          "required": false,
+          "default": "70",
+          "placeholder": "70"
+        },
+        {
+          "name": "high",
+          "title": "High Threshold",
+          "description": "Readings above this are marked High in the list, and the chart is yellow while the latest reading is above it. Enter it in either unit. (Default of 180 mg/dL or 10 mmol/L)",
+          "type": "textfield",
+          "required": false,
+          "default": "180",
+          "placeholder": "180"
         }
       ]
     },
@@ -107405,6 +107740,152 @@
       ]
     },
     {
+      "name": "fuel-spain",
+      "title": "Fuel Spain",
+      "description": "Find the cheapest fuel stations in Spain, compare official prices, calculate refueling savings, and track prices in widgets and the menu bar.",
+      "icon": "extension-icon.png",
+      "author": "sebas",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/sebas/fuel-spain",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/fuel-spain",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search",
+          "title": "Search Fuel Stations",
+          "subtitle": "Fuel Spain",
+          "description": "Search and compare nearby fuel prices.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "calculator",
+          "title": "Calculate Fuel Savings",
+          "subtitle": "Fuel Spain",
+          "description": "Estimate refueling savings including extra driving costs.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Fuel Price in Menu Bar",
+          "subtitle": "Fuel Spain",
+          "description": "Show the lowest price and five cheapest stations in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "municipality",
+          "title": "Municipality",
+          "description": "Official municipality name in Spain.",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "Madrid"
+        },
+        {
+          "name": "province",
+          "title": "Province",
+          "description": "Official province name in Spain.",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "Madrid"
+        },
+        {
+          "name": "liters",
+          "title": "Typical Refueling Volume",
+          "description": "Liters used to estimate refueling costs.",
+          "type": "textfield",
+          "required": false,
+          "default": "40",
+          "placeholder": "40"
+        },
+        {
+          "name": "coordinates",
+          "title": "Optional Coordinates",
+          "description": "Latitude, longitude with decimal points. Overrides the approximate municipality center.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "40.4168, -3.7038"
+        },
+        {
+          "name": "radius",
+          "title": "Search Radius",
+          "description": "Maximum straight-line distance from the configured location.",
+          "type": "dropdown",
+          "required": false,
+          "default": "5",
+          "data": [
+            {
+              "value": "2",
+              "title": "2 km"
+            },
+            {
+              "value": "5",
+              "title": "5 km"
+            },
+            {
+              "value": "10",
+              "title": "10 km"
+            },
+            {
+              "value": "20",
+              "title": "20 km"
+            },
+            {
+              "value": "50",
+              "title": "50 km"
+            }
+          ]
+        },
+        {
+          "name": "fuel",
+          "title": "Fuel Type",
+          "description": "Fuel type used by the menu bar and widgets.",
+          "type": "dropdown",
+          "required": false,
+          "default": "g95",
+          "data": [
+            {
+              "value": "g95",
+              "title": "Gasoline 95 E5"
+            },
+            {
+              "value": "g98",
+              "title": "Gasoline 98 E5"
+            },
+            {
+              "value": "diesel",
+              "title": "Diesel A"
+            },
+            {
+              "value": "premium",
+              "title": "Premium Diesel"
+            },
+            {
+              "value": "glp",
+              "title": "LPG"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "fuelix",
       "title": "Fuelix",
       "description": "Unofficial Fuelix AI client: chat, ask about selected text or your screen, and summarize, translate, fix grammar or change the tone of text.",
@@ -120694,26 +121175,7 @@
           "description": "Google search with autosuggestions",
           "mode": "view",
           "keywords": [],
-          "preferences": [
-            {
-              "name": "returnAction",
-              "type": "dropdown",
-              "required": false,
-              "default": "default",
-              "title": "Return Key Action",
-              "description": "Choose what pressing Return does for search results.",
-              "data": [
-                {
-                  "title": "Open in Browser",
-                  "value": "default"
-                },
-                {
-                  "title": "Search in AI Mode",
-                  "value": "ai"
-                }
-              ]
-            }
-          ]
+          "preferences": []
         },
         {
           "name": "aiSearch",
@@ -120749,7 +121211,33 @@
           "required": false,
           "default": true,
           "label": "Remember Search History",
-          "description": "Enable this checkbox to locally store Google search history."
+          "description": "Keep past searches on this device and show them in results."
+        },
+        {
+          "name": "suggestionLanguage",
+          "type": "textfield",
+          "required": false,
+          "title": "Suggestion Language",
+          "placeholder": "System language",
+          "description": "A code like fr or pt-BR, or leave empty for the system language."
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "strictRedaction",
+          "type": "checkbox",
+          "required": false,
+          "title": "Strict Redaction",
+          "label": "Also hide URL query strings and fragments in logs",
+          "description": "Turn on before reproducing an issue, then share only the new log lines.",
+          "default": false
         }
       ]
     },
@@ -128525,7 +129013,8 @@
         "GastroGeek",
         "itsnwa",
         "russellyeo",
-        "paul_fitzgerald"
+        "paul_fitzgerald",
+        "ridemountainpig"
       ],
       "categories": [
         "News"
@@ -153626,6 +154115,15 @@
           "default": ""
         },
         {
+          "name": "customHeaders",
+          "type": "password",
+          "required": false,
+          "title": "Custom Headers",
+          "description": "Optional HTTP headers sent with every API request, as JSON (e.g. {\"P-Access-Token-Id\": \"...\", \"P-Access-Token\": \"...\"}) or Name: Value lines",
+          "placeholder": "{\"P-Access-Token-Id\": \"...\", \"P-Access-Token\": \"...\"}",
+          "default": ""
+        },
+        {
           "name": "linkMainAction",
           "type": "dropdown",
           "label": "Opening a Bookmark",
@@ -163539,7 +164037,9 @@
         "Fun"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/koinzhang/life-progress",
       "source": {
         "type": "github-monorepo",
@@ -180083,7 +180583,9 @@
         "janosorcsik",
         "0xdhrv"
       ],
-      "categories": [],
+      "categories": [
+        "Communication"
+      ],
       "license": "MIT",
       "platforms": [
         "macOS"
@@ -182324,6 +182826,67 @@
           "description": "API Key from Migadu account",
           "required": true,
           "type": "password"
+        }
+      ]
+    },
+    {
+      "name": "mightybench",
+      "title": "MightyBench",
+      "description": "Compress, convert and extract text from files selected in Finder with the MightyBench Mac app, which is paid and must be installed and activated separately.",
+      "icon": "icon.png",
+      "author": "sidhant_sinha",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/sidhant_sinha/mightybench",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/mightybench",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "run-tool",
+          "title": "Run MightyBench Tool",
+          "subtitle": "MightyBench",
+          "description": "Pick a MightyBench tool for the files selected in Finder, or for the text on your clipboard.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "compress-selection",
+          "title": "Compress Selected Files",
+          "subtitle": "MightyBench",
+          "description": "Compress the videos, images and PDFs selected in Finder with MightyBench's default settings.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "extract-text",
+          "title": "Extract Text from Selected Files",
+          "subtitle": "MightyBench",
+          "description": "Read the text in the images and PDFs selected in Finder, on your Mac, and copy it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "appPath",
+          "title": "MightyBench App",
+          "description": "Only needed when MightyBench isn't in Applications.",
+          "type": "appPicker",
+          "required": false
         }
       ]
     },
@@ -192249,6 +192812,19 @@
             "objects",
             "library",
             "details"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "top-of-mind",
+          "title": "Top of Mind",
+          "subtitle": "mymind",
+          "description": "Browse and filter your pinned items in their saved order",
+          "mode": "view",
+          "keywords": [
+            "pins",
+            "pinned",
+            "favorites"
           ],
           "preferences": []
         },
@@ -204002,7 +204578,7 @@
     {
       "name": "ohdear",
       "title": "Oh Dear",
-      "description": "Check uptime, SSL certificates, broken links, DNS and performance for your Oh Dear monitored sites, and add new sites.",
+      "description": "Check uptime and response times, see open issues, and search your Oh Dear monitors in Raycast.",
       "icon": "command-icon.png",
       "author": "andreaselia",
       "contributors": [
@@ -204029,118 +204605,15 @@
       "commands": [
         {
           "name": "index",
-          "title": "Show Sites",
+          "title": "Search Monitors",
           "subtitle": "Oh Dear",
-          "description": "Shows sites added in Oh Dear and allowing you to control it directly",
+          "description": "Find a monitor by name, address, or tag and open check reports",
           "mode": "view",
           "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "add",
-          "title": "Add Site",
-          "subtitle": "Oh Dear",
-          "description": "Adds a new site to the Oh Dear monitor",
-          "mode": "view",
-          "keywords": [],
-          "icon": "command-icon.png",
           "preferences": []
         }
       ],
-      "preferences": [
-        {
-          "name": "apiKey",
-          "type": "password",
-          "required": true,
-          "title": "API Key",
-          "description": "Your Oh Dear API Key"
-        },
-        {
-          "name": "showGroups",
-          "type": "checkbox",
-          "description": "Show Sites in Their Respective Groups",
-          "required": false,
-          "title": "Groups",
-          "placeholder": "Show Groups",
-          "label": "Show Sites in Groups",
-          "default": true
-        },
-        {
-          "name": "uptime",
-          "description": "Check Uptime",
-          "type": "checkbox",
-          "required": false,
-          "title": "Default Checks",
-          "label": "Uptime",
-          "default": true
-        },
-        {
-          "name": "performance",
-          "description": "Check Performance",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Performance",
-          "default": true
-        },
-        {
-          "name": "certificate_health",
-          "description": "Check Certificate Health",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Certificate Health",
-          "default": true
-        },
-        {
-          "name": "broken_links",
-          "description": "Check Broken Links",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Broken Links",
-          "default": true
-        },
-        {
-          "name": "mixed_content",
-          "description": "Check Mixed Content",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Mixed Content"
-        },
-        {
-          "name": "application_health",
-          "description": "Check Application Health",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Application Health"
-        },
-        {
-          "name": "cron",
-          "description": "Check Scheduled Tasks",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Scheduled Tasks"
-        },
-        {
-          "name": "certificate_transparency",
-          "description": "Check Certificate Transparency",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Certificate Transparency"
-        },
-        {
-          "name": "dns",
-          "description": "Check DNS",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check DNS"
-        },
-        {
-          "name": "domain",
-          "description": "Check Domain",
-          "type": "checkbox",
-          "required": false,
-          "label": "Check Domain"
-        }
-      ]
+      "preferences": []
     },
     {
       "name": "oh-my-zsh-git-alias",
@@ -228333,8 +228806,8 @@
         },
         {
           "name": "pods-status",
-          "title": "Pods Status",
-          "description": "Refresh the listening mode and Conversation Awareness shown in command subtitles.",
+          "title": "Refresh Pods Status",
+          "description": "Refresh the listening mode and Conversation Awareness shown in command subtitles and the Pods Status widget.",
           "mode": "no-view",
           "keywords": [
             "pods-control",
@@ -237109,11 +237582,12 @@
         },
         {
           "name": "search-news",
-          "title": "Browse Topic",
+          "title": "Search News",
           "subtitle": "Público",
-          "description": "Browse Público articles by topic, person, place, or team",
+          "description": "Search Público articles by subject, person, place, or team",
           "mode": "view",
           "keywords": [
+            "browse topic",
             "search news",
             "search",
             "news",
@@ -237569,9 +238043,27 @@
       ],
       "preferences": [
         {
+          "name": "openArticlesIn",
+          "title": "Open Articles In",
+          "description": "What Enter does on an article in a list. Cmd Enter does the other. The widgets always open the browser.",
+          "type": "dropdown",
+          "required": false,
+          "default": "raycast",
+          "data": [
+            {
+              "title": "Raycast",
+              "value": "raycast"
+            },
+            {
+              "title": "Browser",
+              "value": "browser"
+            }
+          ]
+        },
+        {
           "name": "maxArticles",
           "title": "Max Articles",
-          "description": "Maximum articles to display. Browse Latest News always shows 10, which is all the API returns for that feed.",
+          "description": "Maximum articles to show in each list.",
           "type": "dropdown",
           "required": false,
           "default": "10",
@@ -278956,7 +279448,8 @@
         "pernielsentikaer",
         "kayo_timoteo",
         "alexi.build",
-        "alastairsounds"
+        "alastairsounds",
+        "ridemountainpig"
       ],
       "categories": [
         "Developer Tools"
@@ -279555,7 +280048,7 @@
     {
       "name": "slack-status",
       "title": "Slack Status",
-      "description": "Set your Slack status with presets or a custom emoji and text, clear it, and pause notifications, or set it with Raycast AI.",
+      "description": "Set your Slack status in one or more workspaces with presets or a custom emoji and text, clear it, and pause notifications, or set it with Raycast AI.",
       "icon": "slack-icon.png",
       "author": "petr",
       "contributors": [
@@ -279563,7 +280056,8 @@
         "thomas",
         "pernielsentikaer",
         "ramsay",
-        "henrik"
+        "henrik",
+        "marcusthiele"
       ],
       "categories": [
         "Communication",
@@ -280852,6 +281346,46 @@
           "mode": "view",
           "keywords": [],
           "icon": "logo.png",
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "smart-folder-search",
+      "title": "Smart Folder Search",
+      "description": "Search the files inside your Finder smart folders, and create, edit, rename or delete smart folders on macOS.",
+      "icon": "smart-folder-search.png",
+      "author": "edheltzel",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/edheltzel/smart-folder-search",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/smart-folder-search",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-smart-folders",
+          "title": "Search Smart Folders",
+          "subtitle": "Finder",
+          "description": "List your Finder smart folders, search the files each one finds, and create, edit or delete smart folders.",
+          "mode": "view",
+          "keywords": [
+            "smart folder",
+            "saved search",
+            "finder",
+            "spotlight",
+            "mdfind"
+          ],
           "preferences": []
         }
       ],
@@ -301056,7 +301590,8 @@
         "itsmatteomanf",
         "MatteoGauthier",
         "McKeev",
-        "csharp"
+        "csharp",
+        "chrismessina"
       ],
       "categories": [
         "Developer Tools",
@@ -301221,10 +301756,19 @@
           "preferences": []
         },
         {
+          "name": "doctor",
+          "title": "Run Doctor",
+          "subtitle": "Tailscale",
+          "description": "Find or install the Tailscale CLI and check that Tailscale is running and connected",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "menubar",
           "title": "Menu Bar Tailscale",
           "subtitle": "Tailscale",
-          "description": "Shows Tailscale connection status in the menu bar when connected",
+          "description": "Show Tailscale's status in the menu bar, with your devices, exit nodes, and accounts",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": [
@@ -301256,13 +301800,17 @@
             {
               "name": "iconStyle",
               "title": "Menu Bar Icon",
-              "description": "Choose the icon to show in the menu bar when connected",
+              "description": "Choose the icon to show in the menu bar",
               "type": "dropdown",
               "required": false,
-              "default": "command_icon",
+              "default": "menubar_logo",
               "data": [
                 {
-                  "title": "Tailscale Icon",
+                  "title": "Tailscale Menu Bar Icon",
+                  "value": "menubar_logo"
+                },
+                {
+                  "title": "Tailscale App Icon",
                   "value": "command_icon"
                 },
                 {
@@ -301284,7 +301832,8 @@
           "type": "textfield",
           "required": false,
           "title": "Tailscale CLI Path",
-          "description": "Location to the Tailscale CLI (Defaults to `/Applications/Tailscale.app/Contents/MacOS/Tailscale`)"
+          "description": "Path to the Tailscale CLI. Leave empty to find it automatically.",
+          "placeholder": "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
         },
         {
           "name": "tailscaleExecMaxBuffersMB",
@@ -301292,6 +301841,15 @@
           "required": false,
           "title": "Buffer size for parsing CLI output (in megabytes)",
           "description": "Max buffer size (in megabytes, defaults to 10)"
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -307788,7 +308346,7 @@
           "name": "videoCookies",
           "title": "Video: Browser Cookies",
           "label": "Use Cookies from Browser for Videos",
-          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for videos that need your login. Off by default: a site can limit an account that downloads a lot.",
+          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for videos that need your login. Off by default: a site can limit an account that downloads a lot. A video on an image gallery site (an Instagram reel, a Reddit video) uses that browser without it.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -307934,10 +308492,55 @@
           "required": false
         },
         {
+          "name": "limitYouTubeGuestPerHour",
+          "title": "Limits: YouTube Videos per Hour (Guest)",
+          "description": "Most YouTube videos per rolling hour without a signed-in browser. Default 30; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "30",
+          "type": "textfield",
+          "default": "30",
+          "required": false
+        },
+        {
+          "name": "limitYouTubeSignedInPerHour",
+          "title": "Limits: YouTube Videos per Hour (Signed In)",
+          "description": "Most YouTube videos per rolling hour when Browser Cookies carry a signed-in YouTube account (also Premium). Default 60; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "60",
+          "type": "textfield",
+          "default": "60",
+          "required": false
+        },
+        {
+          "name": "limitPlaylistVideos",
+          "title": "Limits: Playlist Videos per Run",
+          "description": "Most videos one playlist download saves. Default 20; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "20",
+          "type": "textfield",
+          "default": "20",
+          "required": false
+        },
+        {
+          "name": "limitPlaylistAudio",
+          "title": "Limits: Playlist Audio Tracks per Run",
+          "description": "Most audio tracks one playlist download saves. Default 10; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "10",
+          "type": "textfield",
+          "default": "10",
+          "required": false
+        },
+        {
+          "name": "limitGalleryFiles",
+          "title": "Limits: Gallery Files per Run",
+          "description": "Most files one image gallery download saves. Default 60; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "60",
+          "type": "textfield",
+          "default": "60",
+          "required": false
+        },
+        {
           "name": "disableDownloadLimits",
           "title": "Advanced: Disable Download Limits",
           "label": "Turn off built-in rate limits and caps (not recommended)",
-          "description": "Use at your own risk — not recommended. Turns off the hourly YouTube safety limit (15/hr guest, 30/hr signed in), protective cooldowns, playlist and gallery caps, channel restrictions, and polite delays. Turning this on can trigger IP rate limits or temporary YouTube account blocks across all your devices.",
+          "description": "Use at your own risk — not recommended. Turns off every limit above, the protective cooldowns after a YouTube block, polite delays and the refusal to download a whole channel. You're responsible for any consequences: IP rate limits, temporary YouTube account blocks across all your devices, or breaking a site's terms. Mass downloading isn't recommended.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -309423,7 +310026,9 @@
         "pernielsentikaer",
         "danielhaven"
       ],
-      "categories": [],
+      "categories": [
+        "Productivity"
+      ],
       "license": "MIT",
       "platforms": [
         "macOS"
@@ -309632,7 +310237,7 @@
           "type": "checkbox",
           "title": "Unofficial API",
           "label": "Read directly from Things database",
-          "description": "Requires Full Disk Access for Raycast and uses an unofficial internal format that may break on Things updates.",
+          "description": "Recommended for the AI tools. Reading the database is much faster than asking Things for every to-do, and it adds repeat schedules, headings and checklist progress. Needs Full Disk Access for Raycast. It uses an unofficial internal format that may break when Things updates.",
           "default": false,
           "required": false
         }
@@ -318121,6 +318726,299 @@
           "default": "Visual Studio Code",
           "required": true,
           "value": "Visual Studio Code"
+        }
+      ]
+    },
+    {
+      "name": "tplink-router",
+      "title": "TP-Link Router",
+      "description": "Check and control a TP-Link router: internet status, devices, Wi-Fi, DHCP, port forwarding, blocking, VPN and reboot.",
+      "icon": "extension-icon.png",
+      "author": "dimik",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dimik/tplink-router",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/tplink-router",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "admin-panel",
+          "title": "Admin Panel",
+          "subtitle": "TP-Link Router",
+          "description": "The router's whole admin panel in one list, in the same order: status, network, Wi-Fi, security, NAT and system tools.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "control panel",
+            "web interface",
+            "settings",
+            "wifi",
+            "dhcp",
+            "port forwarding"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "router-status",
+          "title": "Status",
+          "subtitle": "TP-Link Router",
+          "description": "Internet, Wi-Fi, LAN, guest network, connected devices and router load, as on the panel's Status page.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "status",
+            "internet",
+            "clients"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "network",
+          "title": "Network",
+          "subtitle": "TP-Link Router",
+          "description": "Internet connection, LAN, IPv6, IPTV, DHCP server, Dynamic DNS, routing and operation mode of the router.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "internet",
+            "lan",
+            "dhcp",
+            "ddns",
+            "iptv",
+            "routing"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "wireless",
+          "title": "Wireless",
+          "subtitle": "TP-Link Router",
+          "description": "Wi-Fi and guest network names, passwords and channels, WPS, schedule, beamforming, statistics and OneMesh.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "wifi",
+            "channel",
+            "wps",
+            "ssid",
+            "mesh"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "security",
+          "title": "Security",
+          "subtitle": "TP-Link Router",
+          "description": "Firewall, DoS protection, access control, IP & MAC binding and Parental Controls profiles.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "firewall",
+            "block",
+            "access control",
+            "arp"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "nat-forwarding",
+          "title": "NAT Forwarding",
+          "subtitle": "TP-Link Router",
+          "description": "Port forwarding (virtual servers), port triggering, DMZ, ALG, UPnP and QoS device priority.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "port forwarding",
+            "virtual server",
+            "upnp",
+            "dmz"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "vpn-server",
+          "title": "VPN Server",
+          "subtitle": "TP-Link Router",
+          "description": "OpenVPN and PPTP VPN servers, their accounts and the current VPN connections.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "openvpn",
+            "pptp",
+            "vpn"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "system-tools",
+          "title": "System Tools",
+          "subtitle": "TP-Link Router",
+          "description": "Firmware, backup, diagnostics, time, LEDs, reboot schedule, admin password, logs and statistics.",
+          "mode": "view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "archer",
+            "router",
+            "firmware",
+            "backup",
+            "ping",
+            "traceroute",
+            "log",
+            "reset"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "reboot-router",
+          "title": "Reboot Router",
+          "subtitle": "TP-Link Router",
+          "description": "Restart the router and get a message when it's back online, e.g. when the internet light turns orange.",
+          "mode": "no-view",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "restart"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "router-menu-bar",
+          "title": "Router Menu Bar",
+          "description": "Show the router in the menu bar with internet status, public IP, devices, Wi-Fi networks and router load.",
+          "mode": "menu-bar",
+          "keywords": [
+            "tplink",
+            "tp-link",
+            "status"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "host",
+          "type": "textfield",
+          "required": false,
+          "default": "192.168.0.1",
+          "title": "Router Address",
+          "placeholder": "192.168.0.1",
+          "description": "IP address or host name of the router, as you open it in a browser. Add https:// if you turned on HTTPS management."
+        },
+        {
+          "name": "username",
+          "type": "textfield",
+          "required": false,
+          "default": "admin",
+          "title": "Username",
+          "placeholder": "admin",
+          "description": "Most Archer routers only use a password; leave this as admin."
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "required": true,
+          "title": "Password",
+          "placeholder": "Router admin password",
+          "description": "The local password you type on the router's login page (not your TP-Link ID or Wi-Fi password)."
+        },
+        {
+          "name": "confirmReboot",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Reboot",
+          "label": "Ask Before Rebooting",
+          "description": "Show a confirmation before the router restarts."
+        },
+        {
+          "name": "expandStatus",
+          "type": "checkbox",
+          "required": false,
+          "title": "Show Expanded on Admin Panel",
+          "label": "Status",
+          "default": true,
+          "description": "Internet, Wireless, LAN, Guest Network, Clients and Performance."
+        },
+        {
+          "name": "expandNetwork",
+          "type": "checkbox",
+          "required": false,
+          "label": "Network",
+          "default": false,
+          "description": "Internet, LAN, IPv6, IPTV, DHCP Server, Dynamic DNS, Advanced Routing and Operation Mode."
+        },
+        {
+          "name": "expandWireless",
+          "type": "checkbox",
+          "required": false,
+          "label": "Wireless",
+          "default": false,
+          "description": "Wireless Settings, Guest Network, WPS, Wireless Schedule, TxBF, Statistics and OneMesh."
+        },
+        {
+          "name": "expandSecurity",
+          "type": "checkbox",
+          "required": false,
+          "label": "Security",
+          "default": false,
+          "description": "Firewall, Access Control, IP & MAC Binding and Parental Controls."
+        },
+        {
+          "name": "expandNATForwarding",
+          "type": "checkbox",
+          "required": false,
+          "label": "NAT Forwarding",
+          "default": false,
+          "description": "ALG, Virtual Servers, Port Triggering, DMZ, UPnP and QoS."
+        },
+        {
+          "name": "expandVPNServer",
+          "type": "checkbox",
+          "required": false,
+          "label": "VPN Server",
+          "default": false,
+          "description": "OpenVPN, PPTP VPN and VPN Connections."
+        },
+        {
+          "name": "expandSystemTools",
+          "type": "checkbox",
+          "required": false,
+          "label": "System Tools",
+          "default": false,
+          "description": "Time, LED, Diagnostics, Firmware, Backup, Reboot Schedule, Administration, Log, Statistics and more."
         }
       ]
     },
@@ -332089,6 +332987,30 @@
           "name": "service-status",
           "title": "Service Status",
           "description": "Check the status of Vercel services, active incidents and scheduled maintenance",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-web-analytics",
+          "title": "View Web Analytics",
+          "description": "View visitors, page views, period comparisons and daily traffic for a project",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-cron-jobs",
+          "title": "View Cron Jobs",
+          "description": "Inspect project cron definitions and their next scheduled times",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-speed-insights",
+          "title": "View Speed Insights",
+          "description": "Inspect production p75 Web Vitals for a project",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -352473,6 +353395,10 @@
             {
               "value": "Zed Dev",
               "title": "Zed Dev"
+            },
+            {
+              "value": "Zed Nightly",
+              "title": "Zed Nightly"
             }
           ]
         },
