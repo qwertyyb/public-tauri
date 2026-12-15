@@ -1,4 +1,4 @@
-import type { ICommand, IPluginLifecycle, IPluginManifest } from '@public-tauri/schema';
+import type { ICommand, IListViewCommand, IPluginLifecycle, IPluginManifest } from '@public-tauri/schema';
 
 export interface IRunningPlugin {
   plugin?: IPluginLifecycle
@@ -8,6 +8,10 @@ export interface IRunningPlugin {
   settings?: IPluginSettings
   entryUrl?: string
   events?: EventTarget
+  /** runtime 为 host 时，preload / main 在宿主里加载完成后 resolve */
+  hostReady?: Promise<void>
+  /** runtime 为 host 的 listView 命令，key 是 command.name */
+  hostCommands?: Record<string, IListViewCommand>
 }
 
 export interface ISettings {

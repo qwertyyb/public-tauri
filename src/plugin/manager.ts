@@ -12,6 +12,7 @@ import { BUILTIN_PLUGINS } from './builtin';
 import { wujiePool } from './wujie-pool';
 import { createWujieApp, destroyWujieApp, getEntryUrl, getTemplatePath } from './wujie-creator';
 import { INNER_PLUGIN_NAMES } from './constants';
+import { startHostRuntime } from './host-runtime';
 import { STORAGE_KEY } from '@/const';
 
 const plugins: Map<string, IRunningPlugin> = new Map(BUILTIN_PLUGINS);
@@ -68,7 +69,37 @@ export const registerPlugin = async (pluginPath: string) => {
         staticPaths,
       });
     }
-    if (!isDisabled && (html || template === 'listView' || manifest.main)) {
+    if (!isDisabled && manifest.runtime === 'host') {
+      const mainPlugin: IPluginLifecycle = {};
+      if (manifest.main) {
+        pluginInstance.plugin = mainPlugin;
+      }
+      const hostCommands = (publicPlugin.commands || []).flatMap((item: { name?: string, preload?: string }) => {
+        if (!item.preload || !item.name) return [];
+        return [{
+          name: item.name,
+          url: `${getEntryUrl(name, path.join('/', item.preload))}?t=${Date.now()}`,
+        }];
+      });
+      const ready = startHostRuntime({
+        name,
+        commands: hostCommands,
+        mainUrl: manifest.main ? `${getEntryUrl(name, path.join('/', manifest.main))}?t=${Date.now()}` : undefined,
+        onPlugin: (plugin) => {
+          const lifecycleKeys: (keyof IPluginLifecycle)[] = ['onInput', 'onSelect', 'onExit', 'onAction'];
+          lifecycleKeys.forEach((key) => {
+            const handler = plugin?.[key];
+            if (typeof handler === 'function') {
+              mainPlugin[key] = handler as any;
+            }
+          });
+        },
+      }).then((commandsByName) => {
+        pluginInstance.hostCommands = commandsByName;
+      });
+      pluginInstance.hostReady = ready;
+      await ready;
+    } else if (!isDisabled && (html || template === 'listView' || manifest.main)) {
       let entryUrl = getEntryUrl(name, '/index.html');
       console.log('entryUrl', entryUrl);
       if (html) {
@@ -369,6 +400,11 @@ export const enterCommand = async (owner: IRunningPlugin, command: IPluginComman
   const primary = getPrimaryAction(command);
   if (command.mode === 'none' || !command.mode) {
     await Promise.resolve(owner.plugin?.onAction?.(command, primary, query, options));
+  } else if (command.mode === 'listView' && owner.manifest.runtime === 'host') {
+    pushView({
+      path: '/plugin/view/host',
+      params: { plugin: owner, command, query, options },
+    });
   } else if (command.mode === 'listView' || command.mode === 'view') {
     const wujie = {
       async mount(el: HTMLElement) {

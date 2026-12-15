@@ -16,6 +16,7 @@
     "subtitle": "剪切板历史",
     "icon": "./assets/logo.png",
     "template": "listView",
+    "runtime": "host",
     "commands": [
       {
         "name": "clipboard",

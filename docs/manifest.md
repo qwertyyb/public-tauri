@@ -15,6 +15,7 @@
     "main": "dist/index.js",
     "server": "dist/server.js",
     "template": "listView",
+    "runtime": "wujie",
     "html": "./dist/index.html",
     "preferences": [...],
     "commands": [...]
@@ -81,6 +82,13 @@
 - **说明**：使用内置模板。目前仅支持 `listView`（列表视图模板）。
 - **约束**：`template` 与 `html` 只能填写一个。
 
+### `runtime`
+
+- **类型**：`"host"` | `"wujie"`
+- **必填**：否，默认 `"wujie"`
+- **说明**：插件脚本的运行环境。`wujie` 把页面放进独立 iframe。`host` 在宿主页面里执行 `main` 和 `command.preload`，`listView` 也由宿主直接渲染，不占用 iframe。
+- **约束**：`runtime` 为 `host` 时不能填写 `html`。自定义页面仍使用 `wujie`。
+
 ### `html`
 
 - **类型**：`string`
@@ -109,3 +117,4 @@
 2. **`commands` 和 `main` 至少一个**：如果 `commands` 为空或未定义，则必须有 `main` 字段。
 3. **`template` 为 `listView` 时**：命令的 `mode` 只能为 `listView` 或 `none`。
 4. **`html` 有值时**：命令的 `mode` 只能为 `view` 或 `none`。
+5. **`runtime` 为 `host` 时**：不能同时填写 `html`。

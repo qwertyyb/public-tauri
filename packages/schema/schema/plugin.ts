@@ -14,10 +14,18 @@ export const pluginSchema = z.object({
   server: z.string('服务端 Javascript 文件路径，此文件会在服务端运行').optional(),
   template: z.enum(['listView'], '模板，目前仅支持 listView').optional(),
   html: z.string('HTML 入口文件路径').optional(),
+  runtime: z.enum(['host', 'wujie'], '插件脚本运行环境。host 在宿主页面执行，wujie 在独立 iframe 中执行。默认 wujie').optional(),
   preferences: z.array(preferenceSchema, '插件的偏好设置').optional(),
   commands: z.array(commandSchema, '插件支持的命令列表').optional(),
 })
   .superRefine((data, ctx) => {
+    if (data.runtime === 'host' && data.html) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'runtime 为 host 时不能使用 html，自定义页面请使用 wujie',
+        path: ['runtime'],
+      });
+    }
     // template、main、html 三选一
     const { template, html, commands, main } = data;
     const t = template ? 1 : 0;

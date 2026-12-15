@@ -68,11 +68,13 @@ const findRecordId = async (hash: string, text?: string) => {
 };
 
 const touchRecordById = async (id: number) => {
-  if (!db) return;
+  if (!db) return null;
+  const lastUseAt = formatDate(new Date());
   await db.execute(
     'UPDATE clipboardHistory SET lastUseAt = $1 WHERE id = $2',
-    [formatDate(new Date()), id],
+    [lastUseAt, id],
   );
+  return lastUseAt;
 };
 
 const insertRecord = async (record: {
@@ -110,7 +112,80 @@ const cleanupExpired = async () => {
     'DELETE FROM clipboardHistory WHERE createdAt < $1',
     [cutoffStr],
   );
+  const wasLoaded = recentLoaded;
+  recentVersion += 1;
+  recentRecords = await loadRecentFromDb();
+  recentLoaded = true;
+  if (wasLoaded) await reloadActiveList();
   console.log('Cleaned up expired clipboard records');
+};
+
+const RECENT_LIMIT = 20;
+
+type ClipboardRow = {
+  id: number
+  contentType: number
+  text: string
+  createdAt: string
+  lastUseAt: string
+  content: string | null
+  hash: string | null
+};
+
+let recentRecords: ClipboardRow[] = [];
+let recentLoaded = false;
+let recentVersion = 0;
+
+const loadRecentFromDb = async () => {
+  if (!db) return [];
+  return db.select<ClipboardRow[]>(
+    `SELECT * FROM clipboardHistory ORDER BY lastUseAt DESC LIMIT ${RECENT_LIMIT}`,
+  );
+};
+
+const rememberRecent = (row: ClipboardRow) => {
+  recentVersion += 1;
+  recentLoaded = true;
+  recentRecords = [row, ...recentRecords.filter(item => item.id !== row.id)].slice(0, RECENT_LIMIT);
+};
+
+const pinRecent = (id: number, lastUseAt: string) => {
+  const index = recentRecords.findIndex(item => item.id === id);
+  if (index < 0) return false;
+  rememberRecent({ ...recentRecords[index], lastUseAt });
+  return true;
+};
+
+const readRowById = async (id: number) => {
+  if (!db) return null;
+  const rows = await db.select<ClipboardRow[]>(
+    'SELECT * FROM clipboardHistory WHERE id = $1 LIMIT 1',
+    [id],
+  );
+  return rows[0] ?? null;
+};
+
+const readRowByHash = async (hash: string) => {
+  if (!db) return null;
+  const rows = await db.select<ClipboardRow[]>(
+    'SELECT * FROM clipboardHistory WHERE hash = $1 LIMIT 1',
+    [hash],
+  );
+  return rows[0] ?? null;
+};
+
+/** 写入后同步内存里的最近 20 条。已在缓存中的记录不再查整行。 */
+const syncRecentById = async (id: number) => {
+  const lastUseAt = await touchRecordById(id);
+  if (!lastUseAt) return;
+  if (pinRecent(id, lastUseAt)) return;
+  const row = await readRowById(id);
+  if (row) rememberRecent(row);
+};
+
+const syncRecentByHash = async (hash: string) => {
+  const row = await readRowByHash(hash);
+  if (row) rememberRecent(row);
 };
 
 const dbReady = createDatabase()
@@ -124,6 +199,22 @@ const dbReady = createDatabase()
   .catch((err) => {
     console.error('Failed to init clipboard database', err);
   });
+
+const recentReady = dbReady.then(async () => {
+  if (recentLoaded) return;
+  const version = recentVersion;
+  const rows = await loadRecentFromDb();
+  if (version !== recentVersion) {
+    const cachedIds = new Set(recentRecords.map(item => item.id));
+    recentRecords = [...recentRecords, ...rows.filter(item => !cachedIds.has(item.id))].slice(0, RECENT_LIMIT);
+  } else {
+    recentRecords = rows;
+  }
+  recentLoaded = true;
+}).catch((err) => {
+  console.error('clipboard recent cache failed', err);
+  recentLoaded = true;
+});
 
 const ensureDbReady = async () => {
   await dbReady;
@@ -139,7 +230,7 @@ const rememberClipboard = async (text: string | null, imgbase64: string | null) 
   if (textValue) {
     const id = await findRecordId(await getHash(textValue), textValue);
     if (id) {
-      await touchRecordById(id);
+      await syncRecentById(id);
       await reloadActiveList();
       return;
     }
@@ -149,7 +240,7 @@ const rememberClipboard = async (text: string | null, imgbase64: string | null) 
     const hash = await getHash(imgbase64);
     const id = await findRecordId(hash);
     if (id) {
-      await touchRecordById(id);
+      await syncRecentById(id);
       await reloadActiveList();
       return;
     }
@@ -159,6 +250,7 @@ const rememberClipboard = async (text: string | null, imgbase64: string | null) 
       content: imgbase64,
       hash,
     });
+    await syncRecentByHash(hash);
     await reloadActiveList();
     return;
   }
@@ -171,6 +263,7 @@ const rememberClipboard = async (text: string | null, imgbase64: string | null) 
     content: null,
     hash: textHash,
   });
+  await syncRecentByHash(textHash);
   await reloadActiveList();
 };
 
@@ -188,19 +281,15 @@ clipboard.onClipboardUpdate(async () => {
   }
 });
 
-const queryRecordList = async ({ keyword = '' } = {}, { strict = false } = {}) => {
+const queryRecordList = async (keyword: string) => {
   const database = await ensureDbReady();
   if (!database) return [];
 
   // 图片类型不参与搜索
-  const sql = keyword
-    ? 'SELECT * FROM clipboardHistory WHERE contentType = 0 AND text LIKE $1 ORDER BY lastUseAt DESC LIMIT 30'
-    : 'SELECT * FROM clipboardHistory ORDER BY lastUseAt DESC LIMIT 30';
-
-  const query = strict ? keyword : `%${keyword}%`;
-  const results = await database.select<any[]>(sql, keyword ? [query] : []);
-
-  return results;
+  return database.select<ClipboardRow[]>(
+    'SELECT * FROM clipboardHistory WHERE contentType = 0 AND text LIKE $1 ORDER BY lastUseAt DESC LIMIT 30',
+    [`%${keyword}%`],
+  );
 };
 
 const buildListItem = (item: any) => {
@@ -224,10 +313,12 @@ const buildListItem = (item: any) => {
   };
 };
 
-const search = async (keyword?: string) => {
-  const list = await queryRecordList({ keyword });
+const search = async (keyword: string) => {
+  const list = await queryRecordList(keyword);
   return list.map(buildListItem);
 };
+
+const recentListItems = () => recentRecords.map(buildListItem);
 
 let activeQuery = '';
 let activeSetList: ((list: any[]) => void) | null = null;
@@ -235,9 +326,17 @@ let listSeq = 0;
 
 const publishList = async (keyword: string | undefined, setList: (list: any[]) => void) => {
   const seq = ++listSeq;
-  activeQuery = keyword || '';
+  const query = (keyword || '').trim();
+  activeQuery = query;
   activeSetList = setList;
-  const list = await search(activeQuery);
+  // 不带关键词时直接用内存里的最近 20 条，不再查库。
+  if (!query) {
+    if (!recentLoaded) await recentReady;
+    if (seq !== listSeq) return;
+    setList(recentListItems());
+    return;
+  }
+  const list = await search(query);
   if (seq !== listSeq) return;
   setList(list);
 };
@@ -293,7 +392,7 @@ const listView: IListViewCommand = {
     try {
       await ensureDbReady();
       if (item.id != null) {
-        await touchRecordById(Number(item.id));
+        await syncRecentById(Number(item.id));
       }
       await reloadActiveList();
       if (item.contentType === ContentType.image) {

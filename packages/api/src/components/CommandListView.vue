@@ -29,8 +29,20 @@ import { mainWindow, updateActions, updateSearchBarValue, updateSearchBarVisible
 const props = defineProps<{
   command: IListViewCommand,
   defaultQuery?: string,
-  options?: ICommandActionOptions
+  options?: ICommandActionOptions,
+  /** 宿主直接渲染时传入。iframe 里仍然走 $wujie.props。 */
+  events?: EventTarget,
 }>();
+
+const notifyShell = (type: string, detail: Record<string, unknown>) => {
+  if (props.events) {
+    props.events.dispatchEvent(new CustomEvent(type, { detail }));
+    return;
+  }
+  if (type === 'updateActions') updateActions((detail.actions as Parameters<typeof updateActions>[0]) || []);
+  else if (type === 'updateSearchBarValue') updateSearchBarValue(String(detail.value ?? ''));
+  else if (type === 'updateSearchBarVisible') updateSearchBarVisible(Boolean(detail.visible));
+};
 
 const keyword = ref(props.defaultQuery ?? '');
 const results = ref<IResultItem[]>([]);
@@ -75,7 +87,7 @@ const onResultEnter = (item: IResultItem) => {
 const onResultSelected = async (item: IResultItem | null) => {
   if (!item) {
     preview.value = '';
-    updateActions([]);
+    notifyShell('updateActions', { actions: [] });
     return;
   }
 
@@ -84,7 +96,7 @@ const onResultSelected = async (item: IResultItem | null) => {
     action: () => props.command?.onAction?.(item, a, keyword.value || ''),
   }));
 
-  updateActions(actions);
+  notifyShell('updateActions', { actions });
   preview.value = await props.command?.onSelect?.(item, keyword.value || '');
 };
 
@@ -109,10 +121,11 @@ const searchHandler = (event: CustomEvent<{ keyword: string }>) => {
 };
 
 onMounted(() => {
-  window.$wujie?.props?.events.addEventListener('search', searchHandler);
-  updateSearchBarVisible(typeof props.command.onSearch === 'function');
+  const bus = props.events ?? window.$wujie?.props?.events;
+  bus?.addEventListener('search', searchHandler);
+  notifyShell('updateSearchBarVisible', { visible: typeof props.command.onSearch === 'function' });
   if (props.defaultQuery) {
-    updateSearchBarValue(props.defaultQuery);
+    notifyShell('updateSearchBarValue', { value: props.defaultQuery });
   }
   if (!props.command?.onSearch) {
     window.addEventListener('keyup', keyDownHandler);
@@ -122,7 +135,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   props.command.onHide?.();
   window.removeEventListener('keyup', keyDownHandler);
-  window.$wujie?.props?.events.removeEventListener('search', searchHandler);
+  const bus = props.events ?? window.$wujie?.props?.events;
+  bus?.removeEventListener('search', searchHandler);
 });
 </script>
 

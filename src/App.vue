@@ -8,7 +8,7 @@ import RaycastStoreView from '@/views/RaycastStoreView.vue';
 import StoreDetailView from '@/views/StoreDetailView.vue';
 import StoreRaycastDetailView from '@/views/StoreRaycastDetailView.vue';
 import RoutePage from '@/components/RoutePage.vue';
-import { nextTick, onBeforeUnmount, provide, shallowRef, useTemplateRef, type Component } from 'vue';
+import { defineAsyncComponent, nextTick, onBeforeUnmount, provide, shallowRef, useTemplateRef, type Component } from 'vue';
 import { routerSymbol } from './router';
 import { showAlert, showConfirm, showToast } from '@/utils/feedback';
 import PluginWujieView from '@/views/PluginWujieView.vue';
@@ -28,6 +28,7 @@ const routes: Record<string, Component | undefined> = {
   '/plugin/store/detail': StoreDetailView,
   '/plugin/store/raycast-detail': StoreRaycastDetailView,
   '/plugin/view/wujie': PluginWujieView,
+  '/plugin/view/host': defineAsyncComponent(() => import('@/views/PluginHostView.vue')),
   '/developer/create': CreatePluginView,
   '/developer/plugins': DevPluginsView,
 };
