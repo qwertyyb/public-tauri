@@ -112,7 +112,7 @@ const searchBarPlaceholderHandler = (event: CustomEvent<{ placeholder: string }>
 };
 
 onMounted(() => {
-  console.log('props', props);
+  props.plugin.retainRuntime?.();
   props.wujie.mount(container.value!);
 });
 
@@ -144,6 +144,7 @@ onPageLeave(() => {
 
 onBeforeUnmount(() => {
   props.wujie.unmount();
+  props.plugin.releaseRuntime?.();
 });
 </script>
 

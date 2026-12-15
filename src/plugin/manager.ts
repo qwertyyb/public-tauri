@@ -54,7 +54,7 @@ export const registerPlugin = async (pluginPath: string) => {
       commands,
       settings: pluginsSettings[name],
     };
-    if (!isDisabled) {
+    const registerBackend = async () => {
       const serverModulePath = manifest.server ? join(pluginPath, manifest.server) : '';
       const staticPaths: string[] = [];
       if (template === 'listView' || (manifest.main && !html)) {
@@ -62,14 +62,13 @@ export const registerPlugin = async (pluginPath: string) => {
       } else {
         staticPaths.push(pluginPath);
       }
-      // 纯前端 main（无 server、无 wujie html、非 listView）不依赖 Node 侧 register；避免 WKWebView 对 localhost:2345 的 fetch 在部分环境下失败导致整插件加载中断
-      // const needsNodeSidecar = Boolean(serverModulePath) || template === 'listView' || Boolean(html);
       await registerServerModule(name, {
         modulePath: serverModulePath,
         staticPaths,
       });
-    }
+    };
     if (!isDisabled && manifest.runtime === 'host') {
+      await registerBackend();
       const mainPlugin: IPluginLifecycle = {};
       if (manifest.main) {
         pluginInstance.plugin = mainPlugin;
@@ -121,8 +120,52 @@ export const registerPlugin = async (pluginPath: string) => {
         pluginInstance.hostCommands = commandsByName;
       });
       pluginInstance.hostReady = ready;
+      pluginInstance.ensureRuntime = () => ready;
       await ready;
-    } else if (!isDisabled && (html || template === 'listView' || manifest.main)) {
+    } else if (!isDisabled && (html || template === 'listView' || manifest.main || manifest.server)) {
+      let pending: Promise<void> | undefined;
+      let chain: Promise<void> = Promise.resolve();
+      let views = 0;
+      let idleToken = 0;
+      let idleTimer: ReturnType<typeof setTimeout> | undefined;
+      const IDLE_RELEASE_MS = 60_000;
+      const cancelIdle = () => {
+        idleToken += 1;
+        if (idleTimer) {
+          clearTimeout(idleTimer);
+          idleTimer = undefined;
+        }
+      };
+      const teardownRuntime = async () => {
+        if (views > 0 || plugins.get(name) !== pluginInstance) return;
+        pending = undefined;
+        pluginInstance.entryUrl = undefined;
+        pluginInstance.events = undefined;
+        pluginInstance.plugin = undefined;
+        destroyWujieApp(name);
+        await unregisterServerModule(name);
+        console.info(`[plugin-manager] released idle runtime: ${name}`);
+      };
+      const armIdle = () => {
+        cancelIdle();
+        if (views > 0) return;
+        const token = idleToken;
+        idleTimer = setTimeout(() => {
+          if (token !== idleToken || views > 0) return;
+          chain = chain.then(() => teardownRuntime()).catch((error) => {
+            console.warn(`[plugin-manager] idle teardown failed: ${name}`, error);
+          });
+        }, IDLE_RELEASE_MS);
+      };
+      pluginInstance.retainRuntime = () => {
+        views += 1;
+        cancelIdle();
+      };
+      pluginInstance.releaseRuntime = () => {
+        views = Math.max(0, views - 1);
+        if (views === 0) armIdle();
+      };
+      const startWujie = async () => {
       let entryUrl = getEntryUrl(name, '/index.html');
       console.log('entryUrl', entryUrl);
       if (html) {
@@ -194,6 +237,26 @@ export const registerPlugin = async (pluginPath: string) => {
           console.warn(`[plugin-manager] plugin main ready warning: ${name}`, error);
         });
       }
+      };
+      pluginInstance.ensureRuntime = () => {
+        cancelIdle();
+        const task = chain.then(() => {
+          pending ??= (async () => {
+            await registerBackend();
+            if (html || template === 'listView' || manifest.main) {
+              await startWujie();
+            }
+          })().catch((err) => {
+            pending = undefined;
+            throw err;
+          });
+          return pending;
+        });
+        chain = task.then(() => {}, () => {});
+        return task.finally(() => {
+          if (views === 0) armIdle();
+        });
+      };
     }
     plugins.set(pkg.name, pluginInstance);
     return pluginInstance;
@@ -385,6 +448,20 @@ export function getPrimaryAction(command: IPluginCommand): IAction {
   return { name: command.name, title: command.title, icon: command.icon };
 }
 
+/** 搜索结果持有的是 getPlugins 的浅拷贝，运行时字段写在注册表里的原对象上 */
+export const activatePlugin = async (owner: IRunningPlugin) => {
+  const live = plugins.get(owner.manifest.name) ?? owner;
+  await live.ensureRuntime?.();
+  if (live !== owner) {
+    owner.entryUrl = live.entryUrl;
+    owner.events = live.events;
+    owner.plugin = live.plugin;
+    owner.hostCommands = live.hostCommands;
+    owner.hostReady = live.hostReady;
+  }
+  return live;
+};
+
 export const dispatchPluginAction = async (
   owner: IRunningPlugin,
   command: IPluginCommand,
@@ -396,6 +473,7 @@ export const dispatchPluginAction = async (
   if (count) {
     popView({ count });
   }
+  await activatePlugin(owner);
   await Promise.resolve(owner.plugin?.onAction?.(command, action, query, options));
 };
 
@@ -420,6 +498,7 @@ export const enterCommand = async (owner: IRunningPlugin, command: IPluginComman
   if (count) {
     popView({ count });
   }
+  await activatePlugin(owner);
   const primary = getPrimaryAction(command);
   if (command.mode === 'none' || !command.mode) {
     await Promise.resolve(owner.plugin?.onAction?.(command, primary, query, options));

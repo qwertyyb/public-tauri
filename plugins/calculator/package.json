@@ -15,6 +15,7 @@
     "title": "计算器",
     "subtitle": "快捷计算表达式",
     "icon": "./assets/icon.png",
+    "runtime": "host",
     "main": "./dist/index.js",
     "template": "listView",
     "commands": [

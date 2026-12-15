@@ -15,6 +15,7 @@
     "title": "转换",
     "subtitle": "单位、金额、时间转换",
     "icon": "./assets/icon.png",
+    "runtime": "host",
     "main": "dist/preload.js"
   },
   "devDependencies": {

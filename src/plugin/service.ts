@@ -1,5 +1,5 @@
 import fuzzysort from 'fuzzysort';
-import { dispatchPluginAction, enterCommand, getPlugins } from './manager';
+import { activatePlugin, dispatchPluginAction, enterCommand, getPlugins } from './manager';
 import { resultsMap } from './store';
 import { getLocalPath, hanziToPinyin, htmlEscape } from './utils';
 import { AsyncFile, type IAction, type ICommandFileMatch, type ICommandTextMatch, type ICommand as IPluginCommand, type ICommandActionOptions } from '@public-tauri/schema';
@@ -202,10 +202,13 @@ export const handleQuery = async (input: { keyword: string, files?: File[] }) =>
   return results;
 };
 
-export const handleSelect = (command: IPluginCommand, keyword: string) => {
+export const handleSelect = async (command: IPluginCommand, keyword: string) => {
   const rp = resultsMap.get(command);
   if (!rp) return;
   const query = rp.query ?? keyword;
+  if (rp.owner.manifest.main) {
+    await activatePlugin(rp.owner);
+  }
   return rp.owner.plugin?.onSelect?.(rp.command, query, { from: 'search', match: rp.match, result: rp.result });
 };
 
@@ -222,6 +225,7 @@ export const handleAction = async (command: IPluginCommand, action: IAction, key
   const rp = resultsMap.get(command);
   if (!rp) return;
   const query = rp.query ?? keyword;
+  await activatePlugin(rp.owner);
   const options: ICommandActionOptions = {
     from: 'search',
     match: rp.match,

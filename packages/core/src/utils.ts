@@ -91,6 +91,7 @@ export const unregisterServerModule = logger.wrap(
       headers: {
         'Content-Type': 'application/json',
       },
+      body: JSON.stringify({ name }),
     });
     const { errCode, errMsg, data } = await r.json();
     if (errCode !== 0) {

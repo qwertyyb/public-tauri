@@ -35,7 +35,7 @@ function resolvePluginWorkerModuleUrl() {
   return pathToFileURL(abs);
 }
 
-const callPending = new Map<number, { res: (v: unknown) => void, rej: (e: Error) => void }>();
+const callPending = new Map<number, { name: string, res: (v: unknown) => void, rej: (e: Error) => void }>();
 let callId = 0;
 const nextCallId = () => {
   callId += 1;
@@ -160,7 +160,7 @@ async function startPluginWorkerInternal(name: string): Promise<void> {
       console.error(`[public-plugin] worker exit: ${name}`, code);
     }
     const st = plugins.get(name);
-    if (!st) return;
+    if (!st || st.worker !== w) return;
     resetPluginWorkerLifecycle(st);
   });
 
@@ -192,19 +192,17 @@ async function startPluginWorkerInternal(name: string): Promise<void> {
   try {
     await loadP;
     state = plugins.get(name);
-    if (state) {
+    if (state?.worker === w) {
       state.serverReady = true;
       state.serverReadyError = undefined;
     }
   } catch (e) {
     const err = e instanceof Error ? e : new Error(String(e));
     state = plugins.get(name);
-    if (state) {
+    if (state?.worker === w) {
       state.serverReadyError = err.message;
       state.serverReady = false;
-      if (state.worker === w) {
-        state.worker = undefined;
-      }
+      state.worker = undefined;
     }
     try {
       w.terminate();
@@ -317,13 +315,13 @@ async function callRegisteredPlugin(name: string, method: string, args: any[]) {
   if (!after.worker || !after.serverReady) {
     throw new Error(`插件 ${name} 未在 Worker 中加载`);
   }
-  return callPluginOnWorker(after.worker, method, args);
+  return callPluginOnWorker(name, after.worker, method, args);
 }
 
-function callPluginOnWorker(worker: Worker, method: string, args: any[]) {
+function callPluginOnWorker(name: string, worker: Worker, method: string, args: any[]) {
   const id = nextCallId();
   return new Promise<unknown>((res, rej) => {
-    callPending.set(id, { res, rej });
+    callPending.set(id, { name, res, rej });
     worker.postMessage({ kind: MainToWorker.CHANNEL_INVOKE, id, method, args });
   });
 }
@@ -367,16 +365,27 @@ export const registerPlugin = async (name: string, options: {
   });
 };
 
+const rejectPluginCalls = (name: string, message: string) => {
+  for (const [id, pending] of callPending) {
+    if (pending.name !== name) continue;
+    callPending.delete(id);
+    pending.rej(new Error(message));
+  }
+};
+
 export const unregisterPlugin = (name: string) => {
   const s = plugins.get(name);
   if (s?.socket) {
     s.socket.disconnect(true);
   }
   removeSocket(name);
-  if (s?.worker) {
-    s.worker.terminate();
+  const worker = plugins.get(name)?.worker;
+  if (plugins.get(name)) {
+    plugins.get(name)!.worker = undefined;
   }
   plugins.delete(name);
+  worker?.terminate();
+  rejectPluginCalls(name, `插件 ${name} 已卸载`);
 };
 
 export const updatePlugin = (name: string, options: { staticPaths?: string[], modulePath?: string, cwd?: string }) => {
