@@ -9,6 +9,8 @@ export type PluginShellAction = IAction & { action?: () => void };
 /** 判断是否在插件内，如果在插件内，就通过 wujie 调用，否则就从 core 调用 */
 
 const CORE_API_KEY = Symbol.for('public-core-api');
+/** 宿主加载插件模块前写入。模块初始化时会抓住这份对象，因此每个插件各有自己的 channel。 */
+const HOST_PLUGIN_BRIDGE_KEY = Symbol.for('public-host-plugin-bridge');
 
 declare global {
   interface Window {
@@ -17,17 +19,23 @@ declare global {
     }
     IS_IN_WUJIE_ENV?: boolean
     [CORE_API_KEY]: typeof coreApi
+    [HOST_PLUGIN_BRIDGE_KEY]?: { [key: string]: any }
   }
 }
 
-const isInWujie = !!window.$wujie;
-
-const api: typeof coreApi = window.$wujie?.props as typeof coreApi || window[CORE_API_KEY];
+const pluginBridge = window.$wujie?.props || window[HOST_PLUGIN_BRIDGE_KEY];
+const api: typeof coreApi = pluginBridge as typeof coreApi || window[CORE_API_KEY];
 const getChannel = (): coreApi.PluginChannel => {
-  if (isInWujie && window.$wujie?.props?.channel) {
-    return window.$wujie.props.channel;
-  }
+  if (pluginBridge?.channel) return pluginBridge.channel;
   throw new Error('channel is not supported in current environment');
+};
+
+const callBridge = (name: string, args: unknown[]) => {
+  const fn = pluginBridge?.[name];
+  if (typeof fn !== 'function') {
+    throw new Error(`${name} is not supported in current environment`);
+  }
+  return fn(...args);
 };
 
 export const { clipboard, dialog, mainWindow, fetch, utils, screen, WebviewWindow, Database, storage, showSaveFilePicker, showOpenFilePicker, fs, shell, opener, resolveFileIcon, resolveLocalPath, Webview, NativeWindow } = api || {};
@@ -42,44 +50,29 @@ export const channel: coreApi.PluginChannel = {
 };
 
 export const updateCommands = (commands: ICommand[]): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.updateCommands?.(commands);
-    return;
-  }
-  throw new Error('updateCommands is not supported in current environment');
+  callBridge('updateCommands', [commands]);
 };
 
 export const updateCommand = (name: string, command: Partial<ICommand>): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.updateCommand?.(name, command);
-    return;
-  }
-  throw new Error('updateCommand is not supported in current environment');
+  callBridge('updateCommand', [name, command]);
 };
 
 export type LaunchCommandOptions = { pluginName?: string, commandName: string, query?: string, payload?: any };
 
 export const launchCommand = (options: LaunchCommandOptions): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.launchCommand?.(options);
-    return;
-  }
-  throw new Error('launchCommand is not supported in current environment');
+  callBridge('launchCommand', [options]);
 };
 
 export const getPreferences = <T extends Record<string, any> = Record<string, any>>(): T => {
-  if (isInWujie) {
-    return (window.$wujie?.props?.getPreferences?.() || {}) as T;
+  const read = pluginBridge?.getPreferences;
+  if (typeof read !== 'function') {
+    throw new Error('getPreferences is not supported in current environment');
   }
-  throw new Error('getPreferences is not supported in current environment');
+  return (read() || {}) as T;
 };
 
 export const updateActions = (actions: PluginShellAction[]): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.updateActions?.(actions);
-    return;
-  }
-  throw new Error('setActions is not supported in current environment');
+  callBridge('updateActions', [actions]);
 };
 
 export const definePlugin = (options: (app: {
@@ -90,31 +83,13 @@ export const definePlugin = (options: (app: {
 }) => IPluginLifecycle) => options;
 
 export const updateSearchBarValue = (value: string): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.updateSearchBarValue?.(value);
-    return;
-  }
-  throw new Error('updateSearchBarValue is not supported in current environment');
+  callBridge('updateSearchBarValue', [value]);
 };
 
 export const updateSearchBarVisible = (visible: boolean): void => {
-  if (isInWujie) {
-    window.$wujie?.props?.updateSearchBarVisible?.(visible);
-    return;
-  }
-  throw new Error('updateSearchBarVisible is not supported in current environment');
+  callBridge('updateSearchBarVisible', [visible]);
 };
 
-export const openPluginPreferences = (): void | Promise<void> => {
-  if (isInWujie) {
-    return window.$wujie?.props?.openPluginPreferences?.();
-  }
-  throw new Error('openPluginPreferences is not supported in current environment');
-};
+export const openPluginPreferences = (): void | Promise<void> => callBridge('openPluginPreferences', []);
 
-export const openCommandPreferences = (command: string): void | Promise<void> => {
-  if (isInWujie) {
-    return window.$wujie?.props?.openCommandPreferences?.(command);
-  }
-  throw new Error('openCommandPreferences is not supported in current environment');
-};
+export const openCommandPreferences = (command: string): void | Promise<void> => callBridge('openCommandPreferences', [command]);
