@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T13:54:51.155Z",
+  "generatedAt": "2026-12-16T08:44:58.957Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "1c8b3075dce9d3234a455e1127b5d1ea5a841739"
+    "commit": "a07c7340913c73858b8d07fe3c1938c105132899"
   },
-  "count": 3868,
+  "count": 3869,
   "extensions": [
     {
       "name": "0x0",
@@ -10538,7 +10538,8 @@
       "author": "http.james",
       "contributors": [
         "pernielsentikaer",
-        "mormubis"
+        "mormubis",
+        "adriamontoto"
       ],
       "categories": [
         "Productivity"
@@ -21424,6 +21425,33 @@
           "preferences": []
         },
         {
+          "name": "newTasks",
+          "title": "New Tasks",
+          "subtitle": "awork",
+          "description": "Search open tasks assigned to you in the last seven days",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "myTasks",
+          "title": "My Tasks",
+          "subtitle": "awork",
+          "description": "Search open tasks assigned to you",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "privateTasks",
+          "title": "Private Tasks",
+          "subtitle": "awork",
+          "description": "Search your open private tasks",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "logTime",
           "title": "Log Time",
           "subtitle": "awork",
@@ -21515,7 +21543,16 @@
           "name": "search-templates",
           "title": "Search Templates",
           "subtitle": "AWX",
-          "description": "Browse workflows and job templates in one searchable list and launch a selected one.",
+          "description": "Browse workflows and job templates in one searchable list, filter by type, favorite them and launch a selected one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "favorite-templates",
+          "title": "Favorite Templates",
+          "subtitle": "AWX",
+          "description": "Your favorite workflows and job templates, ready to launch.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -30596,7 +30633,7 @@
     {
       "name": "bitwarden",
       "title": "Bitwarden Vault",
-      "description": "Search your Bitwarden password vault, copy passwords, usernames and TOTP codes, generate passwords, and create or receive Sends.",
+      "description": "Search and edit your Bitwarden password vault, copy passwords, usernames and TOTP codes, generate passwords, and create or receive Sends.",
       "icon": "bitwarden-512.png",
       "author": "jomifepe",
       "contributors": [
@@ -30614,7 +30651,8 @@
         "naokiiida",
         "mabraithwaite",
         "edobry",
-        "just_me"
+        "just_me",
+        "zf_x"
       ],
       "categories": [
         "Security"
@@ -66984,6 +67022,88 @@
           "title": "Password",
           "description": "Basic auth password (optional)",
           "required": false
+        }
+      ]
+    },
+    {
+      "name": "daily-dev",
+      "title": "daily.dev",
+      "description": "Browse your daily.dev feed and popular posts, search developer news, manage bookmarks, and read weekly trends with a daily.dev account.",
+      "icon": "extension-icon.png",
+      "author": "nimrod_kramer",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "News",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/nimrod_kramer/daily-dev",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/daily-dev",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "for-you",
+          "title": "For You Feed",
+          "subtitle": "daily.dev",
+          "description": "Browse your personalized daily.dev feed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "popular",
+          "title": "Popular Posts",
+          "subtitle": "daily.dev",
+          "description": "See what is trending on daily.dev right now.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-posts",
+          "title": "Search Posts",
+          "subtitle": "daily.dev",
+          "description": "Search articles across the publishers daily.dev aggregates.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "bookmarks",
+          "title": "Bookmarks",
+          "subtitle": "daily.dev",
+          "description": "Open the posts you saved on daily.dev.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "trends",
+          "title": "Developer Trends",
+          "subtitle": "daily.dev",
+          "description": "Read this week's rising and cooling developer topics, and what kinds of posts worked.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiToken",
+          "type": "password",
+          "required": true,
+          "title": "Personal Access Token",
+          "description": "Create one at daily.dev/settings/api",
+          "placeholder": "Paste your daily.dev token"
         }
       ]
     },
@@ -118504,7 +118624,7 @@
     {
       "name": "glancecard",
       "title": "Glancecard",
-      "description": "View any GitHub profile or repository as a glancecard in 25 looks, save the SVG, set up README cards, and ask AI for stats. Requires a GitHub account.",
+      "description": "View any GitHub profile, year in review or repository as a glancecard in 25 looks, save the SVG, set up README cards, and ask AI for stats.",
       "icon": "extension-icon.png",
       "author": "Undolog",
       "contributors": [],
@@ -118529,6 +118649,15 @@
           "title": "Profile Card",
           "subtitle": "Glancecard",
           "description": "A GitHub profile's card in every look: yours, or anyone's by login",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "year-card",
+          "title": "Year in Review",
+          "subtitle": "Glancecard",
+          "description": "A GitHub user's year on one card, in every look: yours, or anyone's by login. From 1 December the year so far, before it the year just ended",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -138196,7 +138325,105 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "defaultLayout",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Keyboard Layout",
+          "description": "Keyboard physical layout used when opening the Hotkeys Map",
+          "default": "ANSI",
+          "data": [
+            {
+              "title": "ANSI (US)",
+              "value": "ANSI"
+            },
+            {
+              "title": "ISO (EU / UK)",
+              "value": "ISO"
+            }
+          ]
+        },
+        {
+          "name": "defaultKeymap",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Keymap",
+          "description": "Keyboard letter layout shown on keycaps",
+          "default": "QWERTY",
+          "data": [
+            {
+              "title": "QWERTY",
+              "value": "QWERTY"
+            },
+            {
+              "title": "QWERTZ",
+              "value": "QWERTZ"
+            },
+            {
+              "title": "AZERTY",
+              "value": "AZERTY"
+            },
+            {
+              "title": "Dvorak",
+              "value": "Dvorak"
+            },
+            {
+              "title": "Colemak",
+              "value": "Colemak"
+            }
+          ]
+        },
+        {
+          "name": "defaultProfile",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Keyboard Profile",
+          "description": "Keyboard size shown when opening the Hotkeys Map",
+          "default": "macbook",
+          "data": [
+            {
+              "title": "MacBook (Compact)",
+              "value": "macbook"
+            },
+            {
+              "title": "TKL (F-Row)",
+              "value": "tkl"
+            },
+            {
+              "title": "Full (Numpad)",
+              "value": "full"
+            }
+          ]
+        },
+        {
+          "name": "defaultTheme",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Theme",
+          "description": "Color theme for the Hotkeys Map editor window",
+          "default": "dark",
+          "data": [
+            {
+              "title": "Dark",
+              "value": "dark"
+            },
+            {
+              "title": "Light",
+              "value": "light"
+            }
+          ]
+        },
+        {
+          "name": "hyperIncludeShift",
+          "type": "checkbox",
+          "required": false,
+          "title": "Hyper Key Includes Shift",
+          "description": "Whether your Raycast Hyper Key includes Shift (⌃⌥⇧⌘ instead of ⌃⌥⌘)",
+          "label": "Treat ⌃⌥⇧⌘ as Hyper Key",
+          "default": false
+        }
+      ]
     },
     {
       "name": "hotspot-meter",
@@ -143427,7 +143654,7 @@
     {
       "name": "infakt",
       "title": "InFakt",
-      "description": "Search and create invoices in inFakt, the Polish invoicing service, and search clients and products or create products with calculated prices.",
+      "description": "Search and create invoices in inFakt, the Polish invoicing service, and manage clients and products with calculated prices.",
       "icon": "infakt-icon.png",
       "author": "teziovsky",
       "contributors": [],
@@ -143436,7 +143663,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/teziovsky/infakt",
       "source": {
         "type": "github-monorepo",
@@ -143451,7 +143680,13 @@
           "subtitle": "inFakt",
           "description": "Search invoices by number or client.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "faktura",
+            "faktury",
+            "szukaj",
+            "wyszukaj",
+            "proforma"
+          ],
           "preferences": []
         },
         {
@@ -143460,7 +143695,15 @@
           "subtitle": "inFakt",
           "description": "Create a new invoice for specific client.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "faktura",
+            "fakturę",
+            "wystaw",
+            "nowa",
+            "dodaj",
+            "utwórz",
+            "proforma"
+          ],
           "preferences": []
         },
         {
@@ -143469,7 +143712,30 @@
           "subtitle": "inFakt",
           "description": "Search clients by company name.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "klient",
+            "klienci",
+            "kontrahent",
+            "kontrahenci",
+            "szukaj",
+            "wyszukaj"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "create_client",
+          "title": "Create Client",
+          "subtitle": "inFakt",
+          "description": "Create a new client with their default payment term.",
+          "mode": "view",
+          "keywords": [
+            "klient",
+            "klienta",
+            "kontrahent",
+            "nowy",
+            "dodaj",
+            "utwórz"
+          ],
           "preferences": []
         },
         {
@@ -143478,7 +143744,15 @@
           "subtitle": "inFakt",
           "description": "Search products by name.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "produkt",
+            "produkty",
+            "towar",
+            "usługa",
+            "usługi",
+            "szukaj",
+            "wyszukaj"
+          ],
           "preferences": []
         },
         {
@@ -143487,7 +143761,14 @@
           "subtitle": "inFakt",
           "description": "Create a new product with automatically calculated prices.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "produkt",
+            "towar",
+            "usługa",
+            "nowy",
+            "dodaj",
+            "utwórz"
+          ],
           "preferences": []
         }
       ],
@@ -146706,7 +146987,7 @@
     {
       "name": "ip-geolocation",
       "title": "IP Geolocation",
-      "description": "Show your local and public IPv4 and IPv6 address, look up geolocation for any IP or domain, and compare six IP geolocation providers.",
+      "description": "Show your local and public IPv4 and IPv6 address, look up geolocation for any IP or domain, and compare seven IP geolocation providers.",
       "icon": "extension-icon.png",
       "author": "koinzhang",
       "contributors": [
@@ -146743,7 +147024,7 @@
           "name": "compare-ip-providers",
           "title": "Compare IP Providers",
           "subtitle": "IP Geolocation",
-          "description": "Look up an IP address at six geolocation providers and see where they agree or differ.",
+          "description": "Look up an IP address at seven geolocation providers and see where they agree or differ.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -147033,10 +147314,12 @@
     {
       "name": "ipcheck-ing",
       "title": "IPCheck",
-      "description": "Show your local and public IP addresses, look up the location, ISP and network of any IP, and keep your current IP in the menu bar.",
+      "description": "Show your local and public IP addresses, look up the location, ISP and network of any IP, and keep your current IP in the menu bar or a widget.",
       "icon": "ipchecking.png",
       "author": "jason5ng32",
-      "contributors": [],
+      "contributors": [
+        "radouane-tamouss"
+      ],
       "categories": [
         "Developer Tools"
       ],
@@ -249392,7 +249675,8 @@
         "nagauta",
         "xmok",
         "danieldeichfuss",
-        "ridemountainpig"
+        "ridemountainpig",
+        "alexi.build"
       ],
       "categories": [
         "Developer Tools"
@@ -264646,10 +264930,12 @@
     {
       "name": "rex-mission-control",
       "title": "Rex Mission Control",
-      "description": "Search and manage your Rex terminal sessions, monitor their activity and pilot your agents.",
+      "description": "See every Rex session and tab with its status, jump to the one that needs you, and open projects in their sessions.",
       "icon": "icon.png",
       "author": "jasonshanks",
-      "contributors": [],
+      "contributors": [
+        "marckohlbrugge"
+      ],
       "categories": [
         "Developer Tools"
       ],
@@ -264668,7 +264954,7 @@
         {
           "name": "sessions",
           "title": "Rex Sessions",
-          "description": "Filter Rex terminal sessions and open the selected one",
+          "description": "See every session and tab with its status, go to the one that needs you, and manage sessions on this Mac and other hosts.",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -264678,22 +264964,13 @@
               "description": "Show each session's tabs when Rex Sessions opens.",
               "type": "checkbox",
               "label": "Toggle Tabs",
-              "default": false,
+              "default": true,
               "required": false
-            }
-          ]
-        },
-        {
-          "name": "activity",
-          "title": "Rex Activity",
-          "description": "See current activity across Rex panes and jump to a pane",
-          "mode": "view",
-          "keywords": [],
-          "preferences": [
+            },
             {
               "name": "showStatusIcon",
               "title": "Status",
-              "description": "Show the status icon on each activity row.",
+              "description": "Show the status icon on each row.",
               "type": "checkbox",
               "label": "Icon",
               "default": true,
@@ -264701,11 +264978,28 @@
             },
             {
               "name": "showStatusText",
-              "description": "Show the status text on each activity row.",
+              "description": "Show the status text on each row.",
               "type": "checkbox",
               "label": "Text",
               "default": true,
               "required": false
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "title": "Rex Projects",
+          "description": "Find a project and open a new tab in its Rex session, creating the session if needed.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "projectFolders",
+              "title": "Projects Folders",
+              "description": "Comma-separated folders whose git repos are your projects. Leave empty to use whichever of ~/Code, ~/Projects, ~/Developer, ~/dev, ~/src, ~/repos, ~/git, ~/GitHub, ~/Documents/GitHub and ~/workspace exist.",
+              "type": "textfield",
+              "required": false,
+              "placeholder": "~/Code, ~/Projects"
             }
           ]
         }
@@ -264714,9 +265008,26 @@
         {
           "name": "cliPath",
           "title": "Rex CLI Path",
-          "description": "Path to the rex executable. Overrides PATH lookup.",
+          "description": "Path to the rex executable. Leave empty to find the one Rex installs.",
           "type": "file",
           "required": false
+        },
+        {
+          "name": "command",
+          "title": "New Tab Command",
+          "description": "Typed into each new tab, such as claude or nvim. Leave empty for a plain shell.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "claude"
+        },
+        {
+          "name": "otherHosts",
+          "title": "Other Hosts",
+          "label": "Include sessions and projects on other Rex hosts",
+          "description": "Also list what is on the other hosts Rex knows, and open it in this Mac's Rex app.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
         }
       ]
     },
@@ -288524,7 +288835,7 @@
     {
       "name": "somafm",
       "title": "SomaFM",
-      "description": "Browse and play SomaFM internet radio stations by genre, save favorites, see what's playing and control playback from the menu bar.",
+      "description": "Browse SomaFM stations, save favorites and control playback from the menu bar or Root Search widgets.",
       "icon": "extension-icon.png",
       "author": "mwarger",
       "contributors": [],
@@ -292341,7 +292652,8 @@
         "xilopaint",
         "alexi.build",
         "luarmr",
-        "radouane-tamouss"
+        "radouane-tamouss",
+        "ViGeng"
       ],
       "categories": [
         "Applications",
@@ -292367,9 +292679,66 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "history",
+          "title": "Speed Test History",
+          "description": "Browse the speed tests saved on this computer",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "historySize",
+          "type": "dropdown",
+          "required": false,
+          "title": "History Size",
+          "description": "Maximum number of tests to keep. Off stops saving new tests; existing tests still follow the age limit.",
+          "default": "50",
+          "data": [
+            {
+              "title": "Off",
+              "value": "0"
+            },
+            {
+              "title": "Last 10 Tests",
+              "value": "10"
+            },
+            {
+              "title": "Last 50 Tests",
+              "value": "50"
+            },
+            {
+              "title": "Last 100 Tests",
+              "value": "100"
+            },
+            {
+              "title": "Custom",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "name": "historyCustomSize",
+          "type": "textfield",
+          "required": false,
+          "title": "Custom History Size",
+          "description": "Whole number from 1 to 1000, used when History Size is Custom.",
+          "default": "50",
+          "placeholder": "50"
+        },
+        {
+          "name": "historyRetentionDays",
+          "type": "textfield",
+          "required": false,
+          "title": "History Retention Days",
+          "description": "Remove tests this many days old (1–3650). Leave blank or enter 0 for no age limit.",
+          "default": "0",
+          "placeholder": "0"
+        }
+      ]
     },
     {
       "name": "spell",
@@ -295110,7 +295479,8 @@
         "0xdhrv",
         "stefanbd",
         "vedant_mahajan",
-        "docmaddog"
+        "docmaddog",
+        "richard_voigtmann"
       ],
       "categories": [
         "Media",
@@ -328860,6 +329230,18 @@
           "preferences": []
         },
         {
+          "name": "send-feedback",
+          "title": "Send Feedback to Tuple",
+          "description": "Share an idea, bug report, or suggestion with the Tuple team.",
+          "mode": "view",
+          "keywords": [
+            "bug",
+            "suggestion",
+            "feature request"
+          ],
+          "preferences": []
+        },
+        {
           "name": "send-reaction",
           "title": "Send Reaction",
           "description": "Choose a sound or webcam reaction from your installed Tuple CLI and send it to the active call.",
@@ -343108,6 +343490,15 @@
           "label": "Show Modified Date",
           "description": "Show last modified date in list rows.",
           "default": true
+        },
+        {
+          "name": "showHidden",
+          "type": "checkbox",
+          "required": false,
+          "title": "",
+          "label": "Show Hidden Items",
+          "description": "Show hidden files and folders.",
+          "default": false
         }
       ]
     },
