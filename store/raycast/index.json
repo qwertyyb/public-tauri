@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T00:01:12.140Z",
+  "generatedAt": "2026-12-17T22:01:50.924Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "3423431838764853c3116649be1e068a1cc270db"
+    "commit": "f50b00984598cb6a784910f6245cabc5e1ef020a"
   },
-  "count": 3874,
+  "count": 3884,
   "extensions": [
     {
       "name": "0x0",
@@ -237,7 +237,6 @@
         "litomore",
         "vimtor",
         "pavelas",
-        "Logan-8f",
         "tharropoulos",
         "adriamontoto"
       ],
@@ -28544,6 +28543,161 @@
       ]
     },
     {
+      "name": "birdcom",
+      "title": "Bird",
+      "description": "Send email, SMS, WhatsApp, and Apple Messages with a Bird account, search messages and templates, manage domains, and track channel metrics.",
+      "icon": "bird-rounded.png",
+      "author": "birddev",
+      "contributors": [],
+      "categories": [
+        "Communication",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/birddev/birdcom",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/birdcom",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "connection",
+          "title": "Connect Workspace",
+          "subtitle": "Bird",
+          "description": "Sign in, configure an access key, or check your workspace connection.",
+          "mode": "view",
+          "keywords": [
+            "login",
+            "oauth",
+            "api key",
+            "auth",
+            "status",
+            "account",
+            "connect bird"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "messages",
+          "title": "Search Messages",
+          "subtitle": "Bird",
+          "description": "Search messages and inspect delivery status.",
+          "mode": "view",
+          "keywords": [
+            "browse",
+            "email",
+            "sms",
+            "whatsapp",
+            "delivery",
+            "status",
+            "logs"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "send-message",
+          "title": "Send Message",
+          "subtitle": "Bird",
+          "description": "Send an email, SMS, WhatsApp, or Apple message.",
+          "mode": "view",
+          "keywords": [
+            "email",
+            "sms",
+            "whatsapp",
+            "apple",
+            "text",
+            "compose"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "templates",
+          "title": "Search Templates",
+          "subtitle": "Bird",
+          "description": "Search templates and use them in a message.",
+          "mode": "view",
+          "keywords": [
+            "browse",
+            "email",
+            "sms",
+            "whatsapp",
+            "approved"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "apple-conversations",
+          "title": "Search Apple Conversations",
+          "subtitle": "Bird",
+          "description": "Search existing Apple Messages conversations and reply.",
+          "mode": "view",
+          "keywords": [
+            "browse",
+            "amb",
+            "reply",
+            "business chat",
+            "imessage"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "domains",
+          "title": "Search Domains",
+          "subtitle": "Bird",
+          "description": "Search sending domains, add domains, inspect DNS records, and check verification.",
+          "mode": "view",
+          "keywords": [
+            "manage",
+            "browse",
+            "dns",
+            "sender",
+            "verification",
+            "dkim",
+            "spf",
+            "dmarc"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "open-bird",
+          "title": "Open Dashboard",
+          "subtitle": "Bird",
+          "description": "Open the Bird dashboard.",
+          "mode": "no-view",
+          "keywords": [
+            "open bird",
+            "messagebird",
+            "workspace",
+            "web"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "api_key",
+          "title": "Access Key",
+          "description": "Optional. Leave blank to sign in with Connect Workspace. A saved key takes precedence over OAuth. The region is detected automatically.",
+          "type": "password",
+          "placeholder": "bk_eu1_…",
+          "required": false
+        },
+        {
+          "name": "default_email_from",
+          "title": "Default Email Sender",
+          "description": "Optional. Pre-fills From when composing an email, such as Ava <ava@mail.example.com>.",
+          "type": "textfield",
+          "placeholder": "Ava <ava@mail.example.com>",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "bit-parser",
       "title": "Bit Parser",
       "description": "Inspect the individual bits of decimal, HEX or binary values, such as fault codes, status words and flags, in 8 to 64-bit widths.",
@@ -34115,6 +34269,86 @@
       ]
     },
     {
+      "name": "brello",
+      "title": "Brello",
+      "description": "Check your Mac's health, top processes, space to free and latest downloads, and search your files, with the paid Brello app for Mac.",
+      "icon": "icon.png",
+      "author": "rehan47-star",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/rehan47-star/brello",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/brello",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "mac-health",
+          "title": "Mac Health Checkup",
+          "subtitle": "Brello",
+          "description": "Your Mac's health score, what needs attention and how each area is doing.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "top-processes",
+          "title": "Top Processes",
+          "subtitle": "Brello",
+          "description": "The apps and processes using the most CPU or memory right now.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-files",
+          "title": "Search Files",
+          "subtitle": "Brello",
+          "description": "Find your files in your own words, like \"pdfs from last week\" or \"large videos\".",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "clean-up",
+          "title": "Space to Free",
+          "subtitle": "Brello",
+          "description": "What Brello's Clean up found that could free space, with sizes and examples.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "latest-downloads",
+          "title": "Latest Downloads",
+          "subtitle": "Brello",
+          "description": "The files that arrived in Downloads most recently, newest first.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "brelloApp",
+          "title": "Brello App",
+          "description": "Choose Brello if it isn't in the Applications folder.",
+          "type": "appPicker",
+          "required": false,
+          "default": "ai.brello.lite"
+        }
+      ]
+    },
+    {
       "name": "brello-super",
       "title": "Brello Super",
       "description": "Compress videos and PDFs, merge PDFs, remove backgrounds, convert images, make GIFs and translate files with the paid Brello Super app for Mac.",
@@ -35189,6 +35423,421 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "brim",
+      "title": "Brim",
+      "description": "See usage limits for Claude Code, Codex, Cursor and more through Brim or Claude Code's live feed, plus Claude Code tokens and costs.",
+      "icon": "extension-icon.png",
+      "author": "purv_taparia",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/purv_taparia/brim",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/brim",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "see-usage",
+          "title": "See Usage",
+          "subtitle": "Brim",
+          "description": "Usage limits for every agent connected to Brim, plus tokens and cost",
+          "mode": "view",
+          "keywords": [
+            "cc",
+            "agent usage",
+            "agent monitor",
+            "claude code usage",
+            "ai usage",
+            "usage limits",
+            "rate limit",
+            "tokens",
+            "cost",
+            "codex",
+            "cursor",
+            "chatgpt"
+          ],
+          "preferences": [
+            {
+              "name": "showUsageLimits",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Usage Limits",
+              "description": "Limits for every agent connected to Brim.",
+              "default": true
+            },
+            {
+              "name": "showToday",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Today",
+              "description": "Daily tokens and costs.",
+              "default": true
+            },
+            {
+              "name": "showThisWeek",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show This Week",
+              "description": "Weekly totals and comparisons.",
+              "default": true
+            },
+            {
+              "name": "showThisMonth",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show This Month",
+              "description": "Monthly totals and comparisons.",
+              "default": true
+            },
+            {
+              "name": "showSessions",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Sessions",
+              "description": "Recent usage sessions.",
+              "default": true
+            },
+            {
+              "name": "showCosts",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Costs",
+              "description": "Total spending and costs by model.",
+              "default": true
+            },
+            {
+              "name": "showModels",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Models",
+              "description": "Tokens and costs by model.",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "menubar-ccusage",
+          "title": "Claude Usage in Menu Bar",
+          "subtitle": "Brim",
+          "description": "Show Claude Code usage in menu bar",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "menuBarTitle",
+              "type": "dropdown",
+              "required": false,
+              "title": "Menu Bar Status",
+              "description": "What to display as text next to the icon in the menu bar",
+              "default": "todayUsage",
+              "data": [
+                {
+                  "title": "Today's Usage (Cost + Tokens)",
+                  "value": "todayUsage"
+                },
+                {
+                  "title": "Today's Cost",
+                  "value": "todayCost"
+                },
+                {
+                  "title": "Weekly Cost",
+                  "value": "weeklyCost"
+                },
+                {
+                  "title": "Monthly Cost",
+                  "value": "monthlyCost"
+                },
+                {
+                  "title": "Today's Tokens",
+                  "value": "todayTokens"
+                },
+                {
+                  "title": "5-Hour Limit",
+                  "value": "fiveHour"
+                },
+                {
+                  "title": "7-Day Limit",
+                  "value": "sevenDay"
+                },
+                {
+                  "title": "Highest Utilization",
+                  "value": "utilization"
+                },
+                {
+                  "title": "Block Projection",
+                  "value": "blockProjection"
+                },
+                {
+                  "title": "None",
+                  "value": "none"
+                }
+              ]
+            },
+            {
+              "name": "menuBarIconStyle",
+              "type": "dropdown",
+              "required": false,
+              "title": "Menu Bar Icon Style",
+              "description": "Choose whether the menu bar icon uses the extension artwork or a native monochrome Raycast icon",
+              "default": "color",
+              "data": [
+                {
+                  "title": "Color",
+                  "value": "color"
+                },
+                {
+                  "title": "Monochrome",
+                  "value": "monochrome"
+                },
+                {
+                  "title": "Pie Chart",
+                  "value": "pie"
+                }
+              ]
+            },
+            {
+              "name": "progressBarStyle",
+              "type": "dropdown",
+              "required": false,
+              "title": "Progress Bar Style",
+              "description": "Visual style for rate limit progress bars",
+              "default": "solid",
+              "data": [
+                {
+                  "title": "Solid (█░)",
+                  "value": "solid"
+                },
+                {
+                  "title": "Dots (●○)",
+                  "value": "dots"
+                },
+                {
+                  "title": "Segmented (▮▯)",
+                  "value": "segmented"
+                },
+                {
+                  "title": "Squares (■□)",
+                  "value": "squares"
+                },
+                {
+                  "title": "Diamonds (◆◇)",
+                  "value": "diamonds"
+                },
+                {
+                  "title": "Stars (★☆)",
+                  "value": "stars"
+                },
+                {
+                  "title": "Braille (⣿⣀)",
+                  "value": "braille"
+                },
+                {
+                  "title": "Blocks (▰▱)",
+                  "value": "blocks"
+                },
+                {
+                  "title": "ASCII (#-)",
+                  "value": "ascii"
+                },
+                {
+                  "title": "Pies (◔)",
+                  "value": "pies"
+                }
+              ]
+            },
+            {
+              "name": "menuBarTimeRemaining",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Time Remaining",
+              "description": "Show 5-hour session time remaining next to the menu bar title",
+              "default": false
+            },
+            {
+              "name": "menuBarTimeRemainingFormat",
+              "type": "textfield",
+              "required": false,
+              "title": "Time Remaining Format",
+              "description": "Format string for time remaining. Placeholders: {h} hours, {m} minutes, {M} total minutes, {h.f} fractional hours. Example: {h}h{m}m → 1h23m",
+              "default": "{h}h{m}m",
+              "placeholder": "e.g., {h}h{m}m or {M}m or {h.f}h"
+            },
+            {
+              "name": "sectionRateLimits",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Rate Limits",
+              "description": "Show the rate limits section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionTodayUsage",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Today's Usage",
+              "description": "Show today's usage section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionThisWeek",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show This Week",
+              "description": "Show this week's usage section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionMonthlyUsage",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Monthly Usage",
+              "description": "Show the monthly usage section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionTotalUsage",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Total Usage",
+              "description": "Show the total usage section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionCurrentBlock",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Current Block",
+              "description": "Show the current block section in the menu bar dropdown",
+              "default": true
+            },
+            {
+              "name": "sectionWorkingTime",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Working Time",
+              "description": "Show the working time section in the menu bar dropdown",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "claude-code-stats",
+          "title": "Claude Code Stats",
+          "subtitle": "Brim",
+          "description": "Update command subtitle with Claude Code usage data",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "subtitleTemplate",
+              "type": "textfield",
+              "required": false,
+              "title": "Subtitle Template",
+              "description": "Template for the subtitle. Available placeholders: {dailyCost}, {dailyTokens}, {dailyInputTokens}, {dailyOutputTokens}, {dailyRatio}, {monthlyCost}, {monthlyTokens}, {monthlyRatio}, {usageLimit}",
+              "default": "Today: {dailyCost}",
+              "placeholder": "e.g. Today: {dailyCost} · Month: {monthlyCost}"
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "defaultView",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default View",
+          "description": "Choose the default section to display when opening the extension",
+          "default": "usage-limits",
+          "data": [
+            {
+              "title": "Today Usage",
+              "value": "today"
+            },
+            {
+              "title": "This Week",
+              "value": "week"
+            },
+            {
+              "title": "This Month",
+              "value": "month"
+            },
+            {
+              "title": "Session Usage",
+              "value": "session"
+            },
+            {
+              "title": "Cost Analysis",
+              "value": "cost"
+            },
+            {
+              "title": "Model Breakdown",
+              "value": "model"
+            },
+            {
+              "title": "Usage Limits",
+              "value": "usage-limits"
+            }
+          ]
+        },
+        {
+          "name": "usageLimitsRefreshInterval",
+          "type": "dropdown",
+          "required": false,
+          "title": "Usage Limits Refresh Interval",
+          "description": "How often to refresh usage limits data",
+          "default": "60",
+          "data": [
+            {
+              "title": "30 seconds",
+              "value": "30"
+            },
+            {
+              "title": "1 minute (Recommended)",
+              "value": "60"
+            },
+            {
+              "title": "2 minutes",
+              "value": "120"
+            },
+            {
+              "title": "5 minutes",
+              "value": "300"
+            },
+            {
+              "title": "10 minutes",
+              "value": "600"
+            }
+          ]
+        },
+        {
+          "name": "showRemainingUsage",
+          "type": "dropdown",
+          "required": false,
+          "title": "Usage Display Mode",
+          "description": "Whether percentages in the menu bar title and progress bars show consumed usage or remaining capacity",
+          "default": "consumed",
+          "data": [
+            {
+              "title": "Consumed",
+              "value": "consumed"
+            },
+            {
+              "title": "Remaining",
+              "value": "remaining"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "bring",
@@ -43236,6 +43885,311 @@
       ]
     },
     {
+      "name": "chatacademia",
+      "title": "ChatAcademia",
+      "description": "Search academic papers and grants, verify citations and run research tools from your ChatAcademia account.",
+      "icon": "icon.png",
+      "author": "orchestero",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Documentation",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/orchestero/chatacademia",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/chatacademia",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-papers",
+          "title": "Search Papers",
+          "subtitle": "ChatAcademia",
+          "description": "Search academic papers across PubMed, OpenAlex, Crossref, arXiv and more, then open, save or cite them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "verify-citations",
+          "title": "Verify Citations",
+          "subtitle": "ChatAcademia",
+          "description": "Check that up to five references exist in Crossref, OpenAlex, Semantic Scholar and arXiv.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-grants",
+          "title": "Search Grants",
+          "subtitle": "ChatAcademia",
+          "description": "Find funding opportunities on Grants.gov and funded projects in NIH RePORTER, CORDIS and UKRI.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "saved-papers",
+          "title": "Saved Papers",
+          "subtitle": "ChatAcademia",
+          "description": "Browse the papers you saved, copy citations or export them as BibTeX or RIS.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "research-tools",
+          "title": "Research Tools",
+          "subtitle": "ChatAcademia",
+          "description": "Run ChatAcademia research tools: question design, search strategies, study design, synthesis, writing and grant fit.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "brainstorm-research-questions",
+          "title": "Brainstorm Research Questions",
+          "subtitle": "ChatAcademia",
+          "description": "Generate candidate research questions for a topic with rationale and feasibility.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "refine-research-question",
+          "title": "Refine Research Question",
+          "subtitle": "ChatAcademia",
+          "description": "Sharpen a research question's scope, constructs and feasibility.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "summarize-academic-text",
+          "title": "Summarize Academic Text",
+          "subtitle": "ChatAcademia",
+          "description": "Summarize the selected paper text or abstract into findings, methods and open questions.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "improve-academic-writing",
+          "title": "Improve Academic Writing",
+          "subtitle": "ChatAcademia",
+          "description": "Revise the selected text for clarity and academic style while keeping facts and citations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "evaluate-research-claim",
+          "title": "Evaluate Research Claim",
+          "subtitle": "ChatAcademia",
+          "description": "Assess whether supplied evidence supports, refutes or is insufficient for a claim.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "review-manuscript",
+          "title": "Review Manuscript",
+          "subtitle": "ChatAcademia",
+          "description": "Get draft peer-review feedback on a manuscript: strengths and major and minor issues.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "research-workflows",
+          "title": "Research Workflows",
+          "subtitle": "ChatAcademia",
+          "description": "Get step-by-step guidance for literature overviews, hallucination checks, mock peer review and more.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-chatacademia",
+          "title": "Ask ChatAcademia",
+          "subtitle": "ChatAcademia",
+          "description": "Open a new academic chat in ChatAcademia with your question on the clipboard.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "account",
+          "title": "Manage Account",
+          "subtitle": "ChatAcademia",
+          "description": "See your ChatAcademia plan, credits, recent requests and memory, or sign out.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "credits-menu-bar",
+          "title": "Credits in Menu Bar",
+          "subtitle": "ChatAcademia",
+          "description": "Show your ChatAcademia credits, recent searches and saved papers in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "send-feedback",
+          "title": "Send Feedback",
+          "subtitle": "ChatAcademia",
+          "description": "Send a bug report, idea or question to the ChatAcademia team.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "sources",
+          "title": "Default Databases",
+          "description": "Databases Search Papers uses unless you pick others in the search bar.",
+          "type": "dropdown",
+          "required": false,
+          "default": "balanced",
+          "data": [
+            {
+              "title": "Balanced (PubMed, OpenAlex, Crossref)",
+              "value": "balanced"
+            },
+            {
+              "title": "Biomedical (PubMed, Europe PMC)",
+              "value": "biomedical"
+            },
+            {
+              "title": "Computing and Physics (arXiv, Semantic Scholar)",
+              "value": "computing"
+            },
+            {
+              "title": "Social Sciences (OpenAlex, Semantic Scholar, Crossref)",
+              "value": "social"
+            },
+            {
+              "title": "Education (ERIC, OpenAlex)",
+              "value": "education"
+            },
+            {
+              "title": "Google Scholar",
+              "value": "scholar"
+            },
+            {
+              "title": "All Databases",
+              "value": "all"
+            }
+          ]
+        },
+        {
+          "name": "resultLimit",
+          "title": "Results per Search",
+          "description": "How many papers or grants a search returns.",
+          "type": "dropdown",
+          "required": false,
+          "default": "10",
+          "data": [
+            {
+              "title": "5",
+              "value": "5"
+            },
+            {
+              "title": "10",
+              "value": "10"
+            },
+            {
+              "title": "20",
+              "value": "20"
+            }
+          ]
+        },
+        {
+          "name": "citationStyle",
+          "title": "Citation Style",
+          "description": "Style used by Copy Citation and Paste Citation.",
+          "type": "dropdown",
+          "required": false,
+          "default": "apa",
+          "data": [
+            {
+              "title": "APA 7",
+              "value": "apa"
+            },
+            {
+              "title": "MLA 9",
+              "value": "mla"
+            },
+            {
+              "title": "Chicago",
+              "value": "chicago"
+            },
+            {
+              "title": "Harvard",
+              "value": "harvard"
+            },
+            {
+              "title": "IEEE",
+              "value": "ieee"
+            },
+            {
+              "title": "Vancouver",
+              "value": "vancouver"
+            },
+            {
+              "title": "BibTeX",
+              "value": "bibtex"
+            },
+            {
+              "title": "RIS",
+              "value": "ris"
+            }
+          ]
+        },
+        {
+          "name": "model",
+          "title": "Research Tool Model",
+          "description": "ChatAcademia model tier for research tools. Pro is the default; Max is the most thorough.",
+          "type": "dropdown",
+          "required": false,
+          "default": "pro",
+          "data": [
+            {
+              "title": "Pro",
+              "value": "pro"
+            },
+            {
+              "title": "Fast",
+              "value": "fast"
+            },
+            {
+              "title": "Max",
+              "value": "max"
+            }
+          ]
+        },
+        {
+          "name": "confirmCredits",
+          "title": "AI Confirmation",
+          "label": "Ask before Raycast AI uses credits",
+          "description": "Raycast AI asks before it runs a ChatAcademia tool that uses credits.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "chatbase",
       "title": "Chatbase",
       "description": "Browse your Chatbase AI chatbot agents, view their settings and read their conversations and messages.",
@@ -50874,7 +51828,7 @@
     {
       "name": "clocky-time-tracker",
       "title": "Clocky - Time Tracker",
-      "description": "Track your work hours on your Mac: clock in and out, log breaks and see your daily and weekly time balance in the menu bar.",
+      "description": "Track work hours, breaks and overtime on your Mac with optional automatic tracking, flexible schedules and reports.",
       "icon": "extension_icon.png",
       "author": "jeffnawroth",
       "contributors": [],
@@ -50895,7 +51849,7 @@
       "commands": [
         {
           "name": "clock-in",
-          "title": "Clock In",
+          "title": "Clock in",
           "subtitle": "Clocky",
           "description": "Starts tracking your work time and records your current session start.",
           "mode": "view",
@@ -50904,9 +51858,9 @@
         },
         {
           "name": "clock-out",
-          "title": "Clock Out",
+          "title": "Clock out",
           "subtitle": "Clocky",
-          "description": "Stops tracking and calculates your total working time including breaks and daily delta.",
+          "description": "Stops tracking and calculates your total working time after breaks and shows your daily delta and projected overtime balance.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -50939,10 +51893,81 @@
           "preferences": []
         },
         {
+          "name": "overtime",
+          "title": "Overtime",
+          "subtitle": "Clocky",
+          "description": "Track overtime, shortfalls, time off in lieu, payouts and corrections across weeks.",
+          "mode": "view",
+          "keywords": [
+            "balance",
+            "flexitime",
+            "Überstunden",
+            "Zeitkonto"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "schedule",
+          "title": "Work Schedule",
+          "subtitle": "Clocky",
+          "description": "Set working hours by weekday and calculate public holidays for a German state.",
+          "mode": "view",
+          "keywords": [
+            "Arbeitszeit",
+            "Wochenplan",
+            "Feiertage",
+            "holidays"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "reports",
+          "title": "Reports",
+          "subtitle": "Clocky",
+          "description": "Review monthly and yearly work, absences and overtime with a spreadsheet export.",
+          "mode": "view",
+          "keywords": [
+            "Monat",
+            "Jahr",
+            "month",
+            "year",
+            "Auswertung"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "backup",
+          "title": "Backup and Restore",
+          "subtitle": "Clocky",
+          "description": "Save a local backup of your Clocky data or restore it from a file.",
+          "mode": "view",
+          "keywords": [
+            "Sicherung",
+            "Wiederherstellen",
+            "import",
+            "export"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "automatic-tracking",
+          "title": "Enable Automatic Tracking",
+          "subtitle": "Clocky",
+          "description": "Enable background tracking of work and breaks from local Mac activity. Manage it in Today. No menu bar required.",
+          "mode": "no-view",
+          "keywords": [
+            "Automatik",
+            "Zeiterfassung",
+            "Hintergrund",
+            "hands-free"
+          ],
+          "preferences": []
+        },
+        {
           "name": "status",
           "title": "Status",
           "subtitle": "Clocky",
-          "description": "Shows your current state (working, paused, or off) and live time delta for today.",
+          "description": "Show an optional menu bar icon and control work and breaks. Automatic tracking runs independently.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -50974,11 +51999,42 @@
           "default": "5",
           "required": false,
           "placeholder": "5",
-          "description": "How many days you typically work each week."
+          "description": "Work days per week, starting on Monday."
+        },
+        {
+          "name": "automaticTrackingWindow",
+          "title": "Automatic Tracking Window",
+          "type": "textfield",
+          "default": "07:00-19:00",
+          "required": false,
+          "placeholder": "07:00-19:00",
+          "description": "Local hours for automatic tracking on scheduled workdays. Run Enable Automatic Tracking once. The menu bar is optional."
+        },
+        {
+          "name": "menuBarDisplay",
+          "title": "Menu Bar Display",
+          "type": "dropdown",
+          "required": false,
+          "default": "icon",
+          "data": [
+            {
+              "title": "Icon Only",
+              "value": "icon"
+            },
+            {
+              "title": "Time Worked Today",
+              "value": "worked"
+            },
+            {
+              "title": "Overtime Balance",
+              "value": "overtime"
+            }
+          ],
+          "description": "Choose what the optional Status command shows. Disable Status to hide it completely."
         },
         {
           "name": "forgotClockOutThresholdMinutes",
-          "title": "Forgot Clock Out After (minutes)",
+          "title": "Forgot Clock Out After (Minutes)",
           "type": "textfield",
           "default": "15",
           "required": false,
@@ -50987,7 +52043,7 @@
         },
         {
           "name": "forgotClockInThresholdMinutes",
-          "title": "Forgot Clock In After (minutes)",
+          "title": "Forgot Clock In After (Minutes)",
           "type": "textfield",
           "default": "30",
           "required": false,
@@ -65832,7 +66888,7 @@
     {
       "name": "custom-ai-chat",
       "title": "Custom AI Chat",
-      "description": "Chat with OpenAI-compatible models, with or without an API key — cloud providers, local servers, or proxies. Each conversation keeps its own context.",
+      "description": "Chat with OpenAI-compatible models using your own keys or local servers, test connections, track usage, and monitor models with widgets.",
       "icon": "extension-icon.png",
       "author": "FTSzw",
       "contributors": [],
@@ -65858,20 +66914,116 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "manage-models",
+          "title": "Manage Models",
+          "description": "Add, edit, or remove models in providers.yaml.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
         {
+          "name": "testTTL",
+          "title": "Connection Test Validity",
+          "description": "How long test results stay valid before re-testing.",
+          "type": "dropdown",
+          "required": false,
+          "default": "24h",
+          "data": [
+            {
+              "title": "1 hour",
+              "value": "1h"
+            },
+            {
+              "title": "6 hours",
+              "value": "6h"
+            },
+            {
+              "title": "12 hours",
+              "value": "12h"
+            },
+            {
+              "title": "24 hours",
+              "value": "24h"
+            },
+            {
+              "title": "3 days",
+              "value": "3d"
+            }
+          ]
+        },
+        {
+          "name": "defaultView",
+          "title": "Default Layout",
+          "description": "Which layout opens on start.",
+          "type": "dropdown",
+          "required": false,
+          "default": "list",
+          "data": [
+            {
+              "title": "All Chats",
+              "value": "list"
+            },
+            {
+              "title": "Single Chat",
+              "value": "detail"
+            },
+            {
+              "title": "Last used",
+              "value": "last"
+            }
+          ]
+        },
+        {
+          "name": "normalLaunchMode",
+          "title": "Launch Behavior",
+          "description": "Conversation to open when launched without a question.",
+          "type": "dropdown",
+          "required": false,
+          "default": "last",
+          "data": [
+            {
+              "title": "Last used",
+              "value": "last"
+            },
+            {
+              "title": "New Chat",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "promptLaunchMode",
+          "title": "Question Launch Behavior",
+          "description": "Conversation to use when launched with a question.",
+          "type": "dropdown",
+          "required": false,
+          "default": "new",
+          "data": [
+            {
+              "title": "New Chat",
+              "value": "new"
+            },
+            {
+              "title": "Last used",
+              "value": "last"
+            }
+          ]
+        },
+        {
           "name": "configPath",
-          "title": "Custom Configuration File",
-          "description": "Optional. Select a providers.yaml file. Takes priority over the path below.",
+          "title": "Custom Config File",
+          "description": "A providers.yaml file to use instead of the path below.",
           "type": "file",
           "required": false
         },
         {
           "name": "defaultConfigPath",
-          "title": "Configuration File Path",
-          "description": "Path to providers.yaml, used when no custom file is selected above.",
+          "title": "Config File Path",
+          "description": "Fallback path to providers.yaml when no file is selected.",
           "placeholder": "~/.config/raycast/ai/providers.yaml",
           "type": "textfield",
           "required": false,
@@ -67269,6 +68421,15 @@
           "title": "This Week",
           "subtitle": "Daily Karte",
           "description": "View this week's activity calendar.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "activity-widgets",
+          "title": "Activity Widgets",
+          "subtitle": "Daily Karte",
+          "description": "Inspect the Day Mosaic or the Activity Overview with daily shares and weekly stacks.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -80275,13 +81436,16 @@
       "icon": "command-icon.png",
       "author": "agustin.prats",
       "contributors": [
-        "rom100maim"
+        "rom100maim",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/agustin.prats/display-modes",
       "source": {
         "type": "github-monorepo",
@@ -84485,7 +85649,8 @@
         "hugodemenez",
         "danieltsam",
         "ray.dhruv",
-        "NormC"
+        "NormC",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Productivity",
@@ -98201,6 +99366,13 @@
       ],
       "preferences": [
         {
+          "name": "ytDlpPath",
+          "type": "file",
+          "required": false,
+          "title": "yt-dlp Path",
+          "description": "The yt-dlp executable. Only needed if it is not found automatically."
+        },
+        {
           "name": "defaultDownloadFolder",
           "type": "directory",
           "required": false,
@@ -107418,7 +108590,9 @@
         "Media"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/jsheffers/frame-crop-art",
       "source": {
         "type": "github-monorepo",
@@ -130226,6 +131400,90 @@
             {
               "title": "Ghostty",
               "value": "Ghostty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "guangna-pen-match",
+      "title": "Guangna Pen Match",
+      "description": "Find matching Guangna marker pens by color, number, or name, and pick screen colors with the Color Picker extension.",
+      "icon": "extension-icon.png",
+      "author": "Decrypt",
+      "contributors": [],
+      "categories": [
+        "Design Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/Decrypt/guangna-pen-match",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/guangna-pen-match",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "pick-pen-color",
+          "title": "Pick Pen Color",
+          "subtitle": "Guangna Pen Match",
+          "description": "Pick a color on screen with Color Picker, then show the closest Guangna pens.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "find-pen",
+          "title": "Find Pen by Color",
+          "subtitle": "Guangna Pen Match",
+          "description": "Type a hex / rgb color or a pen number and see the closest Guangna pens.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "includeMetallic",
+          "title": "Pen Sets",
+          "label": "Include metallic pens (330–377)",
+          "description": "Also suggest pens from the metallic set.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "resultCount",
+          "title": "Number of Matches",
+          "description": "How many pens to list for a color.",
+          "type": "dropdown",
+          "default": "15",
+          "required": false,
+          "data": [
+            {
+              "title": "5",
+              "value": "5"
+            },
+            {
+              "title": "10",
+              "value": "10"
+            },
+            {
+              "title": "15",
+              "value": "15"
+            },
+            {
+              "title": "25",
+              "value": "25"
+            },
+            {
+              "title": "50",
+              "value": "50"
             }
           ]
         }
@@ -178941,7 +180199,7 @@
     {
       "name": "markdown-tasks",
       "title": "Markdown Tasks",
-      "description": "Create, search, and complete tasks in Markdown files, capture tasks with AI, and track them in lists, widgets, and the macOS menu bar.",
+      "description": "Create, search, and complete tasks in Markdown files, manage them from Raycast AI chat, and track them in lists, widgets, and the macOS menu bar.",
       "icon": "extension_icon.png",
       "author": "bailey_jennings",
       "contributors": [],
@@ -178976,151 +180234,6 @@
               "required": false,
               "default": false,
               "description": "Otherwise the project defaults to Inbox."
-            }
-          ]
-        },
-        {
-          "name": "rambleCommand",
-          "title": "Ramble Tasks",
-          "description": "Type or dictate one or many tasks; AI picks projects and dates, applies your corrections, and you review before saving.",
-          "mode": "view",
-          "keywords": [],
-          "preferences": [
-            {
-              "name": "review",
-              "type": "dropdown",
-              "title": "Review Before Saving",
-              "required": false,
-              "default": "always",
-              "description": "Skip review saves a single task straight away when the AI is sure of its project. Several tasks, or anything flagged, still open review.",
-              "data": [
-                {
-                  "title": "Always",
-                  "value": "always"
-                },
-                {
-                  "title": "Skip for a single clear task",
-                  "value": "single"
-                }
-              ]
-            },
-            {
-              "name": "aiModel",
-              "type": "dropdown",
-              "title": "AI Model",
-              "required": false,
-              "default": "anthropic-claude-sonnet-5-5",
-              "description": "Model used to read tasks. Falls back to Raycast's default if this one isn't on your plan.",
-              "data": [
-                {
-                  "title": "Claude Sonnet 5.5 (recommended)",
-                  "value": "anthropic-claude-sonnet-5-5"
-                },
-                {
-                  "title": "Claude Opus 5.5",
-                  "value": "anthropic-claude-opus-5-5"
-                },
-                {
-                  "title": "Claude Fable 5.1",
-                  "value": "anthropic-claude-fable-5-1"
-                },
-                {
-                  "title": "Claude Haiku 5.5 (fast)",
-                  "value": "anthropic-claude-haiku-5-5"
-                },
-                {
-                  "title": "Claude Sonnet 5",
-                  "value": "anthropic-claude-sonnet-5"
-                },
-                {
-                  "title": "GPT-6.1 Sol",
-                  "value": "openai-gpt-6.1-sol"
-                },
-                {
-                  "title": "GPT-6.1 Terra",
-                  "value": "openai-gpt-6.1-terra"
-                },
-                {
-                  "title": "GPT-6 Astra",
-                  "value": "openai-gpt-6-astra"
-                },
-                {
-                  "title": "GPT-6 Sol",
-                  "value": "openai-gpt-6-sol"
-                },
-                {
-                  "title": "GPT-6 Luna",
-                  "value": "openai-gpt-6-luna"
-                },
-                {
-                  "title": "GPT-5.6 Terra",
-                  "value": "openai-gpt-5.6-terra"
-                },
-                {
-                  "title": "GPT-5.6 Luna",
-                  "value": "openai-gpt-5.6-luna"
-                },
-                {
-                  "title": "GPT-5.5",
-                  "value": "openai-gpt-5.5"
-                },
-                {
-                  "title": "GPT-5.5 Instant",
-                  "value": "openai-gpt-5.5-instant"
-                },
-                {
-                  "title": "GPT-5.4 mini",
-                  "value": "openai-gpt-5.4-mini"
-                },
-                {
-                  "title": "Gemini 4 Argon",
-                  "value": "google-gemini-4-argon"
-                },
-                {
-                  "title": "Gemini 3.1 Pro",
-                  "value": "google-gemini-3.1-pro"
-                },
-                {
-                  "title": "Gemini 3.8 Flash",
-                  "value": "google-gemini-3.8-flash"
-                },
-                {
-                  "title": "Gemini 3.5 Flash Lite",
-                  "value": "google-gemini-3.5-flash-lite"
-                },
-                {
-                  "title": "Grok 4.7",
-                  "value": "xai-grok-4.7"
-                },
-                {
-                  "title": "Mistral Large",
-                  "value": "mistral-mistral-large-latest"
-                },
-                {
-                  "title": "Kimi K3.1 Pro",
-                  "value": "gateway-moonshotai/kimi-k3.1-pro"
-                },
-                {
-                  "title": "DeepSeek V4 Pro",
-                  "value": "gateway-deepseek/deepseek-v4-pro-0813"
-                },
-                {
-                  "title": "Qwen 3.8 Max",
-                  "value": "gateway-alibaba/qwen3.8-max"
-                },
-                {
-                  "title": "GLM-5.3",
-                  "value": "gateway-zai/glm-5.3"
-                },
-                {
-                  "title": "GPT-OSS 120b (Groq)",
-                  "value": "groq-openai/gpt-oss-120b"
-                },
-                {
-                  "title": "Raycast Default",
-                  "value": "default"
-                }
-              ]
             }
           ]
         },
@@ -188360,7 +189473,7 @@
           "name": "show-outdated",
           "title": "Show Outdated Tools",
           "subtitle": "Mise",
-          "description": "List outdated mise tools and upgrade them",
+          "description": "List outdated mise tools, upgrade them and review repairs for failed upgrades",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -188475,7 +189588,7 @@
           "required": false,
           "title": "Inactive Tools",
           "label": "Include inactive tools",
-          "description": "Add --inactive to mise outdated and mise upgrade, so installed versions no config activates are checked and upgraded too.",
+          "description": "Also check tools with no active version. Upgrade All updates these separately and skips tools whose latest version is already installed.",
           "default": false
         },
         {
@@ -195400,7 +196513,7 @@
     {
       "name": "musou",
       "title": "Musou",
-      "description": "Control the installed Musou Mac app to focus windows, isolate videos, black out screens, and send local alerts.",
+      "description": "Control the installed Musou Mac app to focus windows, isolate videos, black out screens, toggle displays, and send local alerts.",
       "icon": "extension-icon.png",
       "author": "RichRozza",
       "contributors": [],
@@ -195424,7 +196537,7 @@
           "name": "control-musou",
           "title": "Control Musou",
           "subtitle": "Musou",
-          "description": "Browse and run Musou blackout, focus, and video actions from one view.",
+          "description": "Live dashboard for Musou modes, per-display toggles, blackout actions, shaders, and pause timers.",
           "mode": "view",
           "keywords": [
             "focus",
@@ -195434,7 +196547,10 @@
             "monitor",
             "display",
             "cinema",
-            "status"
+            "status",
+            "shader",
+            "eclipse",
+            "pause"
           ],
           "preferences": []
         },
@@ -195452,6 +196568,23 @@
             "hazeover",
             "blackout",
             "spotlight"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "follow-the-mouse",
+          "title": "Follow the Mouse",
+          "subtitle": "Musou",
+          "description": "Reveal whichever window you click or hover over while keeping the rest of your displays pure black.",
+          "mode": "no-view",
+          "keywords": [
+            "follow",
+            "mouse",
+            "spotlight",
+            "cursor",
+            "focus",
+            "window",
+            "blackout"
           ],
           "preferences": []
         },
@@ -195822,7 +196955,7 @@
     {
       "name": "mxr",
       "title": "mxr",
-      "description": "Search email, read threads, reply and track tasks with the mxr Mac app or CLI running locally.",
+      "description": "Search email, read threads, reply and track tasks with a local or remote (mxr connect) mxr daemon.",
       "icon": "extension-icon.png",
       "author": "bhekanik",
       "contributors": [],
@@ -196493,6 +197626,38 @@
           "type": "checkbox",
           "default": true,
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "myday",
+      "title": "MyDay",
+      "description": "See where today went from the MyDay app on your Mac: time per category and project, your sessions, and your week.",
+      "icon": "extension-icon.png",
+      "author": "ghaith_ayadi",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ghaith_ayadi/myday",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/myday",
+        "ref": "main"
+      },
+      "commands": [],
+      "preferences": [
+        {
+          "name": "app",
+          "type": "appPicker",
+          "required": false,
+          "title": "MyDay App",
+          "description": "Only needed if MyDay isn't in Applications."
         }
       ]
     },
@@ -199181,7 +200346,9 @@
       "description": "List the SMB network drives shared at an IP address or domain, and mount or unmount them on your Mac.",
       "icon": "icon.png",
       "author": "SuoweiHu",
-      "contributors": [],
+      "contributors": [
+        "0xAdriaTorralba"
+      ],
       "categories": [
         "Productivity",
         "Developer Tools"
@@ -215500,7 +216667,9 @@
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/thibaultleouay/openstatus",
       "source": {
         "type": "github-monorepo",
@@ -245679,6 +246848,78 @@
       ]
     },
     {
+      "name": "quick-accent",
+      "title": "Quick Accent",
+      "description": "Quickly insert accented characters from selected text, a command argument, or by searching all characters.",
+      "icon": "extension-icon.png",
+      "author": "muhammadrizo",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/muhammadrizo/quick-accent",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/quick-accent",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "insert-accented-character",
+          "title": "Insert Accented Character",
+          "description": "Insert an accented character for the selected text or a command argument, or browse and search all characters.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "primaryAction",
+              "title": "Primary Action",
+              "description": "The action to perform when selecting a character.",
+              "type": "dropdown",
+              "required": false,
+              "default": "paste",
+              "data": [
+                {
+                  "title": "Paste to Active App",
+                  "value": "paste"
+                },
+                {
+                  "title": "Copy to Clipboard",
+                  "value": "copy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "manage-character-sets",
+          "title": "Manage Character Sets",
+          "description": "Enable or disable the character sets used to insert accented characters.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "sortByUsageFrequency",
+          "description": "Track characters usage frequency and sort them accordingly.",
+          "type": "checkbox",
+          "label": "Sort characters by usage frequency",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "quick-access",
       "title": "Quick Access",
       "description": "Pin files and folders like Downloads and Desktop for quick access from a list or the menu bar, and drag and drop them into any app.",
@@ -265208,7 +266449,8 @@
       "icon": "icon.png",
       "author": "jasonshanks",
       "contributors": [
-        "marckohlbrugge"
+        "marckohlbrugge",
+        "chrismessina"
       ],
       "categories": [
         "Developer Tools"
@@ -265276,6 +266518,51 @@
               "placeholder": "~/Code, ~/Projects"
             }
           ]
+        },
+        {
+          "name": "new-session",
+          "title": "New Session",
+          "description": "Create a Rex session on this Mac or another host, and open it.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "new-session.png",
+          "preferences": []
+        },
+        {
+          "name": "new-tab",
+          "title": "New Tab",
+          "description": "Open a tab in one of your Rex sessions, with your New Tab Command typed into it.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "new-tab.png",
+          "preferences": []
+        },
+        {
+          "name": "add-remote-host",
+          "title": "Add Remote Host…",
+          "description": "Add another Mac's Rex server as a host, by address or pairing link.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "add-remote-host.png",
+          "preferences": []
+        },
+        {
+          "name": "change-theme",
+          "title": "Change Theme",
+          "description": "Preview Rex's themes and choose the ones it uses in light and dark appearance.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "change-theme.png",
+          "preferences": []
+        },
+        {
+          "name": "doctor",
+          "title": "Rex Doctor",
+          "description": "Check that Rex is installed and running, and fix what is missing.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "doctor.png",
+          "preferences": []
         }
       ],
       "preferences": [
@@ -283609,7 +284896,8 @@
       "icon": "main-command.png",
       "author": "johndturn",
       "contributors": [
-        "LostViking09"
+        "LostViking09",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "System"
@@ -284303,6 +285591,33 @@
               "type": "checkbox",
               "default": true,
               "required": false
+            }
+          ]
+        },
+        {
+          "name": "remove-alpha",
+          "title": "Remove Alpha Channel",
+          "description": "Remove the alpha channel from images and save as RGB PNG",
+          "mode": "no-view",
+          "keywords": [
+            "alpha",
+            "transparency",
+            "transparent",
+            "png",
+            "flatten",
+            "rgb",
+            "app store"
+          ],
+          "icon": "tool-icon.png",
+          "preferences": [
+            {
+              "name": "defaultBgColor",
+              "title": "Default Background Color",
+              "description": "The default color to flatten transparent areas against. Specify colors in hex format (e.g. #FFFFFF or FFFFFF) or by HTML name (e.g. white). Defaults to white (#FFFFFF).",
+              "type": "textfield",
+              "default": "#FFFFFF",
+              "required": false,
+              "placeholder": "#FFFFFF"
             }
           ]
         }
@@ -293162,7 +294477,8 @@
         "alexi.build",
         "luarmr",
         "radouane-tamouss",
-        "ViGeng"
+        "ViGeng",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Applications",
@@ -301151,7 +302467,6 @@
       "icon": "extension_icon.png",
       "author": "kom",
       "contributors": [
-        "bl1nk",
         "mateus_badalotti"
       ],
       "categories": [
@@ -319829,6 +321144,172 @@
       ]
     },
     {
+      "name": "timeout-screen-breaks",
+      "title": "Timeout - Screen Breaks",
+      "description": "Schedule recurring screen breaks that cover all displays with a fullscreen countdown, with snooze, skip, a menu bar timer and widgets.",
+      "icon": "timeout-icon.png",
+      "author": "shortyping",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/shortyping/timeout-screen-breaks",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/timeout-screen-breaks",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "manage-timeouts",
+          "title": "Manage Timeouts",
+          "description": "List, create, edit, pause and start your recurring breaks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-timeout",
+          "title": "Create Timeout",
+          "description": "Add a new recurring break.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-pause",
+          "title": "Pause or Resume Timeouts",
+          "description": "Pause all breaks for the configured duration, or resume them.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Timeout Menu Bar",
+          "description": "Shows the time until your next break in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "scheduler",
+          "title": "Timeout Scheduler",
+          "description": "Runs in the background every minute and shows the fullscreen break screen when a break is due. Keep this command enabled.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "playSound",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Break Screen",
+          "label": "Play a sound when a break ends",
+          "description": "Play a short sound when the countdown of a break reaches zero."
+        },
+        {
+          "name": "overlayOpacity",
+          "type": "dropdown",
+          "required": false,
+          "default": "0.92",
+          "title": "Break Screen Opacity",
+          "description": "How much of your screen stays visible behind the break screen.",
+          "data": [
+            {
+              "title": "Translucent (80%)",
+              "value": "0.8"
+            },
+            {
+              "title": "Dimmed (92%)",
+              "value": "0.92"
+            },
+            {
+              "title": "Almost Opaque (97%)",
+              "value": "0.97"
+            },
+            {
+              "title": "Opaque (100%)",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "name": "resetWhenIdle",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Natural Breaks",
+          "label": "Count time away from the computer as a break",
+          "description": "When you have not used the keyboard or mouse for a while, or the Mac was asleep, countdowns restart."
+        },
+        {
+          "name": "idleResetMinutes",
+          "type": "dropdown",
+          "required": false,
+          "default": "5",
+          "title": "Away Time Counted as Break",
+          "description": "How long you need to be away before countdowns restart. Breaks longer than this need you to be away for their full length.",
+          "data": [
+            {
+              "title": "2 Minutes",
+              "value": "2"
+            },
+            {
+              "title": "5 Minutes",
+              "value": "5"
+            },
+            {
+              "title": "10 Minutes",
+              "value": "10"
+            },
+            {
+              "title": "15 Minutes",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "defaultPauseMinutes",
+          "type": "dropdown",
+          "required": false,
+          "default": "60",
+          "title": "Pause Duration",
+          "description": "How long the Pause or Resume Timeouts command pauses all breaks.",
+          "data": [
+            {
+              "title": "30 Minutes",
+              "value": "30"
+            },
+            {
+              "title": "1 Hour",
+              "value": "60"
+            },
+            {
+              "title": "2 Hours",
+              "value": "120"
+            },
+            {
+              "title": "4 Hours",
+              "value": "240"
+            },
+            {
+              "title": "Until Resumed",
+              "value": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "timers",
       "title": "Timers",
       "description": "Start countdown timers and stopwatches on your Mac with preset or custom durations, alert sounds when time is up, and timers in the menu bar.",
@@ -320303,6 +321784,116 @@
           "placeholder": "ts_...",
           "link": "https://my.timesheet.io/development/apikeys",
           "linkTitle": "Get API Key"
+        }
+      ]
+    },
+    {
+      "name": "timesheetme",
+      "title": "TimesheetMe",
+      "description": "See today's hours, pause or resume capture, focus on a project and log time in TimesheetMe, the private AI timesheet that runs on your Mac.",
+      "icon": "extension-icon.png",
+      "author": "solaivia_inc",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/solaivia_inc/timesheetme",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/timesheetme",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "today",
+          "title": "Today",
+          "subtitle": "TimesheetMe",
+          "description": "Hours, earnings, capture, focus and entries of the day; validate entries, close the day.",
+          "mode": "view",
+          "keywords": [
+            "timesheet",
+            "hours",
+            "day"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-capture",
+          "title": "Toggle Capture",
+          "subtitle": "TimesheetMe",
+          "description": "Pause capture, or resume it (outside work hours, capture anyway).",
+          "mode": "no-view",
+          "keywords": [
+            "pause",
+            "resume",
+            "record"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "capture-outside-work-hours",
+          "title": "Capture Outside Work Hours",
+          "subtitle": "TimesheetMe",
+          "description": "Record now even outside your work hours, until they start again.",
+          "mode": "no-view",
+          "keywords": [
+            "evening",
+            "weekend",
+            "override"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "focus",
+          "title": "Focus on Project",
+          "subtitle": "TimesheetMe",
+          "description": "Send every capture to one project for a while, without AI detection.",
+          "mode": "view",
+          "keywords": [
+            "project",
+            "focus"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "add-entry",
+          "title": "Add Time Entry",
+          "subtitle": "TimesheetMe",
+          "description": "Log time no capture saw: a call, a meeting away from the computer, travel.",
+          "mode": "view",
+          "keywords": [
+            "log",
+            "time",
+            "entry"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-projects",
+          "title": "Search Projects & Customers",
+          "subtitle": "TimesheetMe",
+          "description": "Hours this week and month per project; focus, log time or open it in TimesheetMe.",
+          "mode": "view",
+          "keywords": [
+            "client",
+            "customer",
+            "project"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "connectionFile",
+          "title": "Connection File",
+          "description": "Only if TimesheetMe keeps its data in a custom folder: its local-api.json (Integrations › Automation shows the path). When set, only this file is used.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -321999,6 +323590,38 @@
           "placeholder": "e.g. claude or npm run dev",
           "type": "textfield",
           "required": false
+        },
+        {
+          "name": "startupPreset1",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. claude",
+          "title": "Startup Command Preset 1",
+          "description": "Commands offered in a Startup Command dropdown in Create New Session. Leave all empty to keep a plain text field."
+        },
+        {
+          "name": "startupPreset2",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. nvim",
+          "description": "Another command offered in the Startup Command dropdown.",
+          "title": "Startup Command Preset 2"
+        },
+        {
+          "name": "startupPreset3",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. npm run dev",
+          "description": "Another command offered in the Startup Command dropdown.",
+          "title": "Startup Command Preset 3"
+        },
+        {
+          "name": "startupPreset4",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "e.g. codex",
+          "description": "Another command offered in the Startup Command dropdown.",
+          "title": "Startup Command Preset 4"
         },
         {
           "name": "createFolderByDefault",
@@ -340086,7 +341709,8 @@
         "yusifaliyevpro",
         "xilopaint",
         "chrismessina",
-        "showbiz0"
+        "showbiz0",
+        "RUSRUSHB"
       ],
       "categories": [
         "Applications",
@@ -340111,6 +341735,15 @@
           "title": "Download Video",
           "subtitle": "Video Downloader",
           "description": "Download video with parameters",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "downloads",
+          "title": "Download History",
+          "subtitle": "Video Downloader",
+          "description": "View and manage background downloads",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -353891,6 +355524,77 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "worth-your-time",
+      "title": "Worth Your Time",
+      "description": "Check movies and TV shows, get mood recommendations, and manage your watchlist with Worth Your Time (account required).",
+      "icon": "extension-icon.png",
+      "author": "bhekanik",
+      "contributors": [],
+      "categories": [
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/bhekanik/worth-your-time",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/worth-your-time",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "check-movie",
+          "title": "Check Movie",
+          "subtitle": "Worth Your Time",
+          "description": "Search for a movie and get a personalized verdict",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mood-recommendations",
+          "title": "Mood Recommendations",
+          "subtitle": "Worth Your Time",
+          "description": "Get movie recommendations based on your current mood",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "watchlist",
+          "title": "My Watchlist",
+          "subtitle": "Worth Your Time",
+          "description": "View your watchlist and mark movies as watched",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": true,
+          "title": "API Key",
+          "description": "Get your API key from worthyourtime.xyz/settings",
+          "placeholder": "Enter your API key"
+        },
+        {
+          "name": "convexUrl",
+          "type": "textfield",
+          "required": false,
+          "title": "API Base URL",
+          "description": "Optional custom Convex URL. Leave as default to use Worth Your Time production.",
+          "placeholder": "https://hardy-avocet-585.convex.site",
+          "default": "https://hardy-avocet-585.convex.site"
+        }
+      ]
     },
     {
       "name": "wp-bones",
