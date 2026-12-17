@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:44:58.957Z",
+  "generatedAt": "2026-12-17T00:01:12.140Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "a07c7340913c73858b8d07fe3c1938c105132899"
+    "commit": "3423431838764853c3116649be1e068a1cc270db"
   },
-  "count": 3869,
+  "count": 3874,
   "extensions": [
     {
       "name": "0x0",
@@ -238,7 +238,8 @@
         "vimtor",
         "pavelas",
         "Logan-8f",
-        "tharropoulos"
+        "tharropoulos",
+        "adriamontoto"
       ],
       "categories": [
         "Security"
@@ -22990,7 +22991,8 @@
       "icon": "extension-icon.png",
       "author": "johancvl",
       "contributors": [
-        "litomore"
+        "litomore",
+        "JustAPC"
       ],
       "categories": [],
       "license": "MIT",
@@ -34113,6 +34115,120 @@
       ]
     },
     {
+      "name": "brello-super",
+      "title": "Brello Super",
+      "description": "Compress videos and PDFs, merge PDFs, remove backgrounds, convert images, make GIFs and translate files with the paid Brello Super app for Mac.",
+      "icon": "icon.png",
+      "author": "rehan47-star",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/rehan47-star/brello-super",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/brello-super",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-tools",
+          "title": "Search Brello Super Tools",
+          "subtitle": "Brello Super",
+          "description": "Find any Brello Super tool and run it on the files selected in Finder or files you pick.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "compress-video",
+          "title": "Compress Video",
+          "subtitle": "Brello Super",
+          "description": "Make videos smaller to send or keep, at the quality you choose.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "remove-background",
+          "title": "Remove Background",
+          "subtitle": "Brello Super",
+          "description": "Cut out the subject of a photo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "merge-pdfs",
+          "title": "Merge PDFs",
+          "subtitle": "Brello Super",
+          "description": "Join PDFs and pictures into one PDF, in the order you choose.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "compress-pdf",
+          "title": "Compress PDF",
+          "subtitle": "Brello Super",
+          "description": "Make PDFs smaller by shrinking the pictures inside.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "convert-images",
+          "title": "Convert Images",
+          "subtitle": "Brello Super",
+          "description": "Change pictures to JPEG, PNG, HEIC, TIFF and more.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "video-to-gif",
+          "title": "Video to GIF",
+          "subtitle": "Brello Super",
+          "description": "Turn a moment of a video into a GIF.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "translate",
+          "title": "Translate",
+          "subtitle": "Brello Super",
+          "description": "Translate text, documents and subtitles, on your Mac.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "brelloApp",
+          "title": "Brello Super App",
+          "description": "Choose Brello Super if it isn't in the Applications folder.",
+          "type": "appPicker",
+          "required": false,
+          "default": "ai.brello.mac"
+        },
+        {
+          "name": "outputFolder",
+          "title": "Results Folder",
+          "description": "Where results are saved. Leave empty for Downloads/Brello Toolbox, as in Brello Super.",
+          "type": "directory",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "brew",
       "title": "Brew",
       "description": "Search, install, upgrade and uninstall Homebrew formulae and casks on your Mac, manage services and taps, run brew doctor and check vulnerabilities.",
@@ -34134,7 +34250,8 @@
         "clins1994",
         "alexi.build",
         "beru",
-        "raulg"
+        "raulg",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Developer Tools",
@@ -67100,10 +67217,10 @@
         {
           "name": "apiToken",
           "type": "password",
-          "required": true,
+          "required": false,
           "title": "Personal Access Token",
-          "description": "Create one at daily.dev/settings/api",
-          "placeholder": "Paste your daily.dev token"
+          "description": "Optional. Leave empty to sign in with your daily.dev account. To use a token instead, create one at daily.dev/settings/api.",
+          "placeholder": "Optional: paste a daily.dev token"
         }
       ]
     },
@@ -77977,7 +78094,7 @@
           "name": "new-window",
           "title": "New Window",
           "subtitle": "Dia",
-          "description": "Create a new window. The optional profile argument is supported on macOS only.",
+          "description": "Create a window in an optional Dia space (profile).",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -89713,6 +89830,58 @@
       "preferences": []
     },
     {
+      "name": "elec-training-revision",
+      "title": "Elec Training Revision",
+      "description": "Practice electrical fundamentals with offline quizzes, answer explanations, revision cards, and saved progress.",
+      "icon": "extension-icon.png",
+      "author": "electraining",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/electraining/elec-training-revision",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/elec-training-revision",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "start-quiz",
+          "title": "Start Revision Quiz",
+          "subtitle": "Elec Training",
+          "description": "Practice electrical fundamentals by topic or revisit your mistakes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-cards",
+          "title": "Browse Revision Cards",
+          "subtitle": "Elec Training",
+          "description": "Search electrical concepts, formulas, and worked examples.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "view-progress",
+          "title": "View Revision Progress",
+          "subtitle": "Elec Training",
+          "description": "See your accuracy, topic coverage, and questions to revisit.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "element",
       "title": "Element",
       "description": "Look up periodic table elements by name or atomic number and calculate the molar mass of chemical compounds like H2O.",
@@ -92789,13 +92958,16 @@
       "icon": "command-icon.png",
       "author": "vinch",
       "contributors": [
-        "xmok"
+        "xmok",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Web"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/vinch/ethereum-gas-tracker",
       "source": {
         "type": "github-monorepo",
@@ -120879,7 +121051,8 @@
         "hayk_safaryan",
         "alexi.build",
         "oussama_moussaoui",
-        "kirill-markin"
+        "kirill-markin",
+        "drs"
       ],
       "categories": [],
       "license": "MIT",
@@ -128502,7 +128675,9 @@
       "description": "Chat, dictate, read text aloud, and create images and videos with Grok using your Grok or X subscription, with no API key.",
       "icon": "extension-icon.png",
       "author": "jonbeckman",
-      "contributors": [],
+      "contributors": [
+        "ericzakariasson"
+      ],
       "categories": [
         "Media",
         "Productivity"
@@ -139118,7 +139293,8 @@
       "author": "pindab0ter",
       "contributors": [
         "thomas",
-        "robert"
+        "robert",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Applications",
@@ -147444,6 +147620,15 @@
               "description": "When the label shows an IPv6 address, display only its first two segments to save menu bar space",
               "label": "Shorten IPv6 addresses in the menu bar",
               "default": false,
+              "required": false
+            },
+            {
+              "type": "textfield",
+              "name": "ipMappings",
+              "title": "IP to Text Mappings",
+              "description": "Optional menu bar overrides in the format: IP=Text, IP=Text (supports exact IPv4/IPv6 and CIDR ranges)",
+              "placeholder": "1.2.3.4=🏠, 5.6.7.8=🏢 Work",
+              "default": "",
               "required": false
             },
             {
@@ -158443,6 +158628,95 @@
           "required": false,
           "default": false,
           "label": "Show Mouse Clicks"
+        }
+      ]
+    },
+    {
+      "name": "keysi",
+      "title": "Keysi",
+      "description": "Search the keyboard shortcuts of the app you're in, and the cheat sheets for tools that have no menu bar at all.",
+      "icon": "icon.png",
+      "author": "noloman",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Applications"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/noloman/keysi",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/keysi",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-sheets",
+          "title": "Search Cheat Sheets",
+          "subtitle": "Keysi",
+          "description": "Search Vim, tmux and your own cheat sheets without leaving the keyboard.",
+          "mode": "view",
+          "keywords": [
+            "cheatsheet",
+            "vim",
+            "tmux",
+            "shortcut",
+            "keybinding"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-shortcuts",
+          "title": "Show Shortcuts",
+          "subtitle": "Keysi",
+          "description": "Open Keysi's panel for the app you were just in.",
+          "mode": "no-view",
+          "keywords": [
+            "menu",
+            "keybinding",
+            "overlay",
+            "panel"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "practice",
+          "title": "Practice Shortcuts",
+          "subtitle": "Keysi",
+          "description": "Open Keysi's drill for the shortcuts you keep missing.",
+          "mode": "no-view",
+          "keywords": [
+            "drill",
+            "learn",
+            "train"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "progress",
+          "title": "Show Progress",
+          "subtitle": "Keysi",
+          "description": "Open Keysi's recap of the shortcuts you've learned.",
+          "mode": "no-view",
+          "keywords": [
+            "stats",
+            "recap",
+            "learned"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "keysiApp",
+          "type": "appPicker",
+          "required": false,
+          "title": "Keysi Application",
+          "description": "Where Keysi is installed. Only needed if it isn't in /Applications or ~/Applications — the bundled cheat sheets are read out of the app bundle."
         }
       ]
     },
@@ -275419,6 +275693,86 @@
       ]
     },
     {
+      "name": "seomatic",
+      "title": "SEOmatic",
+      "description": "Ask SEOmatic SEO questions, check pages, review fixes, and search Search Console data. Requires a SEOmatic account.",
+      "icon": "icon.png",
+      "author": "seomatic",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/seomatic/seomatic",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/seomatic",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "ask",
+          "title": "Ask SEOmatic",
+          "description": "Ask a question about your site's SEO and get an answer from your real SEOmatic data.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-page",
+          "title": "Check Page",
+          "subtitle": "SEOmatic",
+          "description": "Score one public page for AI answerability and list the issues to fix. Free: uses no questions or credits.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "approvals",
+          "title": "Show Approvals",
+          "subtitle": "SEOmatic",
+          "description": "List the fixes waiting for your approval and open one in SEOmatic.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-pages",
+          "title": "Search Pages",
+          "subtitle": "SEOmatic",
+          "description": "Search your top pages from Google Search Console with clicks, impressions, CTR and position.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-keywords",
+          "title": "Search Keywords",
+          "subtitle": "SEOmatic",
+          "description": "Search your top search queries from Google Search Console with clicks, impressions, CTR and position.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "type": "password",
+          "required": true,
+          "title": "API Key",
+          "placeholder": "smk_live_...",
+          "description": "Your SEOmatic API key. Create one in the SEOmatic app under Settings > AI Agents > API Keys (https://app.seomatic.ai/dashboard/settings?tab=ai-agents). Creating a key needs the admin role on the workspace."
+        }
+      ]
+    },
+    {
       "name": "sequel-ace",
       "title": "Sequel Ace",
       "description": "Search your saved database connections in Sequel Ace and connect to them.",
@@ -280445,6 +280799,161 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "signal-cli",
+      "title": "Signal CLI",
+      "description": "Read, send and react to Signal messages, using signal-cli as a linked device.",
+      "icon": "extension-icon.png",
+      "author": "quorploop",
+      "contributors": [],
+      "categories": [
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/quorploop/signal-cli",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/signal-cli",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "setup",
+          "title": "Set up Signal",
+          "subtitle": "Signal",
+          "description": "Check that signal-cli is installed and link this Mac to your Signal account by scanning a QR code.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "conversations",
+          "title": "Conversations",
+          "subtitle": "Signal",
+          "description": "Recent Signal chats with unread counts; read, reply and react.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "send-message",
+          "title": "Send Message",
+          "subtitle": "Signal",
+          "description": "Send a Signal message, optionally with the files selected in Finder.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "unread-menu-bar",
+          "title": "Unread Messages in Menu Bar",
+          "subtitle": "Signal",
+          "description": "Shows the number of unread Signal messages in the menu bar and pulls new messages once a minute.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "show-unread",
+          "title": "Show Unread Messages",
+          "subtitle": "Signal",
+          "description": "All unread Signal messages in one list; type in the search bar to reply to the selected message.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-chat",
+          "title": "Open in Signal Desktop",
+          "subtitle": "Signal",
+          "description": "Search your Signal contacts and groups and open the chat in Signal Desktop.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "settings",
+          "title": "Manage Account",
+          "subtitle": "Signal",
+          "description": "Account, linked devices, signal-cli version and sync state. Relink, rename this device or unlink it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "markReadOnOpen",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Reading",
+          "label": "Mark chats read when opened",
+          "description": "Opening a chat sends read receipts and marks it read on your other devices."
+        },
+        {
+          "name": "sendReadReceipts",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Read Receipts",
+          "label": "Send read receipts",
+          "description": "When off, marking a chat read only clears it here: senders see no read receipt and your phone keeps it unread."
+        },
+        {
+          "name": "downloadAttachments",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "title": "Attachments",
+          "label": "Download attachments",
+          "description": "When off, received photos and files are listed by name but not downloaded."
+        },
+        {
+          "name": "keepMessages",
+          "type": "dropdown",
+          "required": false,
+          "default": "0",
+          "title": "Keep Messages",
+          "description": "Messages older than this are deleted from this Mac's message store after each sync. Your phone keeps them.",
+          "data": [
+            {
+              "title": "Forever",
+              "value": "0"
+            },
+            {
+              "title": "1 Year",
+              "value": "365"
+            },
+            {
+              "title": "90 Days",
+              "value": "90"
+            },
+            {
+              "title": "30 Days",
+              "value": "30"
+            },
+            {
+              "title": "7 Days",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "hideMenuBarWhenRead",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Menu Bar",
+          "label": "Hide the menu bar icon when nothing is unread",
+          "description": "The menu bar command keeps fetching messages in the background either way."
+        }
+      ]
     },
     {
       "name": "silent-mention",
@@ -300765,9 +301274,10 @@
             {
               "name": "openaiModel",
               "title": "OpenAI Model",
-              "description": "Choose the OpenAI model to use. Defaults to `gpt-5-mini`.",
+              "description": "Choose the OpenAI model to use. Defaults to `gpt-6.1-terra`.",
               "type": "textfield",
-              "required": false
+              "required": false,
+              "placeholder": "gpt-6.1-terra"
             },
             {
               "name": "language",
@@ -321824,7 +322334,9 @@
         "jakoss",
         "yashpatel21",
         "alexi.build",
-        "0xdhrv"
+        "0xdhrv",
+        "christos_bouronikos",
+        "abnershang"
       ],
       "categories": [
         "Productivity"
@@ -323632,7 +324144,8 @@
         "xmok",
         "merchako",
         "alexi.build",
-        "sansaxena789"
+        "sansaxena789",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "Productivity",
@@ -332823,7 +333336,17 @@
           "description": "Show Unharnessed runs in the macOS menu bar and notify when a run completes, blocks or runs out of budget. macOS only.",
           "mode": "menu-bar",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "showElsewhere",
+              "type": "checkbox",
+              "required": false,
+              "title": "Runs Outside Raycast",
+              "label": "Show runs started outside Raycast",
+              "description": "List the sessions an Unharnessed process started in a terminal is running, and count them in the menu bar title.",
+              "default": true
+            }
+          ]
         },
         {
           "name": "resume-session",
