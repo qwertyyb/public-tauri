@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T22:01:50.924Z",
+  "generatedAt": "2026-12-18T21:53:59.956Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "f50b00984598cb6a784910f6245cabc5e1ef020a"
+    "commit": "9ff0bbf5016e3a2533f9d2e9d1970a2ceb196482"
   },
-  "count": 3884,
+  "count": 3892,
   "extensions": [
     {
       "name": "0x0",
@@ -15220,6 +15220,24 @@
               "label": "Display Exact Due Time",
               "description": "When enabled, list items show the exact time (e.g. 10:00 AM) instead of relative time (e.g. 'in 2 hours').",
               "default": false
+            },
+            {
+              "name": "searchScope",
+              "type": "dropdown",
+              "required": false,
+              "title": "Search Scope",
+              "description": "Choose whether searching filters only the selected view or all reminders across every list.",
+              "default": "current",
+              "data": [
+                {
+                  "title": "Current View",
+                  "value": "current"
+                },
+                {
+                  "title": "Always Search All Reminders",
+                  "value": "all"
+                }
+              ]
             }
           ]
         },
@@ -19893,6 +19911,23 @@
           "title": "Timezone Override",
           "description": "IANA timezone (e.g. Europe/Berlin) to force a specific timezone. Leave empty to automatically follow your Mac's current system timezone.",
           "placeholder": "System default",
+          "required": false
+        },
+        {
+          "name": "showGmtHand",
+          "type": "checkbox",
+          "title": "GMT Hand",
+          "label": "Show 24-hour GMT hand",
+          "description": "Display a 24-hour GMT hand and inner 24-hour scale on the analog clock face for a second timezone.",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "gmtTimezone",
+          "type": "textfield",
+          "title": "GMT Hand Timezone",
+          "description": "IANA timezone (e.g. UTC, America/New_York, Asia/Kolkata) for the 24-hour GMT hand. Leave empty to use UTC.",
+          "placeholder": "UTC",
           "required": false
         }
       ]
@@ -34485,7 +34520,8 @@
         "alexi.build",
         "beru",
         "raulg",
-        "0xAdriaTorralba"
+        "0xAdriaTorralba",
+        "radouane-tamouss"
       ],
       "categories": [
         "Developer Tools",
@@ -50041,7 +50077,8 @@
         "erics118",
         "mlnchk",
         "pernielsentikaer",
-        "0xdhrv"
+        "0xdhrv",
+        "mattiacolombomc"
       ],
       "categories": [
         "Applications"
@@ -50066,6 +50103,63 @@
           "mode": "no-view",
           "keywords": [],
           "icon": "open-history.png",
+          "preferences": []
+        },
+        {
+          "name": "browse-captures",
+          "title": "Browse Captures",
+          "subtitle": "CleanShot X",
+          "description": "Browse recent captures in a grid and copy, paste, annotate, or save them",
+          "mode": "view",
+          "keywords": [],
+          "icon": "open-history.png",
+          "preferences": [
+            {
+              "name": "pasteShortcut",
+              "title": "Paste Shortcut",
+              "description": "Keyboard shortcut for \"Paste to Frontmost App\" in the grid",
+              "type": "dropdown",
+              "required": false,
+              "default": "cmd+shift+enter",
+              "data": [
+                {
+                  "title": "⌘ ⇧ ↵",
+                  "value": "cmd+shift+enter"
+                },
+                {
+                  "title": "⌘ ⇧ V",
+                  "value": "cmd+shift+v"
+                },
+                {
+                  "title": "⌥ ↵",
+                  "value": "opt+enter"
+                },
+                {
+                  "title": "No Shortcut",
+                  "value": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "copy-last-capture",
+          "title": "Copy Last Capture",
+          "subtitle": "CleanShot X",
+          "description": "Copy the most recent capture to the clipboard",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "clipboard.png",
+          "preferences": []
+        },
+        {
+          "name": "open-captures-folder",
+          "title": "Open Captures Folder",
+          "subtitle": "CleanShot X",
+          "description": "Open the folder where CleanShot X saves captures",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "view-uploads.png",
           "preferences": []
         },
         {
@@ -79812,6 +79906,45 @@
       ]
     },
     {
+      "name": "dictate-history",
+      "title": "Dictate History",
+      "description": "Find what you said with Dictate, newest first, and paste it into any app.",
+      "icon": "icon.png",
+      "author": "mwolfe",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/mwolfe/dictate-history",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/dictate-history",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "dictate-history",
+          "title": "Dictate History",
+          "description": "Search what you said with Dictate, newest first, and paste it.",
+          "mode": "view",
+          "keywords": [
+            "voice",
+            "speech",
+            "said",
+            "transcript"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "dictionary",
       "title": "Web Dictionaries",
       "description": "Look up words in Google Translate, Urban Dictionary and Youdao at once, including selected text, with definitions, examples and pronunciation.",
@@ -82523,6 +82656,159 @@
           "required": false,
           "default": "",
           "placeholder": "Finder, Preview"
+        }
+      ]
+    },
+    {
+      "name": "dock-launcher",
+      "title": "Dock Launcher",
+      "description": "Launch your macOS Dock apps from the keyboard and organize them into custom groups and favorites.",
+      "icon": "icon.png",
+      "author": "Amorkovin",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Amorkovin/dock-launcher",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/dock-launcher",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "dock",
+          "title": "Dock Launcher",
+          "subtitle": "Apps",
+          "description": "Show the apps from your Dock and open one with the keyboard.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "shortcutToggleMode",
+          "title": "Switch Favorites / All Apps",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+shift+a",
+          "placeholder": "cmd+shift+a",
+          "description": "Shortcut for \"Switch Favorites / All Apps\". Write it like cmd+shift+a: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutToggleFavorite",
+          "title": "Add to / Remove from Favorites",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+shift+f",
+          "placeholder": "cmd+shift+f",
+          "description": "Shortcut for \"Add to / Remove from Favorites\". Write it like cmd+shift+f: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutQuit",
+          "title": "Quit Application",
+          "type": "textfield",
+          "required": false,
+          "default": "ctrl+q",
+          "placeholder": "ctrl+q",
+          "description": "Shortcut for \"Quit Application\". Write it like ctrl+q: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutPickUp",
+          "title": "Pick Up to Move / Cancel Move",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+shift+m",
+          "placeholder": "cmd+shift+m",
+          "description": "Shortcut for \"Pick Up to Move / Cancel Move\". Write it like cmd+shift+m: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutMoveUp",
+          "title": "Move Up",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+shift+arrowUp",
+          "placeholder": "cmd+shift+arrowUp",
+          "description": "Shortcut for \"Move Up\". Write it like cmd+shift+arrowUp: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutMoveDown",
+          "title": "Move Down",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+shift+arrowDown",
+          "placeholder": "cmd+shift+arrowDown",
+          "description": "Shortcut for \"Move Down\". Write it like cmd+shift+arrowDown: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutRemove",
+          "title": "Remove from List",
+          "type": "textfield",
+          "required": false,
+          "default": "ctrl+x",
+          "placeholder": "ctrl+x",
+          "description": "Shortcut for \"Remove from List\". Write it like ctrl+x: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutSeparatorBelow",
+          "title": "Add Separator Below",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+s",
+          "placeholder": "cmd+s",
+          "description": "Shortcut for \"Add Separator Below\". Write it like cmd+s: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutSeparatorAbove",
+          "title": "Add Separator Above",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+d",
+          "placeholder": "cmd+d",
+          "description": "Shortcut for \"Add Separator Above\". Write it like cmd+d: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutRenameGroup",
+          "title": "Name / Rename Group",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+e",
+          "placeholder": "cmd+e",
+          "description": "Shortcut for \"Name / Rename Group\". Write it like cmd+e: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutRemoveSeparator",
+          "title": "Remove Separator Above Group",
+          "type": "textfield",
+          "required": false,
+          "default": "ctrl+shift+x",
+          "placeholder": "ctrl+shift+x",
+          "description": "Shortcut for \"Remove Separator Above Group\". Write it like ctrl+shift+x: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutAddApplication",
+          "title": "Add Application",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+n",
+          "placeholder": "cmd+n",
+          "description": "Shortcut for \"Add Application\". Write it like cmd+n: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
+        },
+        {
+          "name": "shortcutAddFromDock",
+          "title": "Add New Apps from Dock",
+          "type": "textfield",
+          "required": false,
+          "default": "cmd+r",
+          "placeholder": "cmd+r",
+          "description": "Shortcut for \"Add New Apps from Dock\". Write it like cmd+r: modifiers cmd, ctrl, opt, shift, then a key. Write none for no shortcut."
         }
       ]
     },
@@ -104887,6 +105173,131 @@
       "preferences": []
     },
     {
+      "name": "flipside",
+      "title": "Flipside",
+      "description": "Scan one- or two-sided documents over AirScan/eSCL and reorder scanned PDFs into the correct page order.",
+      "icon": "extension-icon.png",
+      "author": "georg-wolflein",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/georg-wolflein/flipside",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/flipside",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "scan-two-sided",
+          "title": "Scan Two-Sided",
+          "subtitle": "Flipside",
+          "description": "Scan a double-sided document in two ADF passes and save a correctly ordered PDF.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "scan-one-sided",
+          "title": "Scan One-Sided",
+          "subtitle": "Flipside",
+          "description": "Scan single-sided pages from the ADF into a PDF.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "reorder-pdf",
+          "title": "Reorder Scanned PDF",
+          "subtitle": "Flipside",
+          "description": "Reorder an already-concatenated front/back PDF (e.g. from Brother iPrint&Scan) into correct page order.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "scannerHost",
+          "type": "textfield",
+          "required": false,
+          "title": "Scanner Host",
+          "description": "IP address or hostname of the eSCL scanner. Leave empty to auto-discover on the network via Bonjour.",
+          "placeholder": "auto-discover"
+        },
+        {
+          "name": "resolution",
+          "type": "dropdown",
+          "required": false,
+          "title": "Resolution",
+          "description": "Scan resolution in DPI.",
+          "default": "300",
+          "data": [
+            {
+              "title": "100 dpi",
+              "value": "100"
+            },
+            {
+              "title": "200 dpi",
+              "value": "200"
+            },
+            {
+              "title": "300 dpi",
+              "value": "300"
+            },
+            {
+              "title": "600 dpi",
+              "value": "600"
+            }
+          ]
+        },
+        {
+          "name": "colorMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "Color Mode",
+          "description": "Scan color mode.",
+          "default": "RGB24",
+          "data": [
+            {
+              "title": "Color",
+              "value": "RGB24"
+            },
+            {
+              "title": "Grayscale",
+              "value": "Grayscale8"
+            },
+            {
+              "title": "Black & White",
+              "value": "BlackAndWhite1"
+            }
+          ]
+        },
+        {
+          "name": "saveDirectory",
+          "type": "directory",
+          "required": false,
+          "title": "Default Save Folder",
+          "description": "Pinned as your default destination folder. Defaults to Downloads."
+        },
+        {
+          "name": "openAfterSave",
+          "type": "checkbox",
+          "required": false,
+          "title": "After Saving",
+          "description": "Open the resulting PDF once it has been saved.",
+          "label": "Open the PDF after saving",
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "floaty",
       "title": "Floaty",
       "description": "Control the Floaty app on Mac: list windows, pin windows to float on top, and unpin or restore all windows.",
@@ -121128,7 +121539,8 @@
           "description": "Client ID",
           "type": "textfield",
           "required": true,
-          "title": "OAuth Client ID"
+          "title": "OAuth Client ID",
+          "placeholder": "1234567890-abc.apps.googleusercontent.com"
         }
       ]
     },
@@ -129423,6 +129835,57 @@
       ]
     },
     {
+      "name": "graphos",
+      "title": "Apollo GraphOS",
+      "description": "Find graphs in Apollo GraphOS, run GraphQL queries and mutations, and inspect responses.",
+      "icon": "extension-icon.png",
+      "author": "DaleSeo",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/DaleSeo/graphos",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/graphos",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-graphs",
+          "title": "Search Graphs",
+          "description": "Find a graph variant across your organizations, open it in Studio, copy its graph ref, or run a saved or new operation.",
+          "mode": "view",
+          "keywords": [
+            "apollo",
+            "graphql",
+            "studio",
+            "variant",
+            "supergraph",
+            "explorer",
+            "operations"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "Personal API Key",
+          "description": "Use a Personal API key instead of signing in with GraphOS.",
+          "type": "password",
+          "required": false,
+          "placeholder": "Leave blank to sign in with GraphOS"
+        }
+      ]
+    },
+    {
       "name": "greip",
       "title": "Greip",
       "description": "Look up your IP address and country details, and detect profanity in text, using the Greip API.",
@@ -129605,6 +130068,85 @@
           "description": "Greptile API key",
           "type": "password",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "gridpin",
+      "title": "GridPin Offline Geocoder",
+      "description": "Geocode addresses and find the nearest addresses to a point offline on your Mac, using the separately installed GridPin command-line program.",
+      "icon": "extension-icon.png",
+      "author": "gridpin-reserve",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/gridpin-reserve/gridpin",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/gridpin",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "geocode-address",
+          "title": "Geocode Address",
+          "subtitle": "GridPin",
+          "description": "Find the latitude and longitude of an address in a country sheet on this Mac.",
+          "mode": "view",
+          "keywords": [
+            "geocode",
+            "address",
+            "coordinates",
+            "latitude",
+            "longitude",
+            "offline"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "reverse-geocode",
+          "title": "Reverse Geocode",
+          "subtitle": "GridPin",
+          "description": "Find the nearest addresses to a latitude and longitude in a country sheet on this Mac.",
+          "mode": "view",
+          "keywords": [
+            "reverse geocode",
+            "coordinates",
+            "address",
+            "offline"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "country",
+          "title": "Default Country",
+          "description": "The code of the sheet to ask first, e.g. fr or us. Empty: the first downloaded sheet.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "fr"
+        },
+        {
+          "name": "gridpinPath",
+          "title": "GridPin Program",
+          "description": "Only if gridpin is not in /opt/homebrew/bin, /usr/local/bin or ~/.cargo/bin.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "sheetsFolder",
+          "title": "Sheets Folder",
+          "description": "Only if your sheets are not in the folder `gridpin sheets where` prints (GRIDPIN_HOME).",
+          "type": "directory",
+          "required": false
         }
       ]
     },
@@ -132152,7 +132694,8 @@
         "itsnwa",
         "russellyeo",
         "paul_fitzgerald",
-        "ridemountainpig"
+        "ridemountainpig",
+        "oddharsh"
       ],
       "categories": [
         "News"
@@ -170330,7 +170873,7 @@
     {
       "name": "linkshelf",
       "title": "LinkShelf",
-      "description": "Search bookmarks, browse collections, and save links with a free LinkShelf account.",
+      "description": "Search your LinkShelf bookmarks, browse collections, and save links on Mac and Windows.",
       "icon": "linkshelf-rounded.png",
       "author": "btwitskaif69",
       "contributors": [],
@@ -170355,7 +170898,7 @@
           "name": "save-bookmark",
           "title": "Quick Save Bookmark",
           "subtitle": "LinkShelf",
-          "description": "Review and save a link from your active browser tab or clipboard",
+          "description": "Review a copied URL or an active tab on macOS, then add a title, tags, or a collection before saving",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -170394,8 +170937,8 @@
           "type": "password",
           "required": false,
           "title": "LinkShelf API Token",
-          "description": "Generate a Raycast token from the account menu in your LinkShelf dashboard.",
-          "placeholder": "Paste your LinkShelf token (ls_it_…)"
+          "description": "In the LinkShelf dashboard, click your name at the bottom of the sidebar and choose Integrations → Raycast. Select Generate, then Copy.",
+          "placeholder": "Paste your Raycast token (ls_it_…)"
         }
       ]
     },
@@ -191656,7 +192199,7 @@
     {
       "name": "mollie-for-raycast",
       "title": "Mollie",
-      "description": "See your daily Mollie sales revenue in the menu bar, browse and refund payments, manage subscriptions and create payment links.",
+      "description": "Check Mollie revenue, payments, refunds, payment links, invoices, customers, subscriptions and payouts.",
       "icon": "mollie-icon.png",
       "author": "otter",
       "contributors": [],
@@ -191677,18 +192220,46 @@
       "commands": [
         {
           "name": "transactionsMenuBar",
-          "title": "Show in Menu Bar",
+          "title": "Revenue in Menu Bar",
           "subtitle": "Mollie",
-          "description": "Shows your daily sales revenue in your menubar",
+          "description": "Today's revenue in your menu bar, compared to yesterday, with your balance and latest payments",
           "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showAmount",
+              "type": "checkbox",
+              "required": false,
+              "default": true,
+              "title": "Menu Bar",
+              "label": "Show today's revenue",
+              "description": "Turn off to show only an icon, eg. when sharing your screen"
+            },
+            {
+              "name": "notify",
+              "type": "checkbox",
+              "required": false,
+              "default": true,
+              "title": "",
+              "label": "Notify me of new payments",
+              "description": "Shows a notification when payments come in, checked every 5 minutes"
+            }
+          ]
+        },
+        {
+          "name": "revenue",
+          "title": "Revenue",
+          "subtitle": "Mollie",
+          "description": "Revenue per day, week or month as a chart, by payment method, with CSV export",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "payments-list",
-          "title": "View Payments",
+          "title": "Search Payments",
           "subtitle": "Mollie",
-          "description": "View your latest 250 payments from Mollie",
+          "description": "Search payments, see details, refund or cancel them",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -191697,22 +192268,77 @@
           "name": "create-payment-link",
           "title": "Create Payment Link",
           "subtitle": "Mollie",
-          "description": "Create a Payment link and copy it to the clipboard",
+          "description": "Create a payment link, copy it and show a QR code to scan",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "payment-links",
+          "title": "Search Payment Links",
+          "subtitle": "Mollie",
+          "description": "Copy, share as QR, archive or delete your payment links",
           "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "subscriptions-list",
-          "title": "View Subscriptions",
+          "title": "Search Subscriptions",
           "subtitle": "Mollie",
-          "description": "View and manage your Mollie subscriptions",
+          "description": "See recurring revenue, upcoming payments and cancel subscriptions",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "customers",
+          "title": "Search Customers",
+          "subtitle": "Mollie",
+          "description": "Everything about a customer: what they paid, their subscriptions and how they can be charged",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "balances",
+          "title": "Balance and Payouts",
+          "subtitle": "Mollie",
+          "description": "Your balance, next payout and where each payout came from",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "invoices",
+          "title": "Search Invoices",
+          "subtitle": "Mollie",
+          "description": "Create, send and follow up invoices, and mark them as paid",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "look-up",
+          "title": "Find in Mollie",
+          "subtitle": "Mollie",
+          "description": "Find the payment, payout, link, invoice or customer behind a copied ID, bank reference, email or amount",
           "mode": "view",
           "keywords": [],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "testMode",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Test Mode",
+          "label": "Use test data",
+          "description": "Show and create test payments, links and subscriptions instead of live ones. Balances and payouts are always live."
+        }
+      ]
     },
     {
       "name": "moment",
@@ -195127,7 +195753,7 @@
     {
       "name": "multi-ai-chat",
       "title": "Multi AI Chat",
-      "description": "Open or prefill one prompt in ChatGPT, Claude, Grok and Perplexity in your browser, and save reusable prompts.",
+      "description": "Open or prefill one prompt in ChatGPT, Claude, Grok, Perplexity and Gemini in your browser, and save reusable prompts.",
       "icon": "icon.png",
       "author": "matheuscoelho3006",
       "contributors": [],
@@ -195161,6 +195787,15 @@
           "subtitle": "Multi AI Chat",
           "description": "Create, manage, and run reusable prompts in configured AI chats",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "agent-bridge",
+          "title": "Agent Bridge",
+          "subtitle": "Multi AI Chat",
+          "description": "Runs saved prompt requests from local AI agents in the background",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -195205,8 +195840,30 @@
             {
               "title": "Firefox",
               "value": "org.mozilla.firefox"
+            },
+            {
+              "title": "ego lite",
+              "value": "com.citrolabs.ego.lite"
             }
           ]
+        },
+        {
+          "name": "autoSendChatGPT",
+          "title": "ChatGPT",
+          "label": "Auto-send ChatGPT prompts",
+          "description": "Clicks Send in ChatGPT after the tab opens with your prompt, keeping ChatGPT's current reasoning level. Saved prompts with a reasoning level are always sent. Requires Chrome, Vivaldi, Brave, or Edge with \"Allow JavaScript from Apple Events\" enabled.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "autoSendGrok",
+          "title": "Grok",
+          "label": "Auto-send Grok prompts",
+          "description": "Clicks Send in Grok's \"Send this message?\" dialog when it shows the prompt you opened. Requires Chrome, Vivaldi, Brave, or Edge with \"Allow JavaScript from Apple Events\" enabled.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -197632,7 +198289,7 @@
     {
       "name": "myday",
       "title": "MyDay",
-      "description": "See where today went from the MyDay app on your Mac: time per category and project, your sessions, and your week.",
+      "description": "MyDay is a time log for your Mac. See where today went, by category and project, without tracking anything by hand.",
       "icon": "extension-icon.png",
       "author": "ghaith_ayadi",
       "contributors": [],
@@ -223319,7 +223976,7 @@
     {
       "name": "passbolt",
       "title": "Passbolt",
-      "description": "Search and copy your Passbolt passwords and TOTP 2FA codes, create new entries and generate secure passwords, on Mac and Windows.",
+      "description": "Search Passbolt passwords, website passkeys and TOTP codes, edit passkey details and generate secure passwords.",
       "icon": "extension-icon.png",
       "author": "adreatik_dedej",
       "contributors": [
@@ -223346,7 +224003,7 @@
           "name": "search",
           "title": "Search Passwords",
           "subtitle": "Passbolt",
-          "description": "Search for passwords in Passbolt",
+          "description": "Search for passwords and passkeys in Passbolt",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -223354,7 +224011,30 @@
               "name": "matchCurrentWebsite",
               "type": "checkbox",
               "title": "Website Matching",
-              "label": "Show passwords for the current website first",
+              "label": "Show passwords and passkeys for the current website first",
+              "description": "Uses the Raycast Browser Extension when available, or a URL supplied in launch context.",
+              "required": false,
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "passkeys",
+          "title": "Manage Passkeys",
+          "subtitle": "Passbolt",
+          "description": "Find website passkeys, edit details and open sites to sign in with Passbolt",
+          "mode": "view",
+          "keywords": [
+            "webauthn",
+            "login",
+            "security key"
+          ],
+          "preferences": [
+            {
+              "name": "matchCurrentWebsite",
+              "type": "checkbox",
+              "title": "Website Matching",
+              "label": "Show passkeys for the current website first",
               "description": "Uses the Raycast Browser Extension when available, or a URL supplied in launch context.",
               "required": false,
               "default": true
@@ -233608,7 +234288,7 @@
           "required": false,
           "title": "SSH Terminal",
           "default": "default",
-          "description": "The terminal app to open SSH connections in",
+          "description": "The terminal app to open SSH connections and ping commands in",
           "data": [
             {
               "title": "System Default (ssh:// Handler)",
@@ -241694,6 +242374,96 @@
       "preferences": []
     },
     {
+      "name": "protection-icon-hider",
+      "title": "Protection Icon Hider",
+      "description": "Hide the System & App Protection Override icon that macOS shows in the menu bar while an app can control your Mac.",
+      "icon": "extension-icon.png",
+      "author": "xjo_nd",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/xjo_nd/protection-icon-hider",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/protection-icon-hider",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "hide-protection-icon",
+          "title": "Hide Protection Icon",
+          "description": "Cover the System & App Protection Override icon in the menu bar, and keep it covered in the background, after restarts too.",
+          "mode": "no-view",
+          "keywords": [
+            "menu bar",
+            "accessibility",
+            "protection override",
+            "privacy",
+            "hide"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-protection-icon",
+          "title": "Show Protection Icon",
+          "description": "Stop covering the System & App Protection Override icon. It shows again right away.",
+          "mode": "no-view",
+          "keywords": [
+            "menu bar",
+            "accessibility",
+            "protection override",
+            "unhide",
+            "restore"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-protection-icon",
+          "title": "Toggle Protection Icon",
+          "description": "Hide the System & App Protection Override icon if it shows, or show it again if it is hidden.",
+          "mode": "no-view",
+          "keywords": [
+            "menu bar",
+            "accessibility",
+            "protection override"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "protection-icon-status",
+          "title": "Protection Icon Status",
+          "description": "See whether the icon is hidden, fix what stops it from being hidden, and copy diagnostics.",
+          "mode": "view",
+          "keywords": [
+            "menu bar",
+            "accessibility",
+            "protection override",
+            "diagnostics",
+            "settings"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "closeGap",
+          "type": "checkbox",
+          "required": false,
+          "title": "Close the Gap",
+          "label": "Move the items before the icon over its spot",
+          "description": "Covering the icon leaves an empty space. With this on, the items to its left are shown moved over it, so the menu bar looks as if the icon had never been there, and clicks on them still open their menus.",
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "protobuf2typescript",
       "title": "Protobuf2TypeScript",
       "description": "Convert Protocol Buffers (.proto) messages into TypeScript .d.ts type definitions, from a form or the clipboard.",
@@ -243084,6 +243854,160 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "prune",
+      "title": "Prune",
+      "description": "Find large project files, review developer caches, and see local servers on your Mac.",
+      "icon": "prune.png",
+      "author": "gh0sty",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/gh0sty/prune",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/prune",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "developer-cleanup",
+          "title": "Developer Cleanup",
+          "subtitle": "Prune",
+          "description": "Scan projects, Xcode, Docker, and package caches.",
+          "mode": "view",
+          "keywords": [
+            "node_modules",
+            "xcode",
+            "docker",
+            "cache",
+            "build"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "dev-servers",
+          "title": "Dev Servers",
+          "subtitle": "Prune",
+          "description": "See local development processes and listening ports.",
+          "mode": "view",
+          "keywords": [
+            "localhost",
+            "ports",
+            "processes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "analyze-folder",
+          "title": "Analyze Folder",
+          "subtitle": "Prune",
+          "description": "See the largest items in a folder without deleting anything.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "scan-mac",
+          "title": "Scan Mac",
+          "subtitle": "Prune",
+          "description": "Review local cleanup candidates grouped by category without deleting files.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "disk-status",
+          "title": "Disk Status",
+          "subtitle": "Prune",
+          "description": "Check startup disk space, memory, load and uptime.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "find-duplicates",
+          "title": "Find Duplicates",
+          "subtitle": "Prune",
+          "description": "Find byte-for-byte copies within a selected folder.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "cleanup-history",
+          "title": "Cleanup History",
+          "subtitle": "Prune",
+          "description": "Review the latest cleanups and their original file paths.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "uninstall-apps",
+          "title": "Uninstall Apps",
+          "subtitle": "Prune",
+          "description": "Review a third-party app and its related data before moving them to Trash.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "find-similar-photos",
+          "title": "Find Similar Photos",
+          "subtitle": "Prune",
+          "description": "Find photos that look alike within a selected folder.",
+          "mode": "view",
+          "keywords": [
+            "photos",
+            "images"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "prune-tools",
+          "title": "Prune Tools",
+          "subtitle": "Prune",
+          "description": "Open the disk map, rules, quick tools, and other Prune features.",
+          "mode": "view",
+          "keywords": [
+            "keyboard",
+            "keep awake",
+            "rules",
+            "maintenance",
+            "login items",
+            "treemap",
+            "full disk access"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "prunePath",
+          "type": "textfield",
+          "title": "Prune CLI Path",
+          "description": "Absolute path to a Prune CLI binary. Leave blank to use the Homebrew installation.",
+          "placeholder": "/opt/homebrew/bin/prune",
+          "required": false
+        },
+        {
+          "name": "pruneAppPath",
+          "type": "textfield",
+          "title": "Prune App Path",
+          "description": "Optional absolute path to a Prune.app build that supports Raycast navigation.",
+          "placeholder": "/Applications/Prune.app",
+          "required": false
+        }
+      ]
     },
     {
       "name": "prusa",
@@ -266844,7 +267768,7 @@
           "name": "import-link",
           "title": "Import Video Link",
           "subtitle": "RipClip",
-          "description": "Send a stream, VOD, podcast or video link to RipClip.",
+          "description": "Send a Kick, Twitch, YouTube, TikTok, X, podcast or video link to RipClip.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -280034,7 +280958,7 @@
     {
       "name": "shell-history",
       "title": "Shell History",
-      "description": "Search your zsh, bash and fish shell command history, and copy, paste or run commands in your terminal.",
+      "description": "Search your zsh, bash, fish, and Nushell command history, and copy, paste or run commands in your terminal.",
       "icon": "shell-history-icon.png",
       "author": "koinzhang",
       "contributors": [],
@@ -280044,7 +280968,9 @@
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/koinzhang/shell-history",
       "source": {
         "type": "github-monorepo",
@@ -349750,13 +350676,16 @@
       "icon": "extension-icon.png",
       "author": "koinzhang",
       "contributors": [
-        "louishuyng"
+        "louishuyng",
+        "0xAdriaTorralba"
       ],
       "categories": [
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/koinzhang/wi-fi",
       "source": {
         "type": "github-monorepo",
@@ -355059,7 +355988,8 @@
       "author": "koinzhang",
       "contributors": [
         "ridemountainpig",
-        "litomore"
+        "litomore",
+        "madeyexz"
       ],
       "categories": [
         "Data",
@@ -355142,6 +356072,28 @@
                 {
                   "title": "8",
                   "value": "8"
+                }
+              ]
+            },
+            {
+              "name": "cardStyle",
+              "type": "dropdown",
+              "required": false,
+              "title": "Starred Card Style",
+              "description": "Set how starred timezones look. (Only works with Grid layout)",
+              "default": "Icon",
+              "data": [
+                {
+                  "title": "Icon",
+                  "value": "Icon"
+                },
+                {
+                  "title": "Digital Clock",
+                  "value": "Digital"
+                },
+                {
+                  "title": "Analog Clock",
+                  "value": "Analog"
                 }
               ]
             },
@@ -359424,6 +360376,58 @@
           "type": "checkbox",
           "required": false,
           "default": false
+        }
+      ]
+    },
+    {
+      "name": "year-in-dots",
+      "title": "Year in Dots",
+      "description": "See your year as a dot calendar, find today, and track the days remaining with a widget.",
+      "icon": "extension-icon.png",
+      "author": "jony",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/jony/year-in-dots",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/year-in-dots",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "year-in-dots-detail",
+          "title": "View Calendar",
+          "description": "Find today in a dot calendar and see how many days remain in the year.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "weekStandard",
+          "type": "dropdown",
+          "required": false,
+          "title": "Week Numbering",
+          "description": "Choose how weeks are numbered and when they start.",
+          "default": "iso",
+          "data": [
+            {
+              "title": "ISO 8601 (Monday)",
+              "value": "iso"
+            },
+            {
+              "title": "US (Sunday)",
+              "value": "us"
+            }
+          ]
         }
       ]
     },
