@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T21:53:59.956Z",
+  "generatedAt": "2026-12-19T21:13:11.036Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "9ff0bbf5016e3a2533f9d2e9d1970a2ceb196482"
+    "commit": "17515b2545ffe8e264a3ed12787b20819de9352e"
   },
   "count": 3892,
   "extensions": [
@@ -490,6 +490,24 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "menu-bar-tasks",
+          "title": "Show Today in Menu Bar",
+          "description": "See your Today (Now) tasks in the menu bar, and complete or open them.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showNextTask",
+              "title": "Menu Bar Title",
+              "label": "Show next task instead of the count",
+              "description": "The menu bar shows the number of tasks on Today (Now), or the first one's title.",
+              "type": "checkbox",
+              "required": false,
+              "default": false
+            }
+          ]
         }
       ],
       "preferences": [
@@ -122069,7 +122087,8 @@
         "peduarte",
         "oguma0923",
         "alerix",
-        "muhammadrizo"
+        "muhammadrizo",
+        "benjaminclauss"
       ],
       "categories": [
         "Productivity",
@@ -342636,7 +342655,8 @@
         "xilopaint",
         "chrismessina",
         "showbiz0",
-        "RUSRUSHB"
+        "RUSRUSHB",
+        "volkmar_eich"
       ],
       "categories": [
         "Applications",
@@ -342676,6 +342696,15 @@
         }
       ],
       "preferences": [
+        {
+          "name": "useVoz",
+          "type": "checkbox",
+          "title": "Local Transcription",
+          "label": "Use Voz when subtitles are unavailable",
+          "description": "Download audio and transcribe it in the spoken language. Requires Apple Silicon and the Desert Ant CLI (brew install desert-ant-labs/tap/desertant).",
+          "required": false,
+          "default": false
+        },
         {
           "name": "downloadPath",
           "title": "Download Path",
