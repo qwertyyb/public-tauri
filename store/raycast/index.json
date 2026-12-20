@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T21:13:11.036Z",
+  "generatedAt": "2026-12-20T21:28:58.876Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "17515b2545ffe8e264a3ed12787b20819de9352e"
+    "commit": "0f9c8afcab647975ccd5de150bd46c84b4d8e476"
   },
-  "count": 3892,
+  "count": 3909,
   "extensions": [
     {
       "name": "0x0",
@@ -238,10 +238,13 @@
         "vimtor",
         "pavelas",
         "tharropoulos",
-        "adriamontoto"
+        "adriamontoto",
+        "muhammadrizo"
       ],
       "categories": [
-        "Security"
+        "Security",
+        "Applications",
+        "Developer Tools"
       ],
       "license": "MIT",
       "platforms": [
@@ -274,7 +277,7 @@
           "name": "renew-auth",
           "title": "Auto Renew Authorization",
           "subtitle": "1Password",
-          "description": "Renews the authorization each 9 minutes. Avoiding the prompt for user's password each use after 10 minutes.",
+          "description": "Renews the authorization every 9 minutes so the prompt doesn't return while the 10-minute window is still active.",
           "mode": "no-view",
           "keywords": [
             "1p",
@@ -5310,7 +5313,9 @@
       "description": "Ask AI models through the Vercel AI Gateway, compare answers from multiple models, and save your conversations.",
       "icon": "extension-icon.png",
       "author": "ridemountainpig",
-      "contributors": [],
+      "contributors": [
+        "carneiro"
+      ],
       "categories": [
         "Applications"
       ],
@@ -5327,6 +5332,14 @@
         "ref": "main"
       },
       "commands": [
+        {
+          "name": "refresh-models",
+          "title": "Refresh Vercel AI Models",
+          "description": "Reload AI Gateway models in Raycast AI after changing preferences",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
         {
           "name": "ask-vercel-ai",
           "title": "Ask Vercel AI",
@@ -5345,6 +5358,15 @@
         }
       ],
       "preferences": [
+        {
+          "name": "tokenPassOnly",
+          "title": "Token Pass",
+          "type": "checkbox",
+          "label": "Use Token Pass only",
+          "description": "Limit Raycast AI and both Ask commands to Token Pass models without fallback to paid providers. Run Refresh Vercel AI Models after changing this setting.",
+          "required": false,
+          "default": false
+        },
         {
           "title": "AI Gateway API Key",
           "name": "AI_GATEWAY_API_KEY",
@@ -9233,6 +9255,217 @@
       ]
     },
     {
+      "name": "ambient-music",
+      "title": "Ambient Music",
+      "description": "Play calm, never-looping generative ambient music and white, pink or brown noise from the menu bar, and create new styles with AI.",
+      "icon": "icon.png",
+      "author": "edheltzel",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/edheltzel/ambient-music",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ambient-music",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "menu-bar",
+          "title": "Ambient Music Player",
+          "subtitle": "Ambient Music",
+          "description": "Play, stop, set the volume and pick a style from the menu bar. The music keeps playing in the background.",
+          "mode": "menu-bar",
+          "keywords": [
+            "music",
+            "focus",
+            "noise",
+            "rain"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle",
+          "title": "Play or Stop Ambient Music",
+          "subtitle": "Ambient Music",
+          "description": "Play or stop the ambient music. Its subtitle always says whether the music is on. Give it a hotkey such as ⌥⌘P.",
+          "mode": "no-view",
+          "keywords": [
+            "play",
+            "pause",
+            "stop",
+            "toggle"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "styles",
+          "title": "Browse Ambient Music Styles",
+          "subtitle": "Ambient Music",
+          "description": "Browse the 24 styles in four groups, plus Favorites and Yours. Filter by name or noise color, favorite a style, and remove your own.",
+          "mode": "view",
+          "keywords": [
+            "styles",
+            "white noise",
+            "pink noise",
+            "brown noise",
+            "favorites"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "describe",
+          "title": "Create Ambient Music Style",
+          "subtitle": "Ambient Music",
+          "description": "Describe a mood and AI writes a new style for the same instruments, listed under Yours.",
+          "mode": "view",
+          "keywords": [
+            "ai",
+            "create",
+            "custom",
+            "mood"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "play-link",
+          "title": "Play Audio Link",
+          "subtitle": "Ambient Music",
+          "description": "Play a SoundCloud track or playlist, internet radio, or a direct audio link in Ambient Music.",
+          "mode": "view",
+          "keywords": [
+            "soundcloud",
+            "radio",
+            "stream",
+            "url"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "set-volume",
+          "title": "Set Ambient Music Volume",
+          "subtitle": "Ambient Music",
+          "description": "Set the ambient music volume from 0 to 100.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "agent-signal",
+          "title": "Send Agent Signal",
+          "subtitle": "Ambient Music",
+          "description": "Tell the music what your coding agent is doing. Call it from agent hooks: working makes the music livelier, done and waiting play a chime.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "quality",
+          "title": "Sound Quality",
+          "description": "Performance is lightest on your computer: bells and hiss sound duller and the echo fades sooner. Balanced is close to full detail with a medium echo, at much less work. High quality has full detail and the longest echo, and uses the most CPU and battery.",
+          "type": "dropdown",
+          "required": false,
+          "default": "balanced",
+          "data": [
+            {
+              "title": "Performance",
+              "value": "light"
+            },
+            {
+              "title": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "title": "High Quality",
+              "value": "rich"
+            }
+          ]
+        },
+        {
+          "name": "followAgents",
+          "title": "Behavior",
+          "label": "Follow the agents: livelier while one is working",
+          "description": "The music gets livelier while an agent is working. Agents report in through the Send Agent Signal command.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "chimes",
+          "label": "Chime when something waits for you",
+          "description": "Plays a soft chime when an agent finishes or waits for you.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "pauseAway",
+          "label": "Pause when you're away",
+          "description": "Pauses while the display is asleep, so the music doesn't keep your computer awake, and plays again when you're back.",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "autoplay",
+          "label": "Start playing when Raycast starts",
+          "description": "If the music was playing when Raycast quit or your Mac restarted, start it again.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "menuBarTitle",
+          "title": "Menu Bar Title",
+          "description": "What the menu bar shows while music plays.",
+          "type": "dropdown",
+          "required": false,
+          "default": "name",
+          "data": [
+            {
+              "title": "Icon and Style Name",
+              "value": "name"
+            },
+            {
+              "title": "Icon Only",
+              "value": "icon"
+            }
+          ]
+        },
+        {
+          "name": "aiProvider",
+          "title": "Describe Your Own With",
+          "description": "Which AI writes a style from your description. Automatic uses Raycast AI. Claude Code and Codex run a command-line tool already installed on this Mac, and only when you pick one here.",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Automatic (Raycast AI)",
+              "value": "auto"
+            },
+            {
+              "title": "Claude Code Subscription",
+              "value": "claude"
+            },
+            {
+              "title": "Codex Subscription",
+              "value": "codex"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "amino-acid-lookup",
       "title": "Amino Acid Lookup",
       "description": "Look up amino acids by one-letter code, three-letter code or full name, and convert peptide sequences between notations.",
@@ -10966,6 +11199,63 @@
           "label": "Git Branch Color",
           "default": "",
           "description": "Hexadecimal color code for Git branch tag (e.g., #00FF00). Leave empty to use default green"
+        }
+      ]
+    },
+    {
+      "name": "antigravity-accounts",
+      "title": "Antigravity Accounts",
+      "description": "Switch and sign in Antigravity accounts and inspect quota with Antigravity Desktop or antigravity-cli.",
+      "icon": "extension-icon.png",
+      "author": "lat3ncy",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/lat3ncy/antigravity-accounts",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/antigravity-accounts",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "accounts",
+          "title": "Switch Account",
+          "subtitle": "Antigravity · quota · sign-in",
+          "description": "Switch Antigravity accounts, sign in new ones, and inspect quota.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "agyAuthPath",
+          "title": "agy-auth Binary",
+          "description": "Optional. Pick an existing agy-auth binary. Leave empty to download and cache the official build.",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "proxyUrl",
+          "title": "Proxy",
+          "description": "Optional. HTTP proxy used for quota and downloads. Detected from the system settings when empty.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "http://127.0.0.1:7890"
+        },
+        {
+          "name": "agyPath",
+          "title": "antigravity-cli Binary",
+          "description": "Optional. Pick antigravity-cli, used to discover the OAuth client. Auto-detected when empty.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -17003,6 +17293,7 @@
         {
           "name": "create-task",
           "title": "Create Task",
+          "subtitle": "Arca",
           "description": "Creates a task in a specific list",
           "mode": "view",
           "keywords": [],
@@ -17011,6 +17302,7 @@
         {
           "name": "my-tasks",
           "title": "My Tasks",
+          "subtitle": "Arca",
           "description": "View all tasks assigned to you across all workspaces",
           "mode": "view",
           "keywords": [],
@@ -17019,6 +17311,7 @@
         {
           "name": "planned",
           "title": "Planned Tasks",
+          "subtitle": "Arca",
           "description": "View tasks with due or start dates, grouped by date",
           "mode": "view",
           "keywords": [],
@@ -17943,6 +18236,32 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "are-we-lazer-yet",
+      "title": "Are We Lazer Yet?",
+      "description": "Display live and historical data from arewelazeryet.chiffa.moe.",
+      "icon": "extension-icon.png",
+      "author": "Redo",
+      "contributors": [],
+      "categories": [
+        "Fun",
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Redo/are-we-lazer-yet",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/are-we-lazer-yet",
+        "ref": "main"
+      },
+      "commands": [],
+      "preferences": []
     },
     {
       "name": "area-code-lookup",
@@ -27717,6 +28036,77 @@
       "preferences": []
     },
     {
+      "name": "bike-sharing",
+      "title": "Bike Sharing",
+      "description": "See live bikes, e-bikes and free docks at bike-share stations in more than 700 cities, with favorite groups, a map, widgets and a menu bar item.",
+      "icon": "bike-sharing.png",
+      "author": "0xAdriaTorralba",
+      "contributors": [],
+      "categories": [
+        "Other"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/0xAdriaTorralba/bike-sharing",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/bike-sharing",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "check",
+          "title": "Search Stations",
+          "subtitle": "Bike Sharing",
+          "description": "Search the stations of a bike-share network and see their bikes, e-bikes and free docks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "distanceUnit",
+              "type": "dropdown",
+              "required": false,
+              "title": "Distance Units",
+              "description": "Units for the distance from your location to each station.",
+              "default": "metric",
+              "data": [
+                {
+                  "title": "Kilometers",
+                  "value": "metric"
+                },
+                {
+                  "title": "Miles",
+                  "value": "imperial"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "menu-bar",
+          "title": "Favorite Bikes in Menu Bar",
+          "subtitle": "Bike Sharing",
+          "description": "Show the bikes available in a favorite group in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "group",
+              "type": "textfield",
+              "required": false,
+              "title": "Favorite Group",
+              "description": "Name of the favorite group to show. Leave empty to show the first group that has stations.",
+              "placeholder": "Home"
+            }
+          ]
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "bikeshare-station-status",
       "title": "Bikeshare Station Status",
       "description": "Check bike and dock availability at Lyft bikeshare stations, including Citi Bike, Bay Wheels, Capital Bikeshare, Biketown and Divvy.",
@@ -36303,7 +36693,7 @@
           "type": "dropdown",
           "title": "Search Strictness",
           "name": "searchStrictness",
-          "description": "How closely a bookmark must match your search. A stricter search hides loose matches on short queries.",
+          "description": "How closely a bookmark must match your search. Literal matches text without typos, ignores case, and lists exact titles first.",
           "default": "0.4",
           "required": false,
           "data": [
@@ -36318,6 +36708,10 @@
             {
               "title": "Strict",
               "value": "0.2"
+            },
+            {
+              "title": "Literal",
+              "value": "literal"
             }
           ]
         }
@@ -36977,7 +37371,7 @@
               "name": "browsers.filter",
               "type": "textfield",
               "title": "Browsers Filter",
-              "default": "Chrome,Firefox,Brave,Edge,Chromium,Vivaldi"
+              "default": "Chrome,Firefox,Brave,Edge,Chromium,Vivaldi,Orion"
             }
           ]
         }
@@ -66649,7 +67043,7 @@
       "name": "cursor-recent-projects",
       "title": "Grok Build",
       "description": "Search and open recent projects in the Grok Build AI code editor, open Finder items in Grok Build and install or manage Grok Build extensions.",
-      "icon": "cursor-icon.png",
+      "icon": "logo.png",
       "author": "degouville",
       "contributors": [
         "pernielsentikaer",
@@ -66661,7 +67055,8 @@
         "iloveitaly",
         "tahashariff",
         "Hadi04",
-        "radouane-tamouss"
+        "radouane-tamouss",
+        "tofrankie"
       ],
       "categories": [
         "Applications",
@@ -79271,7 +79666,8 @@
         "christianmagill",
         "Berenger",
         "clins1994",
-        "0xdhrv"
+        "0xdhrv",
+        "radouane-tamouss"
       ],
       "categories": [
         "Productivity"
@@ -99640,7 +100036,8 @@
       "author": "apoorv_khandelwal",
       "contributors": [
         "pernielsentikaer",
-        "ridemountainpig"
+        "ridemountainpig",
+        "madeyexz"
       ],
       "categories": [
         "Media",
@@ -109457,6 +109854,133 @@
           "type": "textfield",
           "required": true,
           "default": "30"
+        }
+      ]
+    },
+    {
+      "name": "freebox",
+      "title": "Freebox",
+      "description": "Surveillez et gérez votre Freebox Server, votre réseau, le Wi-Fi et vos téléchargements.",
+      "icon": "extension-icon.png",
+      "author": "chupi",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/chupi/freebox",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/freebox",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "freebox-status",
+          "title": "État de la connexion",
+          "subtitle": "Freebox",
+          "description": "Affichez l’état de la connexion et les débits dans la barre des menus.",
+          "mode": "menu-bar",
+          "keywords": [
+            "Connection Status"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "authorize-freebox",
+          "title": "Associer la Freebox",
+          "subtitle": "Freebox",
+          "description": "Autorisez Raycast à accéder à votre Freebox depuis son écran.",
+          "mode": "view",
+          "keywords": [
+            "Authorize Freebox"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "connection-details",
+          "title": "Détails de la connexion",
+          "subtitle": "Freebox",
+          "description": "Consultez les débits, les informations du serveur et l’historique des dernières 24 heures.",
+          "mode": "view",
+          "keywords": [
+            "Connection Details"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "devices",
+          "title": "Appareils connectés",
+          "subtitle": "Freebox",
+          "description": "Recherchez les appareils du réseau et copiez leurs adresses IP.",
+          "mode": "view",
+          "keywords": [
+            "Network Devices"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "wifi",
+          "title": "Wi-Fi",
+          "subtitle": "Freebox",
+          "description": "Gérez le Wi-Fi et affichez un code QR pour vos invités.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "downloads",
+          "title": "Téléchargements",
+          "subtitle": "Freebox",
+          "description": "Gérez les téléchargements de votre Freebox.",
+          "mode": "view",
+          "keywords": [
+            "Downloads"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "reboot",
+          "title": "Redémarrer la Freebox",
+          "subtitle": "Freebox",
+          "description": "Confirmez le redémarrage et suivez le rétablissement de la connexion Internet.",
+          "mode": "no-view",
+          "keywords": [
+            "Restart Freebox"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "freeboxHost",
+          "type": "textfield",
+          "title": "Adresse de la Freebox",
+          "description": "Nom ou adresse IP locale de la Freebox, ou URL HTTPS complète avec un certificat de confiance.",
+          "placeholder": "mafreebox.freebox.fr",
+          "default": "mafreebox.freebox.fr",
+          "required": false
+        },
+        {
+          "name": "allowLocalHttp",
+          "type": "checkbox",
+          "title": "HTTP local",
+          "label": "Autoriser le HTTP local",
+          "required": false,
+          "default": false,
+          "description": "Uniquement sur un réseau de confiance. Les jetons et les clés Wi-Fi circulent en clair. Privilégiez une adresse HTTPS de confiance."
+        },
+        {
+          "name": "appToken",
+          "type": "password",
+          "title": "Jeton d’application",
+          "description": "Jeton existant pour com.raycast.freebox. Laissez ce champ vide pour associer la Freebox automatiquement.",
+          "required": false,
+          "placeholder": "Jeton Freebox facultatif"
         }
       ]
     },
@@ -129856,7 +130380,7 @@
     {
       "name": "graphos",
       "title": "Apollo GraphOS",
-      "description": "Find graphs in Apollo GraphOS, run GraphQL queries and mutations, and inspect responses.",
+      "description": "Browse Apollo GraphOS schemas, review checks and launches, inspect traffic, and run GraphQL queries and mutations.",
       "icon": "extension-icon.png",
       "author": "DaleSeo",
       "contributors": [],
@@ -129879,7 +130403,7 @@
         {
           "name": "search-graphs",
           "title": "Search Graphs",
-          "description": "Find a graph variant across your organizations, open it in Studio, copy its graph ref, or run a saved or new operation.",
+          "description": "Find a graph variant, browse its schema, review changes and insights, or run a saved or new operation.",
           "mode": "view",
           "keywords": [
             "apollo",
@@ -129888,7 +130412,12 @@
             "variant",
             "supergraph",
             "explorer",
-            "operations"
+            "operations",
+            "schema",
+            "checks",
+            "launches",
+            "insights",
+            "subgraphs"
           ],
           "preferences": []
         }
@@ -130407,11 +130936,12 @@
     {
       "name": "grokcast",
       "title": "Grokcast (Grok with Your xAI Subscription)",
-      "description": "Chat, dictate, read text aloud, and create images and videos with Grok using your Grok or X subscription, with no API key.",
+      "description": "Chat, dictate, read aloud, create images and videos with Grok, and use its models in AI Chat and Quick AI.",
       "icon": "extension-icon.png",
       "author": "jonbeckman",
       "contributors": [
-        "ericzakariasson"
+        "ericzakariasson",
+        "carneiro"
       ],
       "categories": [
         "Media",
@@ -130841,6 +131371,15 @@
           "preferences": []
         },
         {
+          "name": "refresh-api-models",
+          "title": "Refresh API Models",
+          "subtitle": "Grokcast",
+          "description": "Reload the Grokcast models shown in AI Chat, Quick AI, and AI Commands.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "files",
           "title": "Grok Files",
           "subtitle": "Grokcast",
@@ -130977,6 +131516,14 @@
           "type": "textfield",
           "required": false,
           "placeholder": "Default xAI client"
+        },
+        {
+          "name": "xaiApiKey",
+          "title": "xAI API Key",
+          "description": "Optional. Lets AI Chat, Quick AI, and AI Commands use Grokcast models. Create a key at console.x.ai. xAI bills this usage per token. Subscription commands do not use this key.",
+          "type": "password",
+          "required": false,
+          "placeholder": "xai-..."
         }
       ]
     },
@@ -138647,7 +139194,8 @@
         "mikikiv",
         "techmaved",
         "mattiacolombomc",
-        "mateus_badalotti"
+        "mateus_badalotti",
+        "tioan"
       ],
       "categories": [
         "Other"
@@ -139302,6 +139850,49 @@
               ]
             }
           ]
+        },
+        {
+          "name": "widget-entities",
+          "title": "Choose Widget Entities",
+          "description": "Choose the entities of the Entities widget",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "climate-control",
+          "title": "Control Climate Device",
+          "description": "Temperature, mode, preset, fan and swing of a climate device",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "temperatureKeys",
+              "title": "Temperature Keys",
+              "description": "Keys which raise and lower the target temperature",
+              "type": "dropdown",
+              "required": false,
+              "default": "modifier",
+              "data": [
+                {
+                  "title": "Command (Ctrl on Windows) + Arrow Keys",
+                  "value": "modifier"
+                },
+                {
+                  "title": "Arrow Keys Only",
+                  "value": "arrows"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "add-todo-item",
+          "title": "Add To-Do Item",
+          "description": "Add an item to a to-do list",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -140088,6 +140679,59 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "hostafrica",
+      "title": "HostAfrica",
+      "description": "Manage your registered domains, renewals, DNS settings and invoices",
+      "icon": "icon-512.png",
+      "author": "xmok",
+      "contributors": [],
+      "categories": [
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xmok/hostafrica",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/hostafrica",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "domain-management",
+          "title": "Domain Management",
+          "subtitle": "HostAfrica",
+          "description": "Manage your registered domains, renewals, and DNS settings",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "list-invoices",
+          "title": "List Invoices",
+          "subtitle": "HostAfrica",
+          "description": "View and manage your invoices",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "api_token",
+          "title": "API Token",
+          "placeholder": "XX...Xx",
+          "type": "password",
+          "required": true,
+          "description": "HostAfrica API Token"
+        }
+      ]
     },
     {
       "name": "hostbeam",
@@ -146094,6 +146738,156 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "init-tasks",
+      "title": "init.Tasks",
+      "description": "Add, find and finish your init.Tasks to-dos without leaving the keyboard.",
+      "icon": "icon.png",
+      "author": "init-made",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/init-made/init-tasks",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/init-tasks",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "add-task",
+          "title": "Add Task",
+          "subtitle": "init.Tasks",
+          "description": "Add a task with a date, deadline, project and tags.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-to-inbox",
+          "title": "Add to Inbox",
+          "subtitle": "init.Tasks",
+          "description": "Capture text, a link, or the files selected in Finder.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save-browser-tab",
+          "title": "Save Browser Tab to Inbox",
+          "subtitle": "init.Tasks",
+          "description": "Save the page open in your browser to the inbox.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-note",
+          "title": "Add Note",
+          "subtitle": "init.Tasks",
+          "description": "Write a note, with a project and tags.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "today",
+          "title": "Today",
+          "subtitle": "init.Tasks",
+          "description": "Your tasks for today, with anything overdue.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upcoming",
+          "title": "Upcoming",
+          "subtitle": "init.Tasks",
+          "description": "Tasks with a date after today, by day.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "inbox",
+          "title": "Inbox",
+          "subtitle": "init.Tasks",
+          "description": "Sort what you captured into projects.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-tasks",
+          "title": "Search Tasks",
+          "subtitle": "init.Tasks",
+          "description": "Search your tasks, projects and notes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-notes",
+          "title": "Search Notes",
+          "subtitle": "init.Tasks",
+          "description": "Find, read and edit your notes.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "projects",
+          "title": "Projects",
+          "subtitle": "init.Tasks",
+          "description": "Browse your areas and projects and their open tasks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "filters",
+          "title": "Filters",
+          "subtitle": "init.Tasks",
+          "description": "Open one of your filters and act on its tasks.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Today in Menu Bar",
+          "subtitle": "init.Tasks",
+          "description": "How many tasks are left today, in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "An init.Tasks API key. Make one in the init.Tasks app under settings › api keys, with read and write access to tasks.",
+          "type": "password",
+          "required": true,
+          "placeholder": "itk_…"
+        },
+        {
+          "name": "profile",
+          "title": "Profile",
+          "description": "Show and add tasks in one profile only, by its name. Leave empty for every profile.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "All profiles"
+        }
+      ]
     },
     {
       "name": "initium",
@@ -167925,7 +168719,9 @@
       "description": "Monitor CPU and memory usage in real time, with a visual chart and a list of top processes.",
       "icon": "extension-icon.png",
       "author": "zhassulan_abdrakhmanov",
-      "contributors": [],
+      "contributors": [
+        "deivi_perdomo"
+      ],
       "categories": [
         "Developer Tools",
         "System"
@@ -181492,6 +182288,134 @@
       ]
     },
     {
+      "name": "market-clock",
+      "title": "Market Clock",
+      "description": "Visualize global market hours on a live timeline in your local timezone. Track pre-market, regular, post-market, and overnight trading sessions with real-time status and countdowns.",
+      "icon": "extension-icon.png",
+      "author": "akshay_khade",
+      "contributors": [],
+      "categories": [
+        "Finance",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/akshay_khade/market-clock",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/market-clock",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "market-clock",
+          "title": "Search Market Hours",
+          "subtitle": "Global Trading Sessions",
+          "description": "Search exchanges by region, see which are open, closed or in extended hours, with countdowns and local times.",
+          "mode": "view",
+          "keywords": [
+            "stock",
+            "market",
+            "hours",
+            "nse",
+            "nyse",
+            "nasdaq",
+            "trading"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "market-timeline",
+          "title": "Market Timeline",
+          "subtitle": "Global Trading Sessions",
+          "description": "Your pinned markets on one 24-hour timeline in your local time, with holidays and the next open and close.",
+          "mode": "view",
+          "keywords": [
+            "stock",
+            "market",
+            "hours",
+            "timeline"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "market-holidays",
+          "title": "Market Holidays",
+          "subtitle": "Global Trading Sessions",
+          "description": "Upcoming exchange holidays and early closes, with times in your timezone.",
+          "mode": "view",
+          "keywords": [
+            "stock",
+            "market",
+            "holiday",
+            "early close",
+            "closed"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Market Clock Menu Bar",
+          "subtitle": "Global Trading Sessions",
+          "description": "Market status for your favorite markets in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "menuBarTitle",
+              "title": "Menu Bar Title",
+              "description": "What to show next to the menu bar icon.",
+              "type": "dropdown",
+              "required": false,
+              "default": "open-count",
+              "data": [
+                {
+                  "title": "Open Market Count",
+                  "value": "open-count"
+                },
+                {
+                  "title": "First Favorite Market Countdown",
+                  "value": "first-market"
+                },
+                {
+                  "title": "Icon Only",
+                  "value": "icon"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "hourFormat",
+          "title": "Time Format",
+          "description": "How times are shown.",
+          "type": "dropdown",
+          "required": false,
+          "default": "system",
+          "data": [
+            {
+              "title": "System Default",
+              "value": "system"
+            },
+            {
+              "title": "12-hour",
+              "value": "12h"
+            },
+            {
+              "title": "24-hour",
+              "value": "24h"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "markmarks",
       "title": "MarkMarks",
       "description": "Save the active Safari, Chrome, Arc, Dia or Zen tab as a bookmark in a Markdown file, and browse, edit and group your bookmarks.",
@@ -187990,6 +188914,76 @@
       ]
     },
     {
+      "name": "midi-macros",
+      "title": "MIDI Macros",
+      "description": "Send MIDI to your pedals, synths and other gear from saved macros.",
+      "icon": "extension-icon.png",
+      "author": "matthew_fordham",
+      "contributors": [],
+      "categories": [
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/matthew_fordham/midi-macros",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/midi-macros",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "manage-devices",
+          "title": "Manage Devices",
+          "subtitle": "MIDI Macros",
+          "description": "Add, edit and test the MIDI devices your macros send to.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-macros",
+          "title": "Search Macros",
+          "subtitle": "MIDI Macros",
+          "description": "Find and fire your saved MIDI macros.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-macro",
+          "title": "Create Macro",
+          "subtitle": "MIDI Macros",
+          "description": "Build a MIDI macro from a list of steps.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "fire-macro",
+          "title": "Fire Macro",
+          "subtitle": "MIDI Macros",
+          "description": "Fires a macro from a Quicklink or hotkey. Create one from Search Macros.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "panic",
+          "title": "Panic",
+          "subtitle": "MIDI Macros",
+          "description": "Silence every device with All Sound Off and All Notes Off.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "midjourney",
       "title": "Midjourney",
       "description": "Generate Midjourney images, then upscale, remix and zoom them and save your creations, via the Midjourney Discord bot.",
@@ -189475,9 +190469,9 @@
       "commands": [
         {
           "name": "mint-status",
-          "title": "View Mac Status",
+          "title": "Mac Status",
           "subtitle": "Mint",
-          "description": "What Mint can get back, then disk space, memory and organized folders at a glance, with their Auto Care, like Mint's menu bar",
+          "description": "Space and memory you can get back right now",
           "mode": "view",
           "keywords": [
             "disk usage",
@@ -189487,32 +190481,11 @@
             "memory",
             "ram",
             "system status",
-            "overview",
             "monitor",
             "auto care",
+            "autocare",
+            "automatic cleanup",
             "dashboard"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-optimize",
-          "title": "Optimize Storage",
-          "subtitle": "Mint",
-          "description": "Get space back without deleting anything, as Mint's Optimize does: identical copies share their storage and idle files are stored compressed, by source like Codex, Claude Code, Cursor and your files",
-          "mode": "view",
-          "keywords": [
-            "optimizer",
-            "optimization",
-            "duplicates",
-            "duplicate files",
-            "dedupe",
-            "apfs clone",
-            "lossless",
-            "codex",
-            "claude code",
-            "cursor",
-            "ai agents",
-            "agent storage"
           ],
           "preferences": []
         },
@@ -189520,21 +190493,64 @@
           "name": "mint-scan",
           "title": "Free Disk",
           "subtitle": "Mint",
-          "description": "Free disk space: share identical copies, clean the caches, logs and build output apps make again, and choose from your own files",
+          "description": "Get disk space back from caches, AI tools and duplicates",
           "mode": "view",
           "keywords": [
             "cleaner",
             "cleanup",
-            "clean up",
+            "worktrees",
             "junk",
             "cache",
             "disk cleanup",
+            "system data",
             "xcode",
-            "derived data",
             "node_modules",
-            "build cache",
-            "temporary files",
-            "system data"
+            "docker",
+            "duplicates",
+            "optimize storage"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "mint-get-back-space",
+          "title": "Get Back Space",
+          "subtitle": "Mint",
+          "description": "Get space back from caches and duplicate copies in one step. Your files and apps stay.",
+          "mode": "no-view",
+          "keywords": [
+            "free space",
+            "clean up",
+            "quick clean",
+            "one step",
+            "cache cleaner",
+            "safe to clean",
+            "optimizable",
+            "caches",
+            "duplicates",
+            "disk cleanup",
+            "junk",
+            "storage optimizer"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "mint-memory",
+          "title": "Free Memory",
+          "subtitle": "Mint",
+          "description": "Quit idle apps to free RAM in one step, or choose which apps to quit",
+          "mode": "view",
+          "keywords": [
+            "ram",
+            "memory",
+            "free ram",
+            "quit apps",
+            "idle apps",
+            "memory cleaner",
+            "ram cleaner",
+            "memory usage",
+            "memory pressure",
+            "free memory",
+            "clear ram"
           ],
           "preferences": []
         },
@@ -189559,40 +190575,23 @@
           "preferences": []
         },
         {
-          "name": "mint-memory",
-          "title": "Free Memory",
+          "name": "mint-why",
+          "title": "Show Disk Growth",
           "subtitle": "Mint",
-          "description": "Quit idle apps to free RAM in one step, or choose which apps to quit",
+          "description": "What grew on your disk this week, in Optimizable, Safe to clean, Yours and Keep",
           "mode": "view",
           "keywords": [
-            "ram",
-            "memory",
-            "free ram",
-            "quit apps",
-            "idle apps",
-            "memory cleaner",
-            "ram cleaner",
-            "memory usage",
-            "memory pressure"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-autocare",
-          "title": "Auto Care",
-          "subtitle": "Mint",
-          "description": "Turn Mint's Auto Care on or off for Optimizable, Safe to clean and Yours, memory and each organized folder, as in the app",
-          "mode": "view",
-          "keywords": [
-            "auto care",
-            "autocare",
-            "schedule",
-            "automatic cleanup",
-            "automatic",
-            "hourly",
-            "memory guard",
-            "organize automatically",
-            "background"
+            "disk growth",
+            "what grew",
+            "storage history",
+            "space used",
+            "system data",
+            "disk usage",
+            "storage usage",
+            "what is using space",
+            "disk space",
+            "disk analyzer",
+            "storage analyzer"
           ],
           "preferences": []
         },
@@ -189603,6 +190602,7 @@
           "description": "Find an app and what it left behind, then move them to the Trash",
           "mode": "view",
           "keywords": [
+            "uninstall",
             "remove",
             "delete app",
             "leftovers",
@@ -189610,55 +190610,9 @@
             "remove app",
             "app cleaner",
             "app remover",
-            "leftover files"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-undo",
-          "title": "Undo Mint Action",
-          "subtitle": "Mint",
-          "description": "Restore eligible files from recent Mint operations while files and recovery records remain available",
-          "mode": "view",
-          "keywords": [
-            "restore",
-            "revert",
-            "put back",
-            "history"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-why",
-          "title": "Show Disk Growth",
-          "subtitle": "Mint",
-          "description": "What grew on your disk this week, by app, folder, category or AI tool",
-          "mode": "view",
-          "keywords": [
-            "disk growth",
-            "what grew",
-            "storage history",
-            "space used",
-            "system data",
-            "disk usage",
-            "storage usage",
-            "what is using space"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-trash",
-          "title": "Empty Trash",
-          "subtitle": "Mint",
-          "description": "What is in the Trash, largest first; delete chosen items or all of it after confirming in Mint",
-          "mode": "view",
-          "keywords": [
-            "trash",
-            "empty trash",
-            "bin",
-            "deleted files",
-            "free up space",
-            "icloud"
+            "leftover files",
+            "app uninstaller",
+            "clean uninstall"
           ],
           "preferences": []
         },
@@ -189685,47 +190639,17 @@
           "name": "mint-history",
           "title": "Mint History",
           "subtitle": "Mint",
-          "description": "What Mint cleaned, freed, organized and uninstalled, newest first, by hand or by Auto Care",
+          "description": "Everything Mint gave back, and Put It Back from the Trash",
           "mode": "view",
           "keywords": [
             "history",
             "log",
             "activity",
             "receipts",
-            "what mint did"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-handling",
-          "title": "File Handling",
-          "subtitle": "Mint",
-          "description": "Where Mint never acts (Protect) and where it asks first (Needs Review); loosening a rule is confirmed in Mint",
-          "mode": "view",
-          "keywords": [
-            "protect",
-            "never touch",
-            "needs review",
-            "exclude",
-            "ignore list",
-            "boundaries",
-            "safe folders"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "mint-rules",
-          "title": "Cleanup Rules",
-          "subtitle": "Mint",
-          "description": "Mint's cleanup rules: what each matches and does, a preview of what it finds now, and rules made by hand, each change confirmed in Mint",
-          "mode": "view",
-          "keywords": [
-            "rules",
-            "custom rules",
-            "cleanup rules",
-            "filters",
-            "old installers",
-            "automation"
+            "what mint did",
+            "undo",
+            "restore",
+            "put back"
           ],
           "preferences": []
         }
@@ -204902,6 +205826,103 @@
       ]
     },
     {
+      "name": "nordpass",
+      "title": "NordPass",
+      "description": "Search your NordPass vault, paste credentials into text boxes, copy secrets, and generate passwords.",
+      "icon": "extension-icon.png",
+      "author": "hayk_safaryan",
+      "contributors": [],
+      "categories": [
+        "Security",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/hayk_safaryan/nordpass",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/nordpass",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-vault",
+          "title": "Search Vault",
+          "subtitle": "NordPass",
+          "description": "Search your NordPass vault, paste credentials into the active app, or copy secrets securely.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "generate-password",
+          "title": "Generate Password",
+          "subtitle": "NordPass",
+          "description": "Generate random passwords and passphrases using the NordPass CLI.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "lock-vault",
+          "title": "Lock Vault",
+          "subtitle": "NordPass",
+          "description": "Lock your NordPass CLI vault immediately.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sync-vault",
+          "title": "Sync Vault",
+          "subtitle": "NordPass",
+          "description": "Sync your NordPass CLI vault with NordPass servers.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "cliPath",
+          "type": "textfield",
+          "required": false,
+          "title": "NordPass CLI Path",
+          "description": "Optional full path to the np binary. Leave empty to auto-detect (~/.local/bin/np, /opt/homebrew/bin/np, /usr/local/bin/np, or PATH).",
+          "placeholder": "/Users/you/.local/bin/np"
+        },
+        {
+          "name": "defaultAccount",
+          "type": "textfield",
+          "required": false,
+          "title": "Account Email",
+          "description": "Optional NordPass account email (--account) if you use multiple accounts.",
+          "placeholder": "you@example.com"
+        },
+        {
+          "name": "primaryAction",
+          "type": "dropdown",
+          "required": false,
+          "default": "paste",
+          "title": "Primary Action",
+          "description": "Default action when pressing Enter on a vault item.",
+          "data": [
+            {
+              "title": "Paste into Active App",
+              "value": "paste"
+            },
+            {
+              "title": "Copy to Clipboard",
+              "value": "copy"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "nori",
       "title": "nori",
       "description": "Search your library and control nori across devices.",
@@ -217938,6 +218959,76 @@
       ]
     },
     {
+      "name": "opportunity-radar",
+      "title": "Opportunity Radar",
+      "description": "Discover product ideas from Reddit and X, track feature requests on GitHub, and follow new launches on Product Hunt.",
+      "icon": "agentrouter.png",
+      "author": "charly_agentrouter",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/charly_agentrouter/opportunity-radar",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/opportunity-radar",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "browse",
+          "title": "Browse Public Channels",
+          "subtitle": "Opportunity Radar",
+          "description": "Explore user complaints, requests for alternatives, trending repositories, product launches, and feature requests.",
+          "mode": "view",
+          "keywords": [
+            "opportunity",
+            "radar",
+            "github",
+            "reddit",
+            "product hunt",
+            "agentrouter"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "similar",
+          "title": "Compare Related Posts",
+          "subtitle": "Opportunity Radar",
+          "description": "Compare discussions and feature requests with shared terms in their titles.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-feed",
+          "title": "Create Custom Feed",
+          "subtitle": "Opportunity Radar",
+          "description": "Choose products, topics, and sources to follow in your widget.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "feeds",
+          "title": "Manage Feeds",
+          "subtitle": "Opportunity Radar",
+          "description": "Edit or pin a saved feed, review daily updates, or switch back to public channels.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "opsgenie",
       "title": "Opsgenie",
       "description": "View Opsgenie alerts and incidents, and acknowledge, snooze or close alerts.",
@@ -221739,6 +222830,948 @@
           "label": "Hide symbols starting with 'api'",
           "description": "Hide entries whose symbol path starts with 'api' (for example, 'api.types.is_numeric_dtype').",
           "default": true
+        }
+      ]
+    },
+    {
+      "name": "paneru",
+      "title": "Paneru",
+      "description": "Control windows, workspaces, and macOS Desktops with an installed Paneru CLI, edit TOML settings, and migrate keybindings.",
+      "icon": "icon.png",
+      "author": "volkmar_eich",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/volkmar_eich/paneru",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/paneru",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "migrate-keybindings",
+          "title": "Migrate Paneru Keybindings",
+          "subtitle": "Paneru",
+          "description": "Export an AI migration prompt and review readback before disabling existing bindings.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "configure",
+          "title": "Configure Paneru",
+          "subtitle": "Paneru",
+          "description": "Edit existing TOML settings while preserving unrelated values.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "keybindings",
+          "title": "View Paneru Keybindings",
+          "subtitle": "Paneru",
+          "description": "Map existing TOML key assignments to Raycast commands.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "controls",
+          "title": "Control Paneru",
+          "subtitle": "Paneru",
+          "description": "Search all documented Paneru controls.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "focus-left",
+          "title": "Window Focus West",
+          "subtitle": "Paneru",
+          "description": "Focus window to the left/right.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "focus-right",
+          "title": "Window Focus East",
+          "subtitle": "Paneru",
+          "description": "Focus window to the left/right.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "focus-up",
+          "title": "Window Focus North",
+          "subtitle": "Paneru",
+          "description": "Focus window above/below. If no window exists, switches focus to the display in that direction.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "focus-down",
+          "title": "Window Focus South",
+          "subtitle": "Paneru",
+          "description": "Focus window above/below. If no window exists, switches focus to the display in that direction.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-focus-first",
+          "title": "Window Focus First",
+          "subtitle": "Paneru",
+          "description": "Jump to the start/end of the strip.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-focus-last",
+          "title": "Window Focus Last",
+          "subtitle": "Paneru",
+          "description": "Jump to the start/end of the strip.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-focus-managed",
+          "title": "Window Focus Managed",
+          "subtitle": "Paneru",
+          "description": "Switch to a previously focused window on this workspace.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-focus-unmanaged",
+          "title": "Window Focus Unmanaged",
+          "subtitle": "Paneru",
+          "description": "Switch to a previously focused floating window on this workspace.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "swap-left",
+          "title": "Window Swap West",
+          "subtitle": "Paneru",
+          "description": "Swap current window with neighbor.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "swap-right",
+          "title": "Window Swap East",
+          "subtitle": "Paneru",
+          "description": "Swap current window with neighbor.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "swap-up",
+          "title": "Window Swap North",
+          "subtitle": "Paneru",
+          "description": "Swap current window above/below. If no window exists, moves the window to the display in that direction.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "swap-down",
+          "title": "Window Swap South",
+          "subtitle": "Paneru",
+          "description": "Swap current window above/below. If no window exists, moves the window to the display in that direction.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-swap-first",
+          "title": "Window Swap First",
+          "subtitle": "Paneru",
+          "description": "Move current window to start/end of strip.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-swap-last",
+          "title": "Window Swap Last",
+          "subtitle": "Paneru",
+          "description": "Move current window to start/end of strip.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "center",
+          "title": "Window Center",
+          "subtitle": "Paneru",
+          "description": "Center the current window in the viewport.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "grow",
+          "title": "Window Resize",
+          "subtitle": "Paneru",
+          "description": "Cycle through preset widths (Grow).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-grow",
+          "title": "Window Grow",
+          "subtitle": "Paneru",
+          "description": "Alias for window_resize.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "shrink",
+          "title": "Window Shrink",
+          "subtitle": "Paneru",
+          "description": "Cycle through preset widths (Shrink).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-vertical-resize",
+          "title": "Window Vertical Resize",
+          "subtitle": "Paneru",
+          "description": "Cycle a stacked window through preset heights (Grow). No-op outside a stack.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-vertical-grow",
+          "title": "Window Vertical Grow",
+          "subtitle": "Paneru",
+          "description": "Alias for window_vertical_resize.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-vertical-shrink",
+          "title": "Window Vertical Shrink",
+          "subtitle": "Paneru",
+          "description": "Cycle a stacked window through preset heights (Shrink).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "full-width",
+          "title": "Window Fullwidth",
+          "subtitle": "Paneru",
+          "description": "Toggle full-width mode.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-floating",
+          "title": "Window Manage",
+          "subtitle": "Paneru",
+          "description": "Toggle between tiled and floating state.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-stack",
+          "title": "Window Stack",
+          "subtitle": "Paneru",
+          "description": "Stack the current window into the column on the left.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-unstack",
+          "title": "Window Unstack",
+          "subtitle": "Paneru",
+          "description": "Pull a window out of a stack into its own column.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-consume",
+          "title": "Window Consume",
+          "subtitle": "Paneru",
+          "description": "Consume the column to the right into the current column (stack it below).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-expel",
+          "title": "Window Expel",
+          "subtitle": "Paneru",
+          "description": "Pull the focused window out of its stack into its own column on the right, keeping focus on the stack.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-tabbeddisplay",
+          "title": "Window Tabbed Display",
+          "subtitle": "Paneru",
+          "description": "Toggle the focused stack between a normal split display and a tabbed display (one window visible at a time, sharing the full column). Cycle tabs with window_focus_north/window_focus_south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-equalize",
+          "title": "Window Equalize",
+          "subtitle": "Paneru",
+          "description": "Make all windows in a stack equal height.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-balance",
+          "title": "Window Balance",
+          "subtitle": "Paneru",
+          "description": "Make all columns in the strip the same width as the focused window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-nextdisplay",
+          "title": "Window Next Display",
+          "subtitle": "Paneru",
+          "description": "Move focused window to the next monitor and follow it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-nextdisplaysend",
+          "title": "Window Next Display Send",
+          "subtitle": "Paneru",
+          "description": "Move focused window to the next monitor but stay on current.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-displaymove-id",
+          "title": "Window Display Move by ID",
+          "subtitle": "Paneru",
+          "description": "Move focused window to the monitor with this display ID and follow it. paneru query active reports display IDs.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-displaysend-id",
+          "title": "Window Display Send by ID",
+          "subtitle": "Paneru",
+          "description": "Move focused window to the monitor with this display ID but stay on current.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mouse-nextdisplay",
+          "title": "Mouse Next Display",
+          "subtitle": "Paneru",
+          "description": "Warp mouse cursor to the next monitor.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mouse-display-id",
+          "title": "Mouse Display by ID",
+          "subtitle": "Paneru",
+          "description": "Warp mouse cursor to the monitor with this display ID.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-snap",
+          "title": "Window Snap",
+          "subtitle": "Paneru",
+          "description": "Snap an overflowing window into the viewport.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-raise-floating",
+          "title": "Window Raise Floating",
+          "subtitle": "Paneru",
+          "description": "Make the floating windows layer visible on the current workspace.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-togglefloatlayer",
+          "title": "Window Toggle Float Layer",
+          "subtitle": "Paneru",
+          "description": "Selectively move the floating windows in front or behind of the workspace windows.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-copyrule",
+          "title": "Window Copy Rule",
+          "subtitle": "Paneru",
+          "description": "Copy a window rule template for the focused window to the clipboard.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "overview",
+          "title": "Overview",
+          "subtitle": "Paneru",
+          "description": "Toggle the overview of every virtual workspace, as an alternative to the overview_fingers swipe (e.g. when docked without a trackpad).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "showmenu",
+          "title": "Show Menu",
+          "subtitle": "Paneru",
+          "description": "Show the Paneru menu bar item and remember the choice across restarts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "hidemenu",
+          "title": "Hide Menu",
+          "subtitle": "Paneru",
+          "description": "Hide the entire Paneru menu bar item and remember the choice across restarts.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quit",
+          "title": "Quit",
+          "subtitle": "Paneru",
+          "description": "Exit Paneru.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "restart",
+          "title": "Restart",
+          "subtitle": "Paneru",
+          "description": "Restart the Paneru service (paneru restart).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-north",
+          "title": "Window Virtual Workspace North",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-south",
+          "title": "Window Virtual Workspace South",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-first",
+          "title": "Window Virtual Workspace First",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-last",
+          "title": "Window Virtual Workspace Last",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualfocus-north",
+          "title": "Window Virtual Focus North",
+          "subtitle": "Paneru",
+          "description": "Like window_virtual_north/_south, but if the focused window is in a stack and has a neighbor above/below, focuses that neighbor instead of switching — the same within-column traversal as window_focus_north/_south. Only switches the virtual workspace once there's nothing left to focus that way. No _east/_west/_first/_last form (there's no \"focus\" reading to pair with those).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualfocus-south",
+          "title": "Window Virtual Focus South",
+          "subtitle": "Paneru",
+          "description": "Like window_virtual_north/_south, but if the focused window is in a stack and has a neighbor above/below, focuses that neighbor instead of switching — the same within-column traversal as window_focus_north/_south. Only switches the virtual workspace once there's nothing left to focus that way. No _east/_west/_first/_last form (there's no \"focus\" reading to pair with those).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualnum-number",
+          "title": "Window Virtual Workspace Number",
+          "subtitle": "Paneru",
+          "description": "Switch directly to the numbered virtual workspace.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-north",
+          "title": "Window Virtual Move North",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-south",
+          "title": "Window Virtual Move South",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-first",
+          "title": "Window Virtual Move First",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-last",
+          "title": "Window Virtual Move Last",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-north",
+          "title": "Window Virtual Send North",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-south",
+          "title": "Window Virtual Send South",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-first",
+          "title": "Window Virtual Send First",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-last",
+          "title": "Window Virtual Send Last",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmovenum-number",
+          "title": "Window Virtual Move Number",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the numbered virtual workspace and follow it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsendnum-number",
+          "title": "Window Virtual Send Number",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the numbered virtual workspace but stay on the current one.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-focus-west",
+          "title": "Desktop Focus West",
+          "subtitle": "Paneru",
+          "description": "Instant native Space switch on the active display (includes Fullscreen Spaces).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-focus-east",
+          "title": "Desktop Focus East",
+          "subtitle": "Paneru",
+          "description": "Instant native Space switch on the active display (includes Fullscreen Spaces).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-focus-first",
+          "title": "Desktop Focus First",
+          "subtitle": "Paneru",
+          "description": "Instant native Space switch on the active display (includes Fullscreen Spaces).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-focus-last",
+          "title": "Desktop Focus Last",
+          "subtitle": "Paneru",
+          "description": "Instant native Space switch on the active display (includes Fullscreen Spaces).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-focus-number",
+          "title": "Desktop Focus by Number",
+          "subtitle": "Paneru",
+          "description": "Instant switch to 1-based Desktop <number> on the active display.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-move-west",
+          "title": "Desktop Move West",
+          "subtitle": "Paneru",
+          "description": "Move focused window (and its tab group) to target Desktop and follow it. Rescues unassociated guest windows out of single-owner Fullscreen Spaces.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-move-east",
+          "title": "Desktop Move East",
+          "subtitle": "Paneru",
+          "description": "Move focused window (and its tab group) to target Desktop and follow it. Rescues unassociated guest windows out of single-owner Fullscreen Spaces.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-move-number",
+          "title": "Desktop Move by Number",
+          "subtitle": "Paneru",
+          "description": "Move focused window (and its tab group) to target Desktop and follow it. Rescues unassociated guest windows out of single-owner Fullscreen Spaces.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-send-west",
+          "title": "Desktop Send West",
+          "subtitle": "Paneru",
+          "description": "Send focused window (and its tab group) to target Desktop while staying on the current Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-send-east",
+          "title": "Desktop Send East",
+          "subtitle": "Paneru",
+          "description": "Send focused window (and its tab group) to target Desktop while staying on the current Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-send-number",
+          "title": "Desktop Send by Number",
+          "subtitle": "Paneru",
+          "description": "Send focused window (and its tab group) to target Desktop while staying on the current Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-create",
+          "title": "Desktop Create",
+          "subtitle": "Paneru",
+          "description": "Append a new native Desktop on the active display (optionally switching to it).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-create-focus",
+          "title": "Desktop Create Focus",
+          "subtitle": "Paneru",
+          "description": "Append a new native Desktop on the active display (optionally switching to it).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-destroy",
+          "title": "Desktop Destroy",
+          "subtitle": "Paneru",
+          "description": "Close the active Desktop (switching to an adjacent Desktop first and migrating windows unless _empty is used).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-destroy-empty",
+          "title": "Desktop Destroy Empty",
+          "subtitle": "Paneru",
+          "description": "Close the active Desktop (switching to an adjacent Desktop first and migrating windows unless _empty is used).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-reorder-west",
+          "title": "Desktop Reorder West",
+          "subtitle": "Paneru",
+          "description": "Move the active Desktop to the target display-local Desktop index (when no Fullscreen Spaces are on the display).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-reorder-east",
+          "title": "Desktop Reorder East",
+          "subtitle": "Paneru",
+          "description": "Move the active Desktop to the target display-local Desktop index (when no Fullscreen Spaces are on the display).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-reorder-number",
+          "title": "Desktop Reorder by Number",
+          "subtitle": "Paneru",
+          "description": "Move the active Desktop to the target display-local Desktop index (when no Fullscreen Spaces are on the display).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-swap-west",
+          "title": "Desktop Swap West",
+          "subtitle": "Paneru",
+          "description": "Swap the active Desktop with another Desktop on the same display.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-swap-east",
+          "title": "Desktop Swap East",
+          "subtitle": "Paneru",
+          "description": "Swap the active Desktop with another Desktop on the same display.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-swap-number",
+          "title": "Desktop Swap by Number",
+          "subtitle": "Paneru",
+          "description": "Swap the active Desktop with another Desktop on the same display.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-pin-all",
+          "title": "Desktop Pin All",
+          "subtitle": "Paneru",
+          "description": "Show the focused window across all Desktops (auto-joining future Desktops) or an additional Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-pin-number",
+          "title": "Desktop Pin by Number",
+          "subtitle": "Paneru",
+          "description": "Show the focused window across all Desktops (auto-joining future Desktops) or an additional Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-unpin",
+          "title": "Desktop Unpin",
+          "subtitle": "Paneru",
+          "description": "Collapse a pinned multi-Desktop window back onto the active Desktop.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-assign-all",
+          "title": "Desktop Assign All",
+          "subtitle": "Paneru",
+          "description": "Ephemeral process-wide Space assignment (*Dock -> Options -> Assign To*) for the focused window's application.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-assign-this",
+          "title": "Desktop Assign This",
+          "subtitle": "Paneru",
+          "description": "Ephemeral process-wide Space assignment (*Dock -> Options -> Assign To*) for the focused window's application.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-assign-none",
+          "title": "Desktop Assign None",
+          "subtitle": "Paneru",
+          "description": "Ephemeral process-wide Space assignment (*Dock -> Options -> Assign To*) for the focused window's application.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "desktop-assign-number",
+          "title": "Desktop Assign by Number",
+          "subtitle": "Paneru",
+          "description": "Ephemeral process-wide Space assignment (*Dock -> Options -> Assign To*) for the focused window's application.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-east",
+          "title": "Window Virtual Workspace East",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtual-west",
+          "title": "Window Virtual Workspace West",
+          "subtitle": "Paneru",
+          "description": "Switch to the previous/next or first/last virtual workspace (row of windows), unconditionally. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-east",
+          "title": "Window Virtual Move East",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualmove-west",
+          "title": "Window Virtual Move West",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace and follow it. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-east",
+          "title": "Window Virtual Send East",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "window-virtualsend-west",
+          "title": "Window Virtual Send West",
+          "subtitle": "Paneru",
+          "description": "Move currently focused window to the previous/next or first/last virtual workspace but stay on the current one. _east or _west are aliases for _north and _south.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "binaryPath",
+          "title": "Paneru Binary Path",
+          "description": "Optional absolute path. Automatically searches Homebrew and Cargo installations.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/opt/homebrew/bin/paneru"
+        },
+        {
+          "name": "configPath",
+          "title": "Paneru Configuration Path",
+          "description": "Optional absolute path to the active TOML file. Existing Lua configuration blocks TOML editing.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "/Users/you/.paneru.toml"
         }
       ]
     },
@@ -243877,7 +245910,7 @@
     {
       "name": "prune",
       "title": "Prune",
-      "description": "Find large project files, review developer caches, and see local servers on your Mac.",
+      "description": "Find large files and developer caches, then review what to move to the Trash, right in Raycast.",
       "icon": "prune.png",
       "author": "gh0sty",
       "contributors": [],
@@ -246083,6 +248116,56 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "pyth-prices",
+      "title": "Pyth Prices",
+      "description": "Watch live Pyth prices, search feeds and manage watchlists with a Pyth Premium plan or higher.",
+      "icon": "pyth.png",
+      "author": "billyjacoby",
+      "contributors": [],
+      "categories": [
+        "Finance"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/billyjacoby/pyth-prices",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/pyth-prices",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "live-prices",
+          "title": "View Live Prices",
+          "description": "Watch Pyth prices, search accessible feeds and inspect recent price movement.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "watchlists",
+          "title": "Manage Pyth Watchlists",
+          "description": "Create, edit and choose which watchlist appears in the Pyth widget.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "description": "Paste your API key from Pyth Terminal. Needs a Premium, Elite, Starter or Pro plan.",
+          "name": "apiKey",
+          "placeholder": "Paste your Pyth Pro API key",
+          "required": true,
+          "title": "Pyth Pro API Key",
+          "type": "password"
+        }
+      ]
     },
     {
       "name": "python",
@@ -248342,7 +250425,8 @@
       "contributors": [
         "bascomb",
         "Whitespace",
-        "ridemountainpig"
+        "ridemountainpig",
+        "madeyexz"
       ],
       "categories": [],
       "license": "MIT",
@@ -267393,7 +269477,8 @@
       "author": "jasonshanks",
       "contributors": [
         "marckohlbrugge",
-        "chrismessina"
+        "chrismessina",
+        "mattiacolombomc"
       ],
       "categories": [
         "Developer Tools"
@@ -267465,7 +269550,7 @@
         {
           "name": "new-session",
           "title": "New Session",
-          "description": "Create a Rex session on this Mac or another host, and open it.",
+          "description": "Create a Rex session on this Mac or another host, in a folder you choose or a new one, and open it.",
           "mode": "view",
           "keywords": [],
           "icon": "new-session.png",
@@ -267474,7 +269559,7 @@
         {
           "name": "new-tab",
           "title": "New Tab",
-          "description": "Open a tab in one of your Rex sessions, with your New Tab Command typed into it.",
+          "description": "Open a tab in one of your Rex sessions, with the first of your New Tab Commands typed into it.",
           "mode": "view",
           "keywords": [],
           "icon": "new-tab.png",
@@ -267506,6 +269591,14 @@
           "keywords": [],
           "icon": "doctor.png",
           "preferences": []
+        },
+        {
+          "name": "search-output",
+          "title": "Search Rex Session Output",
+          "description": "Search what was typed and printed in every Rex terminal on this Mac, and go to the pane of a match.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -267518,8 +269611,8 @@
         },
         {
           "name": "command",
-          "title": "New Tab Command",
-          "description": "Typed into each new tab, such as claude or nvim. Leave empty for a plain shell.",
+          "title": "New Tab Commands",
+          "description": "Typed into each new tab, such as claude or nvim. Leave empty for a plain shell. To choose between several commands in the New Session form, separate them with two semicolons (;;): new tabs get the first.",
           "type": "textfield",
           "required": false,
           "placeholder": "claude"
@@ -267532,6 +269625,48 @@
           "type": "checkbox",
           "required": false,
           "default": true
+        },
+        {
+          "name": "defaultDirectory",
+          "title": "New Session Folder",
+          "description": "The folder new sessions on this Mac start in, and where their new folders are created. Leave empty for your home folder.",
+          "type": "directory",
+          "required": false
+        },
+        {
+          "name": "createFolderByDefault",
+          "label": "Create a new folder for each new session",
+          "description": "Check Create New Folder in the New Session form when it opens.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "uniqueNames",
+          "title": "New Session Name",
+          "label": "Don't create a session with a name another one has",
+          "description": "Rex lets sessions share a name. Check this to have the New Session form refuse a name that a session on the same host already has.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "shortcuts",
+          "title": "Keyboard Shortcuts",
+          "description": "Tmux Sessioner is for people coming from that extension: ⌘⌥R renames a session and ⌘⌥X closes it.",
+          "type": "dropdown",
+          "required": false,
+          "default": "rex",
+          "data": [
+            {
+              "title": "Rex Mission Control",
+              "value": "rex"
+            },
+            {
+              "title": "Tmux Sessioner",
+              "value": "tmux-sessioner"
+            }
+          ]
         }
       ]
     },
@@ -286082,7 +288217,7 @@
     {
       "name": "sips",
       "title": "Image Modification",
-      "description": "Resize, rotate, flip, convert and compress images on your Mac, remove backgrounds, strip EXIF data and apply filters, including WebP and AVIF.",
+      "description": "Resize, rotate, flip, convert and compress images on your Mac, remove backgrounds, strip EXIF data and apply filters, including WebP, AVIF, and JXL.",
       "icon": "command-icon.png",
       "author": "HelloImSteven",
       "contributors": [
@@ -286272,6 +288407,14 @@
               "label": "JP2",
               "name": "showJP2",
               "description": "Whether to show JP2 as a conversion option",
+              "type": "checkbox",
+              "default": true,
+              "required": false
+            },
+            {
+              "label": "JXL",
+              "name": "showJXL",
+              "description": "Whether to show JXL as a conversion option",
               "type": "checkbox",
               "default": true,
               "required": false
@@ -286643,7 +288786,7 @@
         {
           "title": "Image Operation Settings",
           "name": "useLosslessConversion",
-          "description": "Whether to use lossless conversion when performing operations on WebP and AVIF images.",
+          "description": "Whether to use lossless conversion when performing operations on WebP, AVIF, and JXL images.",
           "label": "Lossless Conversions",
           "type": "checkbox",
           "default": false,
@@ -287917,7 +290060,7 @@
           "name": "import-raycast-snippets",
           "title": "Import Raycast Snippets",
           "subtitle": "Slashtype",
-          "description": "Bring the file Raycast's Export Snippets saves into your Slashtype library.",
+          "description": "Check a Raycast JSON export in your browser without an account, or import it into your Slashtype library.",
           "mode": "view",
           "keywords": [
             "raycast snippets",
@@ -289217,6 +291360,66 @@
       ]
     },
     {
+      "name": "smb-finder",
+      "title": "SMB Finder",
+      "description": "Search the videos and documents on your SMB shares and open them directly. Needs a self-hosted smb-finder server.",
+      "icon": "icon.png",
+      "author": "haot",
+      "contributors": [],
+      "categories": [
+        "Media"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/haot/smb-finder",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/smb-finder",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-videos",
+          "title": "Search Files",
+          "subtitle": "SMB Finder",
+          "description": "Typo-tolerant search for videos and e-books/documents across your indexed SMB shares.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-exclusions",
+          "title": "Manage Exclusions",
+          "subtitle": "SMB Finder",
+          "description": "Review suggested folders to leave out of the index, and undo exclusions.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiUrl",
+          "title": "API URL",
+          "description": "Base URL of your smb-finder server.",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "http://nas.local:8787"
+        },
+        {
+          "name": "apiToken",
+          "title": "API Token",
+          "description": "SMB_FINDER_API_TOKEN from the server's deploy/.env.",
+          "type": "password",
+          "required": true,
+          "placeholder": "Bearer token"
+        }
+      ]
+    },
+    {
       "name": "smhi",
       "title": "SMHI Weather",
       "description": "Get SMHI weather forecasts and warnings for Sweden and the Nordics by place name, with hourly and multi-day forecasts. No API key required.",
@@ -289649,6 +291852,41 @@
           "title": "LLM Model"
         }
       ]
+    },
+    {
+      "name": "snaplog",
+      "title": "Snaplog Search",
+      "description": "Find screenshots by the words in them, the app you used, or the website you were on (requires Snaplog to be installed and running).",
+      "icon": "snaplog.png",
+      "author": "kchristidis",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Applications"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/kchristidis/snaplog",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/snaplog",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-screenshots",
+          "title": "Search Screenshots",
+          "subtitle": "Snaplog",
+          "description": "Search by text, website, or app, then preview or copy the screenshot.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "snapocr-via-paddle",
@@ -300420,6 +302658,567 @@
       "preferences": []
     },
     {
+      "name": "statglass-system-monitor",
+      "title": "Statglass - System & SSH Monitor",
+      "description": "Monitor CPU, GPU, memory, disk, network, power and sensors on this Mac and your SSH machines.",
+      "icon": "icon.png",
+      "author": "saiharsha_balasubramaniam",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/saiharsha_balasubramaniam/statglass-system-monitor",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/statglass-system-monitor",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "dashboard",
+          "title": "Dashboard",
+          "subtitle": "Statglass",
+          "description": "Live system stats with charts for this Mac and your remote machines.",
+          "mode": "view",
+          "keywords": [
+            "cpu",
+            "gpu",
+            "memory",
+            "ram",
+            "disk",
+            "network",
+            "temperature",
+            "battery",
+            "stats",
+            "bluetooth",
+            "ping",
+            "ip"
+          ],
+          "preferences": [
+            {
+              "name": "listRows",
+              "type": "dropdown",
+              "required": false,
+              "title": "Detail List Rows",
+              "description": "How many apps or processes each row lists below its card.",
+              "default": "5",
+              "data": [
+                {
+                  "title": "3",
+                  "value": "3"
+                },
+                {
+                  "title": "5",
+                  "value": "5"
+                },
+                {
+                  "title": "8",
+                  "value": "8"
+                },
+                {
+                  "title": "12",
+                  "value": "12"
+                },
+                {
+                  "title": "20",
+                  "value": "20"
+                }
+              ]
+            },
+            {
+              "name": "pingHost",
+              "type": "textfield",
+              "required": false,
+              "title": "Address to Ping",
+              "description": "A domain name or IPv4 address on the internet, pinged once a second while the Ping row is open. 1.1.1.1 belongs to Cloudflare.",
+              "default": "1.1.1.1",
+              "placeholder": "1.1.1.1"
+            },
+            {
+              "name": "publicIp",
+              "type": "dropdown",
+              "required": false,
+              "title": "Public IP Address",
+              "description": "Shown in the Network row. The service you pick sees this Mac's address, as any website does, and nothing else. It is asked at most every 15 minutes, and only while that row is open.",
+              "default": "off",
+              "data": [
+                {
+                  "title": "Do Not Show",
+                  "value": "off"
+                },
+                {
+                  "title": "Ask Cloudflare (cloudflare.com)",
+                  "value": "cloudflare"
+                },
+                {
+                  "title": "Ask ipify (ipify.org)",
+                  "value": "ipify"
+                }
+              ]
+            },
+            {
+              "name": "pane-gpu",
+              "type": "checkbox",
+              "required": false,
+              "label": "GPU",
+              "description": "Usage by app, on machines with a readable GPU.",
+              "default": true,
+              "title": "Optional Rows"
+            },
+            {
+              "name": "pane-ping",
+              "type": "checkbox",
+              "required": false,
+              "label": "Ping",
+              "description": "Round trips to the router, the internet and your machines. This Mac only.",
+              "default": true
+            },
+            {
+              "name": "pane-websites",
+              "type": "checkbox",
+              "required": false,
+              "label": "Websites",
+              "description": "Websites you add: whether they answer, and when their certificates expire. This Mac only.",
+              "default": true
+            },
+            {
+              "name": "pane-power",
+              "type": "checkbox",
+              "required": false,
+              "label": "Power",
+              "description": "Battery, charger, watts and energy use.",
+              "default": true
+            },
+            {
+              "name": "pane-bluetooth",
+              "type": "checkbox",
+              "required": false,
+              "label": "Bluetooth",
+              "description": "Battery levels of connected devices. This Mac only.",
+              "default": true
+            },
+            {
+              "name": "pane-sensors",
+              "type": "checkbox",
+              "required": false,
+              "label": "Sensors",
+              "description": "Temperatures and fan speeds.",
+              "default": true
+            },
+            {
+              "name": "pane-ports",
+              "type": "checkbox",
+              "required": false,
+              "label": "Ports",
+              "description": "Listening ports and the apps behind them.",
+              "default": true
+            },
+            {
+              "name": "pane-services",
+              "type": "checkbox",
+              "required": false,
+              "label": "Services",
+              "description": "Services that failed to start.",
+              "default": true
+            },
+            {
+              "name": "pane-containers",
+              "type": "checkbox",
+              "required": false,
+              "label": "Containers",
+              "description": "Docker or Podman containers, with their logs, start, stop and restart.",
+              "default": true
+            },
+            {
+              "name": "pane-history",
+              "type": "checkbox",
+              "required": false,
+              "label": "History",
+              "description": "The last week, recorded by Check for Problems.",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "machines",
+          "title": "Machines",
+          "subtitle": "Statglass",
+          "description": "See every machine's state at once, and add machines found in your SSH settings and Tailscale.",
+          "mode": "view",
+          "keywords": [
+            "ssh",
+            "remote",
+            "server",
+            "tailscale",
+            "host",
+            "linux"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "processes",
+          "title": "Processes",
+          "subtitle": "Statglass",
+          "description": "Search and sort running processes by CPU, memory, GPU or disk use, and end them.",
+          "mode": "view",
+          "keywords": [
+            "kill",
+            "quit",
+            "activity",
+            "task",
+            "cpu",
+            "memory"
+          ],
+          "preferences": [
+            {
+              "name": "firstSort",
+              "type": "dropdown",
+              "required": false,
+              "title": "Start Sorted By",
+              "description": "Opening Processes from a Dashboard row sorts by that row instead.",
+              "default": "cpu",
+              "data": [
+                {
+                  "title": "CPU",
+                  "value": "cpu"
+                },
+                {
+                  "title": "Memory",
+                  "value": "memory"
+                },
+                {
+                  "title": "GPU",
+                  "value": "gpu"
+                },
+                {
+                  "title": "Disk",
+                  "value": "disk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "world-clock",
+          "title": "World Clock",
+          "subtitle": "Statglass",
+          "description": "See what time it is in the cities you pick.",
+          "mode": "view",
+          "keywords": [
+            "time",
+            "zone",
+            "timezone",
+            "city"
+          ],
+          "preferences": [
+            {
+              "name": "clockFormat",
+              "type": "dropdown",
+              "required": false,
+              "title": "Time Format",
+              "description": "How times are written.",
+              "default": "12",
+              "data": [
+                {
+                  "title": "5:30 PM",
+                  "value": "12"
+                },
+                {
+                  "title": "17:30",
+                  "value": "24"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "check-problems",
+          "title": "Check for Problems",
+          "subtitle": "Statglass",
+          "description": "Checks every minute in the background, records the history, and notifies you when something stays wrong. Run it once to turn it on; turn it off from History in the Dashboard.",
+          "mode": "no-view",
+          "keywords": [
+            "alerts",
+            "history",
+            "notifications"
+          ],
+          "preferences": [
+            {
+              "name": "alert-cpu",
+              "type": "checkbox",
+              "required": false,
+              "label": "CPU stays busy",
+              "description": "After two or three busy checks in a row.",
+              "default": true,
+              "title": "Tell Me When"
+            },
+            {
+              "name": "alert-memory",
+              "type": "checkbox",
+              "required": false,
+              "label": "Memory is short",
+              "description": "When the Mac reports memory pressure, or use passes your limit.",
+              "default": true
+            },
+            {
+              "name": "alert-disk",
+              "type": "checkbox",
+              "required": false,
+              "label": "A disk is almost full or failing",
+              "description": "Low free space, or a drive reporting errors.",
+              "default": true
+            },
+            {
+              "name": "alert-temperature",
+              "type": "checkbox",
+              "required": false,
+              "label": "It runs hot",
+              "description": "After two or three hot checks in a row.",
+              "default": true
+            },
+            {
+              "name": "alert-battery",
+              "type": "checkbox",
+              "required": false,
+              "label": "The battery is low",
+              "description": "At 20% or less while unplugged.",
+              "default": true
+            },
+            {
+              "name": "alert-bluetooth",
+              "type": "checkbox",
+              "required": false,
+              "label": "A Bluetooth device runs low",
+              "description": "At 20% or less, and again at 10%. Devices connected to this Mac.",
+              "default": true
+            },
+            {
+              "name": "alert-machine",
+              "type": "checkbox",
+              "required": false,
+              "label": "A machine cannot be read",
+              "description": "After three missed checks in a row, and again when it answers.",
+              "default": true
+            },
+            {
+              "name": "alert-website",
+              "type": "checkbox",
+              "required": false,
+              "label": "A website is down or its certificate expires",
+              "description": "For the websites added in the Dashboard: after three failed checks in a row, and 14, 7, 3 and 1 days before a certificate expires.",
+              "default": true
+            },
+            {
+              "name": "remote",
+              "title": "Remote Machines",
+              "type": "checkbox",
+              "required": false,
+              "label": "Check them too",
+              "description": "Connects to each added machine once a minute over SSH, for alerts, History and the widgets.",
+              "default": true
+            },
+            {
+              "name": "sound",
+              "title": "Sound",
+              "type": "checkbox",
+              "required": false,
+              "label": "Play a sound with each alert",
+              "description": "Plays the Glass sound with each notification.",
+              "default": false
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "motion",
+          "type": "dropdown",
+          "required": false,
+          "title": "Chart Motion",
+          "description": "Smooth redraws charts twice as often as Balanced and uses more CPU. On battery, Smooth switches to Balanced.",
+          "default": "balanced",
+          "data": [
+            {
+              "title": "Smooth",
+              "value": "smooth"
+            },
+            {
+              "title": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "title": "Off",
+              "value": "off"
+            }
+          ]
+        },
+        {
+          "name": "temperatureUnit",
+          "type": "dropdown",
+          "required": false,
+          "title": "Temperature Unit",
+          "description": "Used in the Dashboard, History, widgets and alerts.",
+          "default": "c",
+          "data": [
+            {
+              "title": "Celsius",
+              "value": "c"
+            },
+            {
+              "title": "Fahrenheit",
+              "value": "f"
+            }
+          ]
+        },
+        {
+          "name": "cpuHigh",
+          "type": "dropdown",
+          "required": false,
+          "title": "CPU High At",
+          "description": "Over 30 seconds or more. Short bursts never count.",
+          "default": "85",
+          "data": [
+            {
+              "title": "60%",
+              "value": "60"
+            },
+            {
+              "title": "70%",
+              "value": "70"
+            },
+            {
+              "title": "80%",
+              "value": "80"
+            },
+            {
+              "title": "85%",
+              "value": "85"
+            },
+            {
+              "title": "90%",
+              "value": "90"
+            },
+            {
+              "title": "95%",
+              "value": "95"
+            }
+          ]
+        },
+        {
+          "name": "memoryHigh",
+          "type": "dropdown",
+          "required": false,
+          "title": "Memory High At",
+          "description": "Macs report memory pressure themselves, which is more reliable than a percentage. Linux machines use 90%.",
+          "default": "auto",
+          "data": [
+            {
+              "title": "When the Mac Says So",
+              "value": "auto"
+            },
+            {
+              "title": "70%",
+              "value": "70"
+            },
+            {
+              "title": "75%",
+              "value": "75"
+            },
+            {
+              "title": "80%",
+              "value": "80"
+            },
+            {
+              "title": "85%",
+              "value": "85"
+            },
+            {
+              "title": "90%",
+              "value": "90"
+            },
+            {
+              "title": "95%",
+              "value": "95"
+            }
+          ]
+        },
+        {
+          "name": "diskHigh",
+          "type": "dropdown",
+          "required": false,
+          "title": "Disk High At",
+          "description": "Disks with more than 100 GB free count as less urgent.",
+          "default": "90",
+          "data": [
+            {
+              "title": "70%",
+              "value": "70"
+            },
+            {
+              "title": "75%",
+              "value": "75"
+            },
+            {
+              "title": "80%",
+              "value": "80"
+            },
+            {
+              "title": "85%",
+              "value": "85"
+            },
+            {
+              "title": "90%",
+              "value": "90"
+            },
+            {
+              "title": "95%",
+              "value": "95"
+            }
+          ]
+        },
+        {
+          "name": "temperatureHigh",
+          "type": "dropdown",
+          "required": false,
+          "title": "Temperature High At",
+          "description": "The hottest CPU sensor, over 30 seconds or more.",
+          "default": "95",
+          "data": [
+            {
+              "title": "75 °C (167 °F)",
+              "value": "75"
+            },
+            {
+              "title": "80 °C (176 °F)",
+              "value": "80"
+            },
+            {
+              "title": "85 °C (185 °F)",
+              "value": "85"
+            },
+            {
+              "title": "90 °C (194 °F)",
+              "value": "90"
+            },
+            {
+              "title": "95 °C (203 °F)",
+              "value": "95"
+            },
+            {
+              "title": "100 °C (212 °F)",
+              "value": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "static-marks",
       "title": "Static Marks - Bookmark Search",
       "description": "Search and open websites from your Static Marks bookmarks YAML file.",
@@ -306285,7 +309084,9 @@
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/maximkrouk/swift-package-index",
       "source": {
         "type": "github-monorepo",
@@ -313006,7 +315807,8 @@
         "anirudh_gupta",
         "xmok",
         "vatsalsanjay",
-        "Hadi04"
+        "Hadi04",
+        "radouane-tamouss"
       ],
       "categories": [],
       "license": "MIT",
@@ -313274,7 +316076,17 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "openInNewWindow",
+          "title": "Open in New Window",
+          "label": "Open directories in a new terminal window",
+          "description": "When enabled, opens directories in a new window instead of a tab in an existing window (supported for Terminal, iTerm, Warp, Ghostty, kitty, and WezTerm).",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        }
+      ]
     },
     {
       "name": "terraform-doc",
@@ -331796,6 +334608,407 @@
       "preferences": []
     },
     {
+      "name": "tscli",
+      "title": "Tailscale (tscli)",
+      "description": "Manage Tailscale devices, DNS, access keys and policies with the tscli CLI, with optional local connection status from Surge.",
+      "icon": "command-icon.png",
+      "author": "skyjia",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/skyjia/tscli",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/tscli",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "devices",
+          "title": "All Devices",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View every device in your tailnet (via tscli / Tailscale API)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "my-devices",
+          "title": "My Devices",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View devices owned by the same tailnet user as this machine",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "services",
+          "title": "Services",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View the services available in your tailnet",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "switch-tailnet",
+          "title": "Switch Tailnet",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Switch the tailnet this extension operates on (tscli profiles)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "exit-nodes",
+          "title": "Exit Nodes",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View exit nodes (read-only). tscli currently omits the exit-node flag so the list may be empty; enabling happens in your client/Surge",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "admin-console",
+          "title": "Admin Console",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Open the Tailscale Admin Console",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "status",
+          "title": "Status",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Show this device's API-side status as the command's subtitle (LastSeen-based, not local daemon state)",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "statusShowHostname",
+              "type": "checkbox",
+              "required": false,
+              "title": "Status Display",
+              "label": "Show Hostname",
+              "description": "Show the device hostname in the menu bar subtitle",
+              "default": true
+            },
+            {
+              "name": "statusShowIP",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show IP Address",
+              "description": "Show the Tailscale IP address in the menu bar subtitle",
+              "default": true
+            },
+            {
+              "name": "statusShowTailnetName",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Tailnet Name",
+              "description": "Show your tailnet name in the menu bar subtitle",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "doctor",
+          "title": "Run Doctor",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Check tscli installation, credentials, tailnet reachability and self-device resolution",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "device-detail",
+          "title": "Device Detail",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Rich per-device view: full record, subnet routes, posture attributes",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "subnet-routes",
+          "title": "Subnet Routes",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View advertised and enabled subnet routes across devices",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dns",
+          "title": "DNS Settings",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View and edit tailnet DNS: MagicDNS, nameservers, search paths, split DNS",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "keys",
+          "title": "Access Keys",
+          "subtitle": "Tailscale (tscli)",
+          "description": "List, create, and revoke tailnet auth keys (ephemeral by default)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "policy-view",
+          "title": "Policy / ACL",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View and edit the tailnet policy (ACL) HuJSON file, with pre-edit archival and rollback",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "tailnet-info",
+          "title": "Tailnet Info",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Show org tailnets and current tailnet settings, and edit tailnet settings",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "contacts-view",
+          "title": "Tailnet Contacts",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Show and edit account/security/support contacts of the active tailnet",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "users",
+          "title": "Tailnet Users",
+          "subtitle": "Tailscale (tscli)",
+          "description": "List tailnet users, view user detail and remove users",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "webhooks",
+          "title": "Webhooks",
+          "subtitle": "Tailscale (tscli)",
+          "description": "List, create, edit and delete tailnet webhooks",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "oauth-apps",
+          "title": "OAuth Apps",
+          "subtitle": "Tailscale (tscli)",
+          "description": "List, create, edit and delete tailnet OAuth apps",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "write-protection",
+          "title": "Toggle Write Protection",
+          "subtitle": "Tailscale (tscli)",
+          "description": "View and flip the extension-wide read-only guard for write-type API calls (default: protected)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "device-cleanup",
+          "title": "Cleanup Disconnected Devices",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Bulk-remove stale devices via tscli dry-run preview, typed DELETE confirmation and --confirm (write-protected)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "report-issue",
+          "title": "Report Issue / Feedback",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Collect a privacy-safe diagnostic context to copy into a GitHub issue or PR, and open the bug/feature templates (nothing is sent automatically)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menubar",
+          "title": "Menu Bar Tailscale (tscli)",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Show tailnet status in the menu bar with your devices, exit nodes and tailnet switcher",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "menubarShowHostname",
+              "type": "checkbox",
+              "required": false,
+              "title": "Menu Bar Display",
+              "label": "Show Hostname",
+              "description": "Show your device hostname next to the menu bar icon",
+              "default": false
+            },
+            {
+              "name": "menubarShowIP",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show IP Address",
+              "description": "Show your Tailscale IP next to the menu bar icon",
+              "default": false
+            },
+            {
+              "name": "menubarShowTailnetName",
+              "type": "checkbox",
+              "required": false,
+              "label": "Show Tailnet Name",
+              "description": "Show your tailnet name next to the menu bar icon",
+              "default": true
+            },
+            {
+              "name": "menubarIconStyle",
+              "type": "dropdown",
+              "required": false,
+              "title": "Menu Bar Icon",
+              "description": "Choose the icon to show in the menu bar",
+              "default": "tscli_logo",
+              "data": [
+                {
+                  "title": "tscli Logo (template)",
+                  "value": "tscli_logo"
+                },
+                {
+                  "title": "Status Dot",
+                  "value": "status_dot"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "name": "tscliPath",
+          "type": "textfield",
+          "required": false,
+          "title": "tscli Path",
+          "description": "Path to the tscli binary. A leading ~ is expanded to your home dir. Leave empty to find it automatically.",
+          "placeholder": "~/.local/bin/tscli"
+        },
+        {
+          "name": "tailnetOverride",
+          "type": "textfield",
+          "required": false,
+          "title": "Tailnet Override",
+          "description": "Always scope API calls to this tailnet (maps to tscli -n). Leave empty to use the tailnet selected in 'Switch Tailnet', falling back to your tscli config.",
+          "placeholder": "example.ts.net"
+        },
+        {
+          "name": "selfDeviceName",
+          "type": "textfield",
+          "required": false,
+          "title": "Self Device Name",
+          "description": "This machine's Tailscale device name (label or FQDN) for Status/Menu Bar. Auto-detected via tailnet IP or name match if empty; set this explicitly when auto-detection is ambiguous (e.g. Surge-managed tunnels hide local IPs).",
+          "placeholder": "my-laptop"
+        },
+        {
+          "name": "refreshInterval",
+          "type": "dropdown",
+          "required": false,
+          "title": "Background Refresh Interval",
+          "description": "Target API refresh cadence for Status, Menu Bar and Widgets (drives the adapter cache TTL). Platform floors: Status/Menu Bar re-run every 1m, Widgets every 5m — longer values reduce API calls; shorter values only speed up the Menu Bar (its process stays alive).",
+          "default": "1m",
+          "data": [
+            {
+              "title": "10 seconds",
+              "value": "10s"
+            },
+            {
+              "title": "30 seconds",
+              "value": "30s"
+            },
+            {
+              "title": "1 minute (default)",
+              "value": "1m"
+            },
+            {
+              "title": "5 minutes",
+              "value": "5m"
+            },
+            {
+              "title": "10 minutes",
+              "value": "10m"
+            },
+            {
+              "title": "30 minutes",
+              "value": "30m"
+            },
+            {
+              "title": "1 hour",
+              "value": "1h"
+            }
+          ]
+        },
+        {
+          "name": "writeProtection",
+          "type": "checkbox",
+          "required": false,
+          "title": "Write Protection",
+          "label": "Block write operations by default (read-only mode)",
+          "description": "When on, all write-type Tailscale API calls (create/revoke keys, DNS edits, future device & policy writes) are blocked in the adapter. Use the Toggle Write Protection command to override at runtime; the override persists until reset.",
+          "default": true
+        },
+        {
+          "name": "debugLogging",
+          "type": "checkbox",
+          "required": false,
+          "title": "Debug Logging",
+          "label": "Enable adapter debug logging",
+          "description": "Log tscli command arguments and adapter cache/diagnostic events to the extension console. Never logs credentials or HTTP bodies.",
+          "default": false
+        },
+        {
+          "name": "adminConsoleURL",
+          "type": "textfield",
+          "required": false,
+          "title": "Admin Console URL",
+          "description": "URL to the Tailscale Admin Console.",
+          "default": "https://login.tailscale.com/admin/machines",
+          "placeholder": "https://login.tailscale.com/admin/machines"
+        },
+        {
+          "name": "surgeDataplaneEnabled",
+          "type": "checkbox",
+          "required": false,
+          "title": "Surge Data-Plane (Optional)",
+          "label": "Enable Surge local data-plane status (P2P/relay visibility)",
+          "description": "Read-only enhancement: shows whether each peer connects point-to-point or via DERP relay from THIS machine's perspective, via Surge's embedded Tailscale runtime. Requires Surge for macOS with CLI/external control enabled. When unchecked, nothing is probed and no data-plane UI appears.",
+          "default": false
+        },
+        {
+          "name": "surgeCliPath",
+          "type": "textfield",
+          "required": false,
+          "title": "surge-cli Path",
+          "description": "Path to the surge-cli binary. A leading ~ is expanded to your home dir. Leave empty to find it automatically (app-bundled path first).",
+          "placeholder": "/Applications/Surge.app/Contents/Applications/surge-cli"
+        }
+      ]
+    },
+    {
       "name": "ttrackii",
       "title": "ttrackii",
       "description": "Start and stop timers, continue recent entries, and review time reports with your ttrackii account.",
@@ -342821,6 +346034,15 @@
           ]
         },
         {
+          "name": "useYtdlpConfig",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Use yt-dlp Config File",
+          "label": "Apply settings from your yt-dlp config file",
+          "description": "Your own yt-dlp config can change where and how files are saved."
+        },
+        {
           "name": "fastRemux",
           "title": "Fast Remux",
           "description": "Package video and audio streams directly into the target container without re-encoding. Much faster and preserves lossless quality.",
@@ -342843,7 +346065,7 @@
           "title": "Strict Redaction",
           "description": "Turn on before reproducing an issue, then share only the new log lines.",
           "type": "checkbox",
-          "label": "Also hide URL query strings and fragments in logs",
+          "label": "Also hide emails, URL queries and fragments",
           "default": false,
           "required": false
         }
@@ -354251,7 +357473,8 @@
         "koayon",
         "chrismessina",
         "litomore",
-        "aryan_thatte"
+        "aryan_thatte",
+        "madeyexz"
       ],
       "categories": [
         "Productivity"
@@ -360649,7 +363872,7 @@
     {
       "name": "yield-calculator",
       "title": "Yield Calculator",
-      "description": "Calculate interest and yield with APY or APR over different time periods.",
+      "description": "Calculate the interest and final balance of your savings from an APY or APR, with compounding and monthly contributions.",
       "icon": "extension-icon.png",
       "author": "Decrypt",
       "contributors": [],
@@ -360657,7 +363880,10 @@
         "Finance"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/Decrypt/yield-calculator",
       "source": {
         "type": "github-monorepo",
@@ -360668,14 +363894,71 @@
       "commands": [
         {
           "name": "yield-calculator",
-          "title": "Calculate Interests",
-          "description": "This command helps you calculate your interests. APY or APR, on multiple time frames.",
+          "title": "Calculate Yield",
+          "description": "Calculate the interest earned on a deposit from its APR or APY, with optional monthly contributions.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "apy",
+            "apr",
+            "interest",
+            "compound",
+            "savings"
+          ],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "currency",
+          "type": "dropdown",
+          "title": "Currency",
+          "description": "The currency used to display amounts.",
+          "required": false,
+          "default": "USD",
+          "data": [
+            {
+              "title": "US Dollar (USD)",
+              "value": "USD"
+            },
+            {
+              "title": "Euro (EUR)",
+              "value": "EUR"
+            },
+            {
+              "title": "British Pound (GBP)",
+              "value": "GBP"
+            },
+            {
+              "title": "Swiss Franc (CHF)",
+              "value": "CHF"
+            },
+            {
+              "title": "Canadian Dollar (CAD)",
+              "value": "CAD"
+            },
+            {
+              "title": "Australian Dollar (AUD)",
+              "value": "AUD"
+            },
+            {
+              "title": "Japanese Yen (JPY)",
+              "value": "JPY"
+            },
+            {
+              "title": "Indian Rupee (INR)",
+              "value": "INR"
+            },
+            {
+              "title": "Brazilian Real (BRL)",
+              "value": "BRL"
+            },
+            {
+              "title": "Singapore Dollar (SGD)",
+              "value": "SGD"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "yogurt",
