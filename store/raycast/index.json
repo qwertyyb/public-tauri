@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T00:26:34.146Z",
+  "generatedAt": "2026-12-22T22:59:50.803Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "7f8b82064c55ccc810dc5cc153502b6c9ee653f8"
+    "commit": "6b8f4797a241fc776c8eff7058aadf28702f25c1"
   },
-  "count": 3928,
+  "count": 3938,
   "extensions": [
     {
       "name": "0x0",
@@ -1057,6 +1057,132 @@
           ]
         }
       ]
+    },
+    {
+      "name": "53-degrees",
+      "title": "53°",
+      "description": "Plan your day, search and create tasks, deals and contacts, and join meetings in 53°, across every organization you belong to. Requires a 53° account.",
+      "icon": "icon.png",
+      "author": "izakjackson",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/izakjackson/53-degrees",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/53-degrees",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "my-day",
+          "title": "My Day",
+          "subtitle": "53°",
+          "description": "Today's planned tasks, your next meeting and what's unread, across your organizations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search",
+          "title": "Search 53°",
+          "subtitle": "53°",
+          "description": "Search tasks, projects, contacts, deals, proposals and docs across your organizations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-task",
+          "title": "Create Task",
+          "subtitle": "53°",
+          "description": "Create a task in one of your organizations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "brain-dump",
+          "title": "Brain Dump",
+          "subtitle": "53°",
+          "description": "Save an idea, with a description if you like, to Brain Space in the organization you pick.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save-contact",
+          "title": "Save Contact",
+          "subtitle": "53°",
+          "description": "Save a person as a contact, filled in from the current browser tab or the selected text.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "deals",
+          "title": "Deals",
+          "subtitle": "53°",
+          "description": "Your open deals across your organizations, with stage, value and close date.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mission-control",
+          "title": "Mission Control",
+          "subtitle": "53°",
+          "description": "The Moonshot and its live Missions in each of your organizations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "next-meeting",
+          "title": "Join Next Meeting",
+          "subtitle": "53°",
+          "description": "Open the link to your next meeting.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "meetings",
+          "title": "Upcoming Meetings",
+          "subtitle": "53°",
+          "description": "Your upcoming meetings across your organizations.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "notifications",
+          "title": "Notifications",
+          "subtitle": "53°",
+          "description": "Your unread notifications and chats, with mark as read.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "unread-menu-bar",
+          "title": "Unread",
+          "subtitle": "53°",
+          "description": "Your unread notifications and chats in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "550w-media",
@@ -9286,7 +9412,8 @@
         "davzoku",
         "marco_deleu",
         "espenbye",
-        "sebastian_maliszczak"
+        "sebastian_maliszczak",
+        "ChinmayPalaye"
       ],
       "categories": [
         "Developer Tools",
@@ -9294,7 +9421,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/Falcon/aws",
       "source": {
@@ -9429,7 +9557,10 @@
               "required": true,
               "title": "Script or command",
               "description": "Script or command to execute for the chosen <profile>",
-              "default": "/bin/zsh -l -c \"assume -c <profile>\""
+              "default": {
+                "macOS": "/bin/zsh -l -c \"assume -c <profile>\"",
+                "Windows": "assume.exe -c \"<profile>\""
+              }
             }
           ]
         },
@@ -11780,6 +11911,50 @@
           "title": "Open Link Antisocially",
           "description": "Opens X/Twitter or Instagram URLs from clipboard via privacy frontends",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "anur",
+      "title": "Anur",
+      "description": "Open folders and Markdown notes in Anur, and reopen the folders you used in it lately.",
+      "icon": "icon.png",
+      "author": "harshit_khandelwal",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/harshit_khandelwal/anur",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/anur",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "open-in-anur",
+          "title": "Open in Anur",
+          "subtitle": "Anur",
+          "description": "Opens the folder or Markdown note selected in Finder in Anur.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-folders",
+          "title": "Search Recent Folders",
+          "subtitle": "Anur",
+          "description": "Search the folders you opened lately in Anur and open one.",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         }
@@ -35586,8 +35761,8 @@
           "name": "clean-up",
           "title": "Clean up",
           "subtitle": "Brew",
-          "description": "Clean files and packages from the cache that are older than 120 days",
-          "mode": "no-view",
+          "description": "Review old versions, unused dependencies, cached downloads & logs, then clean them up",
+          "mode": "view",
           "keywords": [
             "cleanup",
             "homebrew"
@@ -35599,8 +35774,8 @@
               "type": "checkbox",
               "default": false,
               "required": false,
-              "label": "Include --prune=all when cleaning",
-              "description": "Remove every cached download (--prune=all), not only those over 120 days old."
+              "label": "Include all downloads and logs",
+              "description": "Start with every cached download and log included, not only outdated ones."
             }
           ]
         },
@@ -37207,7 +37382,8 @@
         "teziovsky",
         "robertanderson",
         "demaya",
-        "radouane-tamouss"
+        "radouane-tamouss",
+        "chupi"
       ],
       "categories": [
         "Web"
@@ -37303,6 +37479,13 @@
               "value": "literal"
             }
           ]
+        },
+        {
+          "type": "appPicker",
+          "name": "secondaryBrowser",
+          "title": "Secondary Browser",
+          "description": "Optional second browser. When set, an extra action (⌥ + ↵) opens the bookmark in this browser.",
+          "required": false
         }
       ]
     },
@@ -41731,7 +41914,7 @@
     {
       "name": "capture-quick-notes",
       "title": "Capture - Quick Notes",
-      "description": "Add, search, archive and delete notes in the Capture app on Mac, save the clipboard as a note, and create lists. Requires Capture 2.15 or later.",
+      "description": "Add, search, archive and delete notes in the Capture app on Mac, save the clipboard as a note, and create lists. Requires Capture 3.4.1 or later.",
       "icon": "extension-icon.png",
       "author": "furkansimsir",
       "contributors": [],
@@ -41795,7 +41978,7 @@
         {
           "name": "cliPath",
           "title": "CLI Path",
-          "description": "Path to the capture-cli executable bundled with Capture 2.15 or later.",
+          "description": "Path to the capture-cli executable bundled with Capture 3.4.1 or later.",
           "type": "textfield",
           "required": true,
           "default": "/Applications/Capture.app/Contents/Helpers/CaptureCLI.app/Contents/MacOS/capture-cli"
@@ -57310,6 +57493,104 @@
           "label": "Prevent system sleep on AC power"
         },
         {
+          "name": "batteryLimit",
+          "type": "dropdown",
+          "required": false,
+          "title": "Battery Limit",
+          "description": "Stop caffeination when the battery falls below this level. Needs Caffeinate Status or Caffeinate Status Menu Bar enabled. macOS only",
+          "default": "off",
+          "data": [
+            {
+              "title": "Off",
+              "value": "off"
+            },
+            {
+              "title": "5%",
+              "value": "5"
+            },
+            {
+              "title": "10%",
+              "value": "10"
+            },
+            {
+              "title": "15%",
+              "value": "15"
+            },
+            {
+              "title": "20%",
+              "value": "20"
+            },
+            {
+              "title": "25%",
+              "value": "25"
+            },
+            {
+              "title": "30%",
+              "value": "30"
+            },
+            {
+              "title": "35%",
+              "value": "35"
+            },
+            {
+              "title": "40%",
+              "value": "40"
+            },
+            {
+              "title": "45%",
+              "value": "45"
+            },
+            {
+              "title": "50%",
+              "value": "50"
+            },
+            {
+              "title": "55%",
+              "value": "55"
+            },
+            {
+              "title": "60%",
+              "value": "60"
+            },
+            {
+              "title": "65%",
+              "value": "65"
+            },
+            {
+              "title": "70%",
+              "value": "70"
+            },
+            {
+              "title": "75%",
+              "value": "75"
+            },
+            {
+              "title": "80%",
+              "value": "80"
+            },
+            {
+              "title": "85%",
+              "value": "85"
+            },
+            {
+              "title": "90%",
+              "value": "90"
+            },
+            {
+              "title": "95%",
+              "value": "95"
+            }
+          ]
+        },
+        {
+          "name": "ignoreBatteryLimitOnPower",
+          "type": "checkbox",
+          "required": false,
+          "label": "Ignore Battery Limit on power adapter",
+          "description": "The Battery Limit doesn't apply while the power adapter is connected. macOS only",
+          "default": false
+        },
+        {
           "name": "icon",
           "description": "Select icon set for Menu Bar. macOS only",
           "type": "dropdown",
@@ -57342,6 +57623,14 @@
           "required": false,
           "default": false,
           "label": "Start caffeination when Raycast starts"
+        },
+        {
+          "name": "startOnPowerConnected",
+          "type": "checkbox",
+          "required": false,
+          "label": "Start caffeination when power adapter is connected",
+          "description": "Start an indefinite session when you connect the power adapter, if Coffee is off. Needs Caffeinate Status or Caffeinate Status Menu Bar enabled. macOS only",
+          "default": false
         },
         {
           "name": "decaffeinatePausesSchedules",
@@ -62910,32 +63199,9 @@
           "preferences": []
         },
         {
-          "name": "memories",
-          "title": "Search Memories",
-          "description": "Search, edit and delete the facts and preferences Corsair remembers for your AI tools.",
-          "mode": "view",
-          "keywords": [
-            "remember",
-            "preferences",
-            "me.md"
-          ],
-          "preferences": []
-        },
-        {
-          "name": "remember",
-          "title": "Save Memory",
-          "description": "Save a fact, preference or correction that every AI tool connected to Corsair can recall.",
-          "mode": "no-view",
-          "keywords": [
-            "remember",
-            "note"
-          ],
-          "preferences": []
-        },
-        {
           "name": "upload-files",
           "title": "Upload Files",
-          "description": "Upload files to Corsair, so your AI tools and apps can use them.",
+          "description": "Upload files to Corsair and copy their file IDs, so your AI tools and apps can use them.",
           "mode": "view",
           "keywords": [
             "files",
@@ -68124,7 +68390,7 @@
           "description": "Which layout opens on start.",
           "type": "dropdown",
           "required": false,
-          "default": "list",
+          "default": "last",
           "data": [
             {
               "title": "All Chats",
@@ -89789,6 +90055,121 @@
       "preferences": []
     },
     {
+      "name": "dygma-layer-lens",
+      "title": "Dygma Layer Lens",
+      "description": "Show your Dygma keyboard layout with Bazecor’s Layer Lens, pin it on screen, or preview it for a few seconds when you switch layers.",
+      "icon": "icon.png",
+      "author": "danmartuszewski",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Applications"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/danmartuszewski/dygma-layer-lens",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/dygma-layer-lens",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "toggle-layer-lens",
+          "title": "Toggle Layer Lens",
+          "subtitle": "Bazecor",
+          "description": "Show or hide the current keyboard layer.",
+          "mode": "no-view",
+          "keywords": [
+            "overlay",
+            "toggle",
+            "keyboard"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-layer-lens",
+          "title": "Show Layer Lens",
+          "subtitle": "Bazecor",
+          "description": "Keep the current layer visible until you hide it.",
+          "mode": "no-view",
+          "keywords": [
+            "overlay",
+            "pin",
+            "on"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "hide-layer-lens",
+          "title": "Hide Layer Lens",
+          "subtitle": "Bazecor",
+          "description": "Hide the pinned overlay and cancel any timed preview.",
+          "mode": "no-view",
+          "keywords": [
+            "overlay",
+            "unpin",
+            "off"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-layer-lens-temporarily",
+          "title": "Show Layer Lens Temporarily",
+          "subtitle": "Bazecor",
+          "description": "Preview the current layer for 10 seconds or enter a custom duration.",
+          "mode": "no-view",
+          "keywords": [
+            "preview",
+            "timer",
+            "peek"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "enable-layer-lens-auto-show",
+          "title": "Enable Layer Lens Auto-Show",
+          "subtitle": "Bazecor",
+          "description": "Show the overlay when you change layers. Leave the duration blank to keep your saved setting.",
+          "mode": "no-view",
+          "keywords": [
+            "automatic",
+            "layer change"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "disable-layer-lens-auto-show",
+          "title": "Disable Layer Lens Auto-Show",
+          "subtitle": "Bazecor",
+          "description": "Stop showing the overlay automatically when you change layers.",
+          "mode": "no-view",
+          "keywords": [
+            "manual",
+            "layer change"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "check-layer-lens-status",
+          "title": "Check Layer Lens Status",
+          "subtitle": "Bazecor",
+          "description": "Check overlay status, start a timed preview, or adjust how long Layer Lens appears when you switch layers.",
+          "mode": "view",
+          "keywords": [
+            "settings",
+            "overlay",
+            "state"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "dynamic-font-size",
       "title": "Dynamic Font Size",
       "description": "Generate a responsive CSS clamp() font-size from min and max sizes and viewport widths, and copy it to your clipboard.",
@@ -94916,6 +95297,115 @@
           "default": true
         }
       ]
+    },
+    {
+      "name": "ephedrine",
+      "title": "Ephedrine",
+      "description": "Keep your Mac awake while Claude Code, Codex and other coding agents work: start or end Stay Awake, step away, and see what Ephedrine is doing.",
+      "icon": "extension-icon.png",
+      "author": "3xy",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/3xy/ephedrine",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ephedrine",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "status",
+          "title": "Ephedrine Status",
+          "description": "What Ephedrine is doing, the Stay Awake timer, and the actions that apply right now",
+          "mode": "view",
+          "keywords": [
+            "awake",
+            "sleep",
+            "caffeinate",
+            "claude",
+            "codex"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "stay-awake",
+          "title": "Stay Awake",
+          "subtitle": "Ephedrine",
+          "description": "Keep the Mac awake for a while, or until you turn it off",
+          "mode": "no-view",
+          "keywords": [
+            "awake",
+            "caffeinate",
+            "keep awake",
+            "no sleep"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "stay-awake-for",
+          "title": "Stay Awake for…",
+          "subtitle": "Ephedrine",
+          "description": "Pick a duration, or type one like 45m, 1h30 or 2d",
+          "mode": "view",
+          "keywords": [
+            "awake",
+            "caffeinate",
+            "timer",
+            "duration"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "turn-off-stay-awake",
+          "title": "Turn off Stay Awake",
+          "subtitle": "Ephedrine",
+          "description": "End the Stay Awake timer so the Mac can sleep as usual",
+          "mode": "no-view",
+          "keywords": [
+            "sleep",
+            "stop",
+            "end"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "leaving",
+          "title": "I'm Leaving",
+          "subtitle": "Ephedrine",
+          "description": "Pause other apps and turn the screen off while agents finish, then the Mac sleeps. Any key or mouse movement brings you back",
+          "mode": "no-view",
+          "keywords": [
+            "away",
+            "leaving",
+            "screen off",
+            "lock"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-keep-awake",
+          "title": "Toggle Keep Awake for Agents",
+          "subtitle": "Ephedrine",
+          "description": "Turn Ephedrine's main switch on or off: keeping the Mac awake while coding agents work",
+          "mode": "no-view",
+          "keywords": [
+            "enable",
+            "disable",
+            "claude",
+            "codex"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "epim",
@@ -102769,7 +103259,7 @@
     {
       "name": "figma-shortcuts",
       "title": "Figma Shortcuts",
-      "description": "Search 140+ Figma keyboard shortcuts by name or category and copy them to the clipboard, for Mac and Windows.",
+      "description": "Search 170+ Figma keyboard shortcuts by name or category and copy them to the clipboard, for Mac and Windows.",
       "icon": "command-icon.png",
       "author": "arturdz",
       "contributors": [],
@@ -107029,7 +107519,7 @@
       "title": "FluidVoice",
       "description": "Transcribe audio and video files or web media with the FluidVoice Local API",
       "icon": "fluidvoice-icon.png",
-      "author": "volkmar_eich",
+      "author": "LagaV",
       "contributors": [],
       "categories": [
         "Productivity",
@@ -107039,7 +107529,7 @@
       "platforms": [
         "macOS"
       ],
-      "storeUrl": "https://www.raycast.com/volkmar_eich/fluidvoice",
+      "storeUrl": "https://www.raycast.com/LagaV/fluidvoice",
       "source": {
         "type": "github-monorepo",
         "repo": "raycast/extensions",
@@ -124935,12 +125425,13 @@
     {
       "name": "google-fonts",
       "title": "Google Fonts",
-      "description": "Search Google Fonts with previews and copy the HTML link or CSS @import code to use a font on your website.",
+      "description": "Search, preview, install, and manage Google Fonts, or copy the HTML link or CSS @import code to use a font on your website.",
       "icon": "icon.png",
       "author": "GastroGeek",
       "contributors": [
         "pernielsentikaer",
-        "xmok"
+        "xmok",
+        "chrismessina"
       ],
       "categories": [
         "Design Tools",
@@ -124963,13 +125454,56 @@
         {
           "name": "search-fonts",
           "title": "Search Fonts",
-          "description": "Search and use fonts from Google Fonts",
+          "description": "Search, preview, install, and embed Google Fonts",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-fonts",
+          "title": "Manage Google Fonts",
+          "description": "Activate, deactivate, update, and uninstall Google Fonts",
           "mode": "view",
           "keywords": [],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "downloadDirectory",
+          "title": "Download Folder",
+          "description": "Where Download Font Files saves each family",
+          "type": "directory",
+          "required": false,
+          "default": "~/Downloads"
+        },
+        {
+          "name": "apiKey",
+          "title": "Google Fonts API Key",
+          "description": "Optional. Used if the fonts.google.com catalog is unavailable",
+          "type": "password",
+          "placeholder": "Enter Your Google Fonts API Key",
+          "required": false
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "strictRedaction",
+          "type": "checkbox",
+          "required": false,
+          "title": "Strict Redaction",
+          "label": "Also hide emails, URL queries and fragments",
+          "description": "Turn on before reproducing an issue, then share only the new log lines.",
+          "default": false
+        }
+      ]
     },
     {
       "name": "google-lens",
@@ -131403,7 +131937,7 @@
     },
     {
       "name": "graphos",
-      "title": "Apollo GraphOS",
+      "title": "Graph Tools for Apollo GraphOS",
       "description": "Browse Apollo GraphOS schemas, review checks and launches, inspect traffic, and run GraphQL queries and mutations.",
       "icon": "extension-icon.png",
       "author": "DaleSeo",
@@ -160598,7 +161132,7 @@
     {
       "name": "keepassxc",
       "title": "KeePassXC",
-      "description": "Search your KeePass database through KeePassXC, copy or paste usernames, passwords and other fields, and generate TOTP codes.",
+      "description": "Search your KeePass databases, copy or paste passwords, usernames, URLs and TOTP codes, and create entries.",
       "icon": "keepassxc.png",
       "author": "pabroux",
       "contributors": [
@@ -160626,7 +161160,16 @@
           "name": "search",
           "title": "Search",
           "subtitle": "KeePassXC",
-          "description": "Search in KeePassXC",
+          "description": "Search the entries of your KeePass databases to paste or copy their passwords, usernames, URLs or TOTP codes, or create entries",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-databases",
+          "title": "Manage Databases",
+          "subtitle": "KeePassXC",
+          "description": "Add, edit or remove the KeePass databases to search",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -160634,22 +161177,19 @@
       ],
       "preferences": [
         {
-          "name": "database",
-          "type": "file",
-          "required": true,
-          "title": "KeePass Database",
-          "description": "KeePass database to access"
-        },
-        {
           "name": "lockAfterInactivity",
           "type": "dropdown",
           "required": false,
           "title": "Database Locking after Inactivity",
-          "description": "Time after which the database will be locked",
+          "description": "Time after which the databases will be locked",
           "data": [
             {
               "title": "Never",
               "value": "-1"
+            },
+            {
+              "title": "Immediately",
+              "value": "0"
             },
             {
               "title": "2 minutes",
@@ -160689,6 +161229,15 @@
             }
           ],
           "default": "-1"
+        },
+        {
+          "name": "quickUnlock",
+          "type": "checkbox",
+          "required": false,
+          "title": "Database Unlocking",
+          "description": "Unlocks with Touch ID (macOS) the databases locked after inactivity, if their passwords were typed before, keeping them saved until then",
+          "label": "Quick Unlock",
+          "default": true
         },
         {
           "name": "userInterfaceFavicon",
@@ -163007,12 +163556,13 @@
     {
       "name": "kind-words",
       "title": "Kind Words",
-      "description": "Get random compliments by tone and gratitude prompts with example openers, and copy one to send.",
+      "description": "Write short thank-you notes and compliments for teammates, save favorites, reflect on gratitude questions, and draft notes with Raycast AI.",
       "icon": "extension-icon.png",
       "author": "tim_gailey",
       "contributors": [],
       "categories": [
-        "Fun"
+        "Fun",
+        "Communication"
       ],
       "license": "MIT",
       "platforms": [
@@ -163028,31 +163578,134 @@
       },
       "commands": [
         {
+          "name": "kind-note",
+          "title": "Write Kind Note",
+          "subtitle": "Kind Words",
+          "description": "Fill in a few details and get a short, specific note for a teammate. Shuffle the wording until it sounds like you.",
+          "mode": "view",
+          "keywords": [
+            "thanks",
+            "thank you",
+            "kudos",
+            "appreciation",
+            "shoutout",
+            "note"
+          ],
+          "preferences": []
+        },
+        {
           "name": "random-compliment",
           "title": "Random Compliment",
-          "description": "Browse compliments with one preselected at random; filter by tone.",
+          "subtitle": "Kind Words",
+          "description": "One compliment at a time. Paste it, shuffle for another, or save the ones that sound like you.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "kind",
+            "nice",
+            "praise"
+          ],
           "preferences": []
         },
         {
           "name": "quick-compliment",
           "title": "Quick Compliment",
-          "description": "Copy a random compliment instantly.",
+          "subtitle": "Kind Words",
+          "description": "Paste or copy a compliment without opening a window.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "gratitude-note",
-          "title": "Gratitude Note",
-          "description": "Browse gratitude prompts with usage notes and opener examples.",
+          "title": "Reflect",
+          "subtitle": "Kind Words",
+          "description": "Answer a gratitude question about a person or an experience. Paste your answer where you keep notes, or save it.",
           "mode": "view",
+          "keywords": [
+            "gratitude",
+            "grateful",
+            "thankful",
+            "question",
+            "reflection"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "saved",
+          "title": "Saved",
+          "subtitle": "Kind Words",
+          "description": "The compliments, notes, answers and questions you saved.",
+          "mode": "view",
+          "keywords": [
+            "saved",
+            "bookmarks",
+            "favorites",
+            "reflections",
+            "notes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Gratitude Question in Menu Bar",
+          "subtitle": "Kind Words",
+          "description": "Puts today's gratitude question in the menu bar. macOS only.",
+          "mode": "menu-bar",
           "keywords": [],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "primaryAction",
+          "title": "Primary Action",
+          "description": "What the main action does with a compliment or note: Enter in lists, Cmd+Enter or Ctrl+Enter in forms.",
+          "type": "dropdown",
+          "required": false,
+          "default": "paste",
+          "data": [
+            {
+              "title": "Paste in Active App",
+              "value": "paste"
+            },
+            {
+              "title": "Copy to Clipboard",
+              "value": "copy"
+            }
+          ]
+        },
+        {
+          "name": "audience",
+          "title": "Compliments For",
+          "description": "Which compliments Random and Quick Compliment draw from, including your own.",
+          "type": "dropdown",
+          "required": false,
+          "default": "work",
+          "data": [
+            {
+              "title": "Work Only",
+              "value": "work"
+            },
+            {
+              "title": "Work and General",
+              "value": "general"
+            },
+            {
+              "title": "Everyone, Including Close Friends",
+              "value": "all"
+            }
+          ]
+        },
+        {
+          "name": "useAI",
+          "title": "Raycast AI",
+          "label": "Show AI rewrite actions",
+          "description": "Adds a Rewrite with AI action to notes. Needs Raycast Pro. Text you rewrite is sent to Raycast AI.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
     },
     {
       "name": "kinopio-inbox",
@@ -173168,6 +173821,67 @@
       "preferences": []
     },
     {
+      "name": "listonic",
+      "title": "Listonic",
+      "description": "Unofficial extension, built independently of Listonic. Browse and edit shopping lists, add items, and check off purchases. Requires a Listonic account.",
+      "icon": "icon.png",
+      "author": "lchimaru",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/lchimaru/listonic",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/listonic",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "lists",
+          "title": "Shopping Lists",
+          "description": "Browse lists, add items, change amounts and categories",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "refreshToken",
+          "title": "Refresh Token",
+          "description": "refreshToken from localStorage (key auth-persist) on app.listonic.com. How to get it: https://github.com/lchimaru/listonic-raycast#refresh-token",
+          "type": "password",
+          "required": true,
+          "placeholder": "Paste refreshToken from app.listonic.com"
+        },
+        {
+          "name": "categoryLanguage",
+          "title": "Category Language",
+          "description": "Language of Listonic category names",
+          "type": "dropdown",
+          "required": false,
+          "default": "en",
+          "data": [
+            {
+              "title": "English",
+              "value": "en"
+            },
+            {
+              "title": "Polish",
+              "value": "pl"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "litellm",
       "title": "LiteLLM",
       "description": "Track your LiteLLM proxy spend and token usage with a per-model breakdown, and show today's spend in the menu bar.",
@@ -173488,6 +174202,87 @@
           "required": false,
           "default": "",
           "placeholder": "Profile name"
+        }
+      ]
+    },
+    {
+      "name": "little-monk",
+      "title": "Little Monk",
+      "description": "View your plan, focus timer, daily stones, and quotes, and save tasks or captures with a Little Monk Pro account.",
+      "icon": "icon.png",
+      "author": "creativesparks",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/creativesparks/little-monk",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/little-monk",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "today",
+          "title": "Today",
+          "subtitle": "Little Monk",
+          "description": "View today's plan, deep work sessions, and captured tasks in Little Monk.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-task",
+          "title": "Add Task",
+          "subtitle": "Little Monk",
+          "description": "Add a scheduled task or captured task to Little Monk.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-capture",
+          "title": "Quick Capture",
+          "subtitle": "Little Monk",
+          "description": "Save a note, quote, highlight, link, or idea to Little Monk Captures.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "saved-quotes",
+          "title": "Saved Quotes",
+          "subtitle": "Little Monk",
+          "description": "Read and search your saved quotes and highlights from Little Monk Captures.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "openLinksIn",
+          "title": "Open Items In",
+          "description": "Where to open tasks, sessions, and captures from Raycast.",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Little Monk App (Web Fallback)",
+              "value": "auto"
+            },
+            {
+              "title": "Little Monk Web App",
+              "value": "web"
+            }
+          ]
         }
       ]
     },
@@ -188695,7 +189490,7 @@
     {
       "name": "mflare",
       "title": "MFlare",
-      "description": "Check Cloudflare account usage against quota, and Workers with their latest deployments, builds and build logs via the MFlare app (MFlare Pro required).",
+      "description": "Check Cloudflare Usage, Workers, Builds and Web Analytics from the MFlare app (MFlare Pro required).",
       "icon": "extension-icon.png",
       "author": "yuyinws",
       "contributors": [],
@@ -188734,6 +189529,20 @@
             "deployments",
             "builds",
             "build logs"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "analytics",
+          "title": "Cloudflare Web Analytics",
+          "subtitle": "MFlare",
+          "description": "Visits, page views, Core Web Vitals and breakdowns for a Cloudflare Account",
+          "mode": "view",
+          "keywords": [
+            "analytics",
+            "visits",
+            "page views",
+            "web vitals"
           ],
           "preferences": []
         }
@@ -197892,7 +198701,7 @@
           "name": "autoSendGrok",
           "title": "Grok",
           "label": "Auto-send Grok prompts",
-          "description": "Clicks Send in Grok's \"Send this message?\" dialog when it shows the prompt you opened. Requires Chrome, Vivaldi, Brave, or Edge with \"Allow JavaScript from Apple Events\" enabled.",
+          "description": "Clicks Send after the prompt is typed into Grok; otherwise the prompt is left for you to send. Typing requires Chrome, Vivaldi, Brave, or Edge with \"Allow JavaScript from Apple Events\" enabled.",
           "type": "checkbox",
           "required": false,
           "default": false
@@ -210360,7 +211169,7 @@
         {
           "name": "apiToken",
           "title": "API Token",
-          "description": "Create one in Nyxe at https://nyxe.app under Settings → API tokens. It starts with nyxe_pat_.",
+          "description": "Create one in Nyxe at https://nyxe.app under Settings → Connected apps → API tokens. It starts with nyxe_pat_.",
           "type": "password",
           "required": true,
           "placeholder": "nyxe_pat_…"
@@ -212586,6 +213395,161 @@
           "description": "Name of your Odoo database",
           "type": "textfield",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "odoo-explorer",
+      "title": "Odoo Explorer",
+      "description": "Explore your Odoo workspace: search sale orders, invoices, contacts, products, purchase orders, CRM leads, project tasks, helpdesk tickets and menus.",
+      "icon": "odoo-icon.png",
+      "author": "4ajmal",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/4ajmal/odoo-explorer",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/odoo-explorer",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-odoo",
+          "title": "Search Odoo",
+          "subtitle": "Odoo Explorer",
+          "description": "Search records and menus across your Odoo instance and open them.",
+          "mode": "view",
+          "keywords": [
+            "search",
+            "records",
+            "menus"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-contacts",
+          "title": "Search Contacts",
+          "subtitle": "Odoo Explorer",
+          "description": "Search and open contacts, companies and customers in Odoo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-products",
+          "title": "Search Products",
+          "subtitle": "Odoo Explorer",
+          "description": "Search and open products and services in Odoo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-sale-orders",
+          "title": "Search Sale Orders",
+          "subtitle": "Odoo Explorer",
+          "description": "Search and open sale orders and quotations in Odoo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-invoices",
+          "title": "Search Invoices",
+          "subtitle": "Odoo Explorer",
+          "description": "Search and open customer invoices, credit notes and vendor bills in Odoo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-purchase-orders",
+          "title": "Search Purchase Orders",
+          "subtitle": "Odoo Explorer",
+          "description": "Search and open purchase orders and RFQs in Odoo.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "configuration",
+          "title": "Odoo Explorer Configuration",
+          "subtitle": "Odoo Explorer",
+          "description": "Configure Odoo connections, models and extension preferences.",
+          "mode": "view",
+          "keywords": [
+            "settings",
+            "configuration",
+            "preferences",
+            "profiles",
+            "models",
+            "connections"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiMode",
+          "title": "Odoo API Mode",
+          "description": "Auto tries the Odoo 19+ JSON-2 API first and falls back to legacy JSON-RPC for older instances.",
+          "type": "dropdown",
+          "required": false,
+          "default": "auto",
+          "data": [
+            {
+              "title": "Auto (recommended)",
+              "value": "auto"
+            },
+            {
+              "title": "JSON-2 (Odoo 19+)",
+              "value": "json2"
+            },
+            {
+              "title": "Legacy JSON-RPC",
+              "value": "jsonrpc"
+            }
+          ]
+        },
+        {
+          "name": "searchLimit",
+          "title": "Maximum Results",
+          "description": "Maximum number of records fetched per search.",
+          "type": "dropdown",
+          "required": false,
+          "default": "50",
+          "data": [
+            {
+              "title": "25",
+              "value": "25"
+            },
+            {
+              "title": "50",
+              "value": "50"
+            },
+            {
+              "title": "100",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "name": "allowInsecureLoopback",
+          "label": "Allow HTTP for localhost (development only)",
+          "title": "Development",
+          "description": "Allow plain HTTP connections to loopback addresses (localhost, 127.0.0.1, ::1). HTTPS remains required for all remote Odoo instances.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -224044,7 +225008,7 @@
       "title": "Paneru",
       "description": "Control windows, workspaces, and macOS Desktops with an installed Paneru CLI, edit TOML settings, and migrate keybindings.",
       "icon": "icon.png",
-      "author": "volkmar_eich",
+      "author": "LagaV",
       "contributors": [],
       "categories": [
         "Productivity"
@@ -224053,7 +225017,7 @@
       "platforms": [
         "macOS"
       ],
-      "storeUrl": "https://www.raycast.com/volkmar_eich/paneru",
+      "storeUrl": "https://www.raycast.com/LagaV/paneru",
       "source": {
         "type": "github-monorepo",
         "repo": "raycast/extensions",
@@ -225298,6 +226262,59 @@
           "placeholder": "120"
         }
       ]
+    },
+    {
+      "name": "pantheon-world",
+      "title": "Pantheon World",
+      "description": "Search occupations, people, places in Pantheon.World.",
+      "icon": "pantheon.png",
+      "author": "xmok",
+      "contributors": [],
+      "categories": [
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xmok/pantheon-world",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/pantheon-world",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "explore-occupations",
+          "title": "Explore Occupations",
+          "subtitle": "Pantheon World",
+          "description": "Discover the fields and professions that shaped history's most notable people",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "explore-people",
+          "title": "Explore People",
+          "subtitle": "Pantheon World",
+          "description": "Discover the most influential individuals in human history across every field, country, and era",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "explore-places",
+          "title": "Explore Places",
+          "subtitle": "Pantheon World",
+          "description": "Discover the cities and towns that shaped history's most notable people",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "papago-translate",
@@ -237977,7 +238994,7 @@
       "title": "Podcast Downloader",
       "description": "Search podcasts with Podcast Index or paste an RSS feed, browse episodes, copy episode audio URLs and download MP3 files.",
       "icon": "podcast-downloader.png",
-      "author": "volkmar_eich",
+      "author": "LagaV",
       "contributors": [],
       "categories": [
         "Media",
@@ -237988,7 +239005,7 @@
         "macOS",
         "Windows"
       ],
-      "storeUrl": "https://www.raycast.com/volkmar_eich/podcast-downloader",
+      "storeUrl": "https://www.raycast.com/LagaV/podcast-downloader",
       "source": {
         "type": "github-monorepo",
         "repo": "raycast/extensions",
@@ -246196,6 +247213,10 @@
                   "value": "mostUsed"
                 },
                 {
+                  "title": "Recently Used",
+                  "value": "recentlyUsed"
+                },
+                {
                   "title": "Name",
                   "value": "name"
                 },
@@ -246453,6 +247474,10 @@
                 {
                   "title": "Most Used",
                   "value": "mostUsed"
+                },
+                {
+                  "title": "Recently Used",
+                  "value": "recentlyUsed"
                 },
                 {
                   "title": "Name",
@@ -272649,6 +273674,199 @@
       "preferences": []
     },
     {
+      "name": "roman-date",
+      "title": "Roman Date",
+      "description": "Convert dates to and from Latin, explore the Roman calendar, and copy today’s Roman date.",
+      "icon": "roman-date.png",
+      "author": "davidyannick",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/davidyannick/roman-date",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/roman-date",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "convert-to-roman",
+          "title": "Convert to Roman Date",
+          "subtitle": "Roman Date",
+          "description": "Convert a civil date to Latin.",
+          "mode": "view",
+          "keywords": [
+            "roman",
+            "latin",
+            "kalends",
+            "ides",
+            "nones",
+            "auc"
+          ],
+          "icon": "roman-date.png",
+          "preferences": []
+        },
+        {
+          "name": "convert-from-roman",
+          "title": "Convert from Roman Date",
+          "subtitle": "Roman Date",
+          "description": "Convert a Latin Roman date to a civil date.",
+          "mode": "view",
+          "keywords": [
+            "latin",
+            "kalends",
+            "ides",
+            "nones",
+            "reverse"
+          ],
+          "icon": "roman-date.png",
+          "preferences": []
+        },
+        {
+          "name": "roman-date-calculator",
+          "title": "Roman Date Calculator",
+          "subtitle": "Roman Date",
+          "description": "Select a date, era, and numeral style to calculate a Roman date.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "roman-date.png",
+          "preferences": []
+        },
+        {
+          "name": "copy-today",
+          "title": "Copy Today’s Roman Date",
+          "subtitle": "Roman Date",
+          "description": "Copy today’s abbreviated Roman date.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "roman-date.png",
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Roman Date in Menu Bar",
+          "subtitle": "Roman Date",
+          "description": "Show today’s Roman date in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "icon": "roman-date.png",
+          "preferences": [
+            {
+              "name": "menuBarFormat",
+              "title": "Display",
+              "description": "Choose what appears in the menu bar.",
+              "type": "dropdown",
+              "required": false,
+              "default": "abbreviated",
+              "data": [
+                {
+                  "title": "Short",
+                  "value": "abbreviated"
+                },
+                {
+                  "title": "Capitals",
+                  "value": "capitals"
+                },
+                {
+                  "title": "Short with year",
+                  "value": "abbreviatedYear"
+                },
+                {
+                  "title": "Icon only",
+                  "value": "icon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "calendar",
+          "title": "Monthly Roman Calendar",
+          "description": "Browse Roman festivals and liturgical observances by month.",
+          "mode": "view",
+          "keywords": [
+            "liturgy",
+            "saints",
+            "fasti",
+            "month"
+          ],
+          "icon": "roman-date.png",
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "yearCounting",
+          "title": "Year Reckoning",
+          "description": "Count from the founding of Rome (A.V.C.) or use Anno Domini (A.D.).",
+          "type": "dropdown",
+          "required": false,
+          "default": "auc",
+          "data": [
+            {
+              "title": "Founding of Rome",
+              "value": "auc"
+            },
+            {
+              "title": "Common Era",
+              "value": "ad"
+            }
+          ]
+        },
+        {
+          "name": "numerals",
+          "title": "Roman Numerals",
+          "description": "Choose IV and IX or IIII and VIIII.",
+          "type": "dropdown",
+          "required": false,
+          "default": "subtractive",
+          "data": [
+            {
+              "title": "Subtractive",
+              "value": "subtractive"
+            },
+            {
+              "title": "Additive",
+              "value": "additive"
+            }
+          ]
+        },
+        {
+          "name": "gregorianShift",
+          "title": "Gregorian Adjustment",
+          "label": "Convert to Julian",
+          "description": "Convert Gregorian dates to Julian dates before counting.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "macrons",
+          "title": "Latin",
+          "label": "Show macrons",
+          "description": "Mark long vowels in Latin.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "grammar",
+          "title": "Grammar",
+          "label": "Explain case and inclusive counting",
+          "description": "Explain the Latin case and inclusive count.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
       "name": "roon-discord-presence",
       "title": "Roon Discord Presence",
       "description": "See the Roon track shown on your Discord Rich Presence status, and start, stop or restart the roon-discord-presence service from the menu bar.",
@@ -296059,6 +297277,168 @@
       "preferences": []
     },
     {
+      "name": "soundbar",
+      "title": "SoundBar",
+      "description": "Control each app's volume, mute apps, and switch output devices with SoundBar, a paid Mac app with a 3-day free trial.",
+      "icon": "icon.png",
+      "author": "attacomsian",
+      "contributors": [],
+      "categories": [
+        "Media",
+        "System",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/attacomsian/soundbar",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/soundbar",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "mixer",
+          "title": "Volume Mixer",
+          "subtitle": "SoundBar",
+          "description": "Every app with sound open, its volume, mute, equalizer and output, with the apps playing first. Change any of them, or reset an app.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "output",
+          "title": "Switch Output Device",
+          "subtitle": "SoundBar",
+          "description": "Choose where your Mac plays, or play on several devices at once. Shows each device's volume and the battery of headphones.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "input",
+          "title": "Switch Microphone",
+          "subtitle": "SoundBar",
+          "description": "Choose your Mac's microphone, or mute it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "profiles",
+          "title": "Apply Profile",
+          "subtitle": "SoundBar",
+          "description": "Apply one of your SoundBar profiles: every app's volume, mute, equalizer and output as you saved them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "settings",
+          "title": "Sound Settings",
+          "subtitle": "SoundBar",
+          "description": "Turn night mode, loudness match, lowering apps during calls, pausing the music, the media keys and the speaker boost on or off, and start a sleep timer.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-app-volume",
+          "title": "Set App Volume",
+          "subtitle": "SoundBar",
+          "description": "Sets one app's volume, from 0 to 200%.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mute-app",
+          "title": "Mute or Unmute App",
+          "subtitle": "SoundBar",
+          "description": "Mutes one app, or unmutes it if it is muted. The other apps keep playing.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mute-all",
+          "title": "Mute or Unmute Every App",
+          "subtitle": "SoundBar",
+          "description": "Mutes every app, or brings them all back at the volumes they had.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "set-mac-volume",
+          "title": "Set Mac Volume",
+          "subtitle": "SoundBar",
+          "description": "Sets the Mac's own output volume, from 0 to 100%, for every app at once.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "mute-microphone",
+          "title": "Mute or Unmute Microphone",
+          "subtitle": "SoundBar",
+          "description": "Mutes the Mac's microphone in every app, or unmutes it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "night-mode",
+          "title": "Toggle Night Mode",
+          "subtitle": "SoundBar",
+          "description": "Quiet passages up and loud ones down, in every app. Turns it on, or off if it is on.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "play-pause",
+          "title": "Play or Pause",
+          "subtitle": "SoundBar",
+          "description": "Plays or pauses the song SoundBar shows, in the app playing it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "sleep-timer",
+          "title": "Start Sleep Timer",
+          "subtitle": "SoundBar",
+          "description": "Every app fades out over the minutes you give, 30 if you give none, then mutes. Type off to cancel a timer.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-soundbar",
+          "title": "Open SoundBar",
+          "subtitle": "SoundBar",
+          "description": "Opens SoundBar's mixer, in the notch or the menu bar.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "soundbarPath",
+          "title": "soundbar Command",
+          "description": "Where the soundbar command is. Leave empty to use the one SoundBar installs.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "~/Library/Application Support/SoundBar/soundbar"
+        }
+      ]
+    },
+    {
       "name": "soundboard",
       "title": "Soundboard",
       "description": "Use Raycast as a soundboard: add sounds, play them, and bind up to 10 favorite sounds to hotkeys.",
@@ -296220,7 +297600,7 @@
     {
       "name": "sourcegraph",
       "title": "Sourcegraph",
-      "description": "Search code on Sourcegraph instances and public repositories, ask Deep Search in natural language and manage Batch Changes.",
+      "description": "Search code on Sourcegraph and ask Deep Search in natural language.",
       "icon": "command-icon.png",
       "author": "bobheadxi",
       "contributors": [],
@@ -296309,6 +297689,55 @@
             "recent"
           ],
           "preferences": []
+        },
+        {
+          "name": "notificationsInstance",
+          "title": "Notifications",
+          "subtitle": "Sourcegraph",
+          "description": "List and dismiss your notifications on your Sourcegraph instance.",
+          "mode": "view",
+          "keywords": [
+            "sourcegraph",
+            "notifications",
+            "inbox"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "notificationsMenuBarInstance",
+          "title": "Unread Notifications",
+          "subtitle": "Sourcegraph",
+          "description": "Show your unread notifications on your Sourcegraph instance in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [
+            "sourcegraph",
+            "notifications",
+            "menu bar"
+          ],
+          "preferences": [
+            {
+              "name": "notificationSource",
+              "title": "Show",
+              "description": "Which notifications to show. Only administrators get administrator notifications.",
+              "type": "dropdown",
+              "required": false,
+              "default": "all",
+              "data": [
+                {
+                  "title": "All Notifications",
+                  "value": "all"
+                },
+                {
+                  "title": "Personal Notifications",
+                  "value": "personal"
+                },
+                {
+                  "title": "Administrator Notifications",
+                  "value": "site"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "manageBatchChangesInstance",
@@ -336510,7 +337939,7 @@
           "type": "dropdown",
           "required": false,
           "title": "Background Refresh Interval",
-          "description": "Target API refresh cadence for Status, Menu Bar and Widgets (drives the adapter cache TTL). Platform floors: Status/Menu Bar re-run every 1m, Widgets every 5m — longer values reduce API calls; shorter values only speed up the Menu Bar (its process stays alive).",
+          "description": "Target API refresh cadence for Status, Menu Bar and Widgets (drives the adapter cache TTL). Widgets re-render every 1m but self-pull at most every 2m (floor); foreground commands update widget cards on the next render tick. Longer values reduce API calls; shorter values only speed up the Menu Bar (its process stays alive).",
           "default": "1m",
           "data": [
             {
@@ -347449,7 +348878,7 @@
         "chrismessina",
         "showbiz0",
         "RUSRUSHB",
-        "volkmar_eich",
+        "LagaV",
         "victorhugoguimaraes"
       ],
       "categories": [
@@ -347499,15 +348928,6 @@
         }
       ],
       "preferences": [
-        {
-          "name": "useVoz",
-          "type": "checkbox",
-          "title": "Local Transcription",
-          "label": "Use Voz when subtitles are unavailable",
-          "description": "Download audio and transcribe it in the spoken language. Requires Apple Silicon and the Desert Ant CLI (brew install desert-ant-labs/tap/desertant).",
-          "required": false,
-          "default": false
-        },
         {
           "name": "downloadPath",
           "title": "Download Path",
@@ -347640,6 +349060,15 @@
           "label": "Remux streams without re-encoding (faster, recommended)",
           "default": true,
           "required": false
+        },
+        {
+          "name": "useVoz",
+          "type": "checkbox",
+          "title": "Local Transcription",
+          "label": "Use Voz when subtitles are unavailable",
+          "description": "Download audio and transcribe it in the spoken language. Requires Apple Silicon and the Desert Ant CLI (brew install desert-ant-labs/tap/desertant).",
+          "required": false,
+          "default": false
         },
         {
           "name": "verboseLogging",
