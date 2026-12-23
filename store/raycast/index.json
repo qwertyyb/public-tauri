@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T22:59:50.803Z",
+  "generatedAt": "2026-12-23T22:52:42.161Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "6b8f4797a241fc776c8eff7058aadf28702f25c1"
+    "commit": "8fe58f6624e9fc39685d9729c4bc768818efb592"
   },
-  "count": 3938,
+  "count": 3942,
   "extensions": [
     {
       "name": "0x0",
@@ -4789,7 +4789,8 @@
         "laughing",
         "ridemountainpig",
         "baller_jay",
-        "carneiro"
+        "carneiro",
+        "dmitri_moscoglo"
       ],
       "categories": [
         "Productivity"
@@ -11173,6 +11174,14 @@
         }
       ],
       "preferences": [
+        {
+          "name": "host",
+          "type": "textfield",
+          "required": false,
+          "title": "AnkiConnect Host",
+          "description": "Hostname or IP address without a protocol or port. Defaults to 127.0.0.1.",
+          "placeholder": "127.0.0.1"
+        },
         {
           "name": "port",
           "type": "textfield",
@@ -18611,7 +18620,7 @@
         {
           "name": "ardiaPath",
           "title": "Ardia CLI Path",
-          "description": "Optional. Absolute path to the ardia binary; auto-detected in ~/.local/bin, /opt/homebrew/bin and /usr/local/bin.",
+          "description": "Optional. Absolute path to the ardia binary; auto-detected in ~/.local/bin, /opt/homebrew/bin, /usr/local/bin, Ardia's own application support folder and your shell's PATH.",
           "type": "textfield",
           "required": false,
           "placeholder": "/Users/you/.local/bin/ardia"
@@ -19240,8 +19249,8 @@
         },
         {
           "name": "chunkColumns",
-          "title": "Fallback Chunk Columns",
-          "description": "Used by the native mosaic fallback, and by the heatmap when its image cannot be rendered.",
+          "title": "Chunk Heatmap Columns",
+          "description": "Number of columns used by the PNG chunk heatmap.",
           "type": "dropdown",
           "required": false,
           "default": "48",
@@ -44531,14 +44540,6 @@
           "required": true
         },
         {
-          "name": "preservePunctuation",
-          "type": "checkbox",
-          "default": false,
-          "description": "Check this option to preserve punctuation marks in their original positions when changing case. This option is only available for Lower Case and Upper Case.",
-          "label": "Preserve Punctuation",
-          "required": false
-        },
-        {
           "name": "popToRoot",
           "type": "checkbox",
           "default": false,
@@ -68317,7 +68318,7 @@
     {
       "name": "custom-ai-chat",
       "title": "Custom AI Chat",
-      "description": "Chat with OpenAI-compatible models using your own keys or local servers, test connections, track usage, and monitor models with widgets.",
+      "description": "Chat with OpenAI-compatible models using your own keys or local servers, translate selected text, test connections, track usage, and view model widgets.",
       "icon": "extension-icon.png",
       "author": "FTSzw",
       "contributors": [],
@@ -68351,6 +68352,30 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "manage-commands",
+          "title": "Manage Commands",
+          "description": "Configure Ask AI and selected text commands.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ai-translate",
+          "title": "AI Translate",
+          "description": "Translate the selected text with your own AI model.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ai-translate-in-place",
+          "title": "AI Translate in Place",
+          "description": "Replace the selected text with its translation.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
         }
       ],
       "preferences": [
@@ -68381,64 +68406,6 @@
             {
               "title": "3 days",
               "value": "3d"
-            }
-          ]
-        },
-        {
-          "name": "defaultView",
-          "title": "Default Layout",
-          "description": "Which layout opens on start.",
-          "type": "dropdown",
-          "required": false,
-          "default": "last",
-          "data": [
-            {
-              "title": "All Chats",
-              "value": "list"
-            },
-            {
-              "title": "Single Chat",
-              "value": "detail"
-            },
-            {
-              "title": "Last used",
-              "value": "last"
-            }
-          ]
-        },
-        {
-          "name": "normalLaunchMode",
-          "title": "Launch Behavior",
-          "description": "Conversation to open when launched without a question.",
-          "type": "dropdown",
-          "required": false,
-          "default": "last",
-          "data": [
-            {
-              "title": "Last used",
-              "value": "last"
-            },
-            {
-              "title": "New Chat",
-              "value": "new"
-            }
-          ]
-        },
-        {
-          "name": "promptLaunchMode",
-          "title": "Question Launch Behavior",
-          "description": "Conversation to use when launched with a question.",
-          "type": "dropdown",
-          "required": false,
-          "default": "new",
-          "data": [
-            {
-              "title": "New Chat",
-              "value": "new"
-            },
-            {
-              "title": "Last used",
-              "value": "last"
             }
           ]
         },
@@ -108941,7 +108908,8 @@
       "contributors": [
         "omarshahine",
         "fengtianze",
-        "ridemountainpig"
+        "ridemountainpig",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -113211,7 +113179,8 @@
       "icon": "extension-icon.png",
       "author": "erykksc",
       "contributors": [
-        "gilitos92"
+        "gilitos92",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -121509,7 +121478,8 @@
         "JonathanXDR",
         "danilorequena",
         "danulqua",
-        "Fizzbow"
+        "Fizzbow",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools"
@@ -123319,7 +123289,8 @@
       "icon": "gmail.png",
       "author": "tonka3000",
       "contributors": [
-        "muhammadrizo"
+        "muhammadrizo",
+        "0xdhrv"
       ],
       "categories": [
         "Communication"
@@ -124627,6 +124598,51 @@
           "title": "Open Current Tab in Guest",
           "subtitle": "Google Chrome",
           "description": "Open the current active tab's URL in a new Chrome Guest window.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-to-clipboard",
+          "title": "Copy URL to Clipboard",
+          "subtitle": "Google Chrome",
+          "description": "Copy the URL of the active Chrome tab.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-title-as-link-to-clipboard",
+          "title": "Copy Title as Link to Clipboard",
+          "subtitle": "Google Chrome",
+          "description": "Copy the active Chrome tab as a Markdown and rich text link.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-all-tab-urls",
+          "title": "Copy All Tab URLs to Clipboard",
+          "subtitle": "Google Chrome",
+          "description": "Copy all URLs in the front Chrome window, one per line.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "copy-all-tabs-as-links",
+          "title": "Copy All Tabs as Links to Clipboard",
+          "subtitle": "Google Chrome",
+          "description": "Copy all tabs in the front Chrome window as a list of Markdown and rich text links.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-vertical-tab-sidebar",
+          "title": "Collapse Tabs",
+          "subtitle": "Google Chrome",
+          "description": "Collapse or expand the vertical tab sidebar in the front Chrome window.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -167881,6 +167897,40 @@
       ]
     },
     {
+      "name": "last-look",
+      "title": "Last Look",
+      "description": "Check a poster, PDF or carousel for dummy text, broken QR codes and links, and tight margins before you print or post it.",
+      "icon": "icon.png",
+      "author": "purv_taparia",
+      "contributors": [],
+      "categories": [
+        "Design Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/purv_taparia/last-look",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/last-look",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "check-files",
+          "title": "Check Selected Files",
+          "description": "Check the images or PDFs selected in Finder and list every phone number, date, name and link to confirm.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "lastfm",
       "title": "Last.fm",
       "description": "View your Last.fm now playing track, top and recent songs, top artists and albums, and show the current scrobble in the menu bar.",
@@ -171084,6 +171134,68 @@
           "subtitle": "Lichess.org",
           "description": "Play a game on Lichess.org",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "lidnight",
+      "title": "Lidnight",
+      "description": "Keep your Mac awake until AI tasks finish and see remaining Claude, Codex, Antigravity, and Kiro limits with reset times. Requires the Lidnight app.",
+      "icon": "command-icon.png",
+      "author": "dawon_lee",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dawon_lee/lidnight",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/lidnight",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "view-ai-limits",
+          "title": "View AI Limits",
+          "subtitle": "Lidnight",
+          "description": "View remaining Claude, Codex, Antigravity, and Kiro limits and reset times from Lidnight",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "start-keep-awake",
+          "title": "Start Keep Awake",
+          "subtitle": "Lidnight",
+          "description": "Keep your Mac awake with Lidnight for 30 minutes, 1 hour, or until AI tasks finish",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "stop-keep-awake",
+          "title": "Stop Keep Awake",
+          "subtitle": "Lidnight",
+          "description": "Stop Lidnight keep-awake and restore normal Mac sleep",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar-limits",
+          "title": "AI Limits Menu Bar",
+          "subtitle": "Lidnight",
+          "description": "Show your lowest remaining AI limit in the macOS menu bar",
+          "mode": "menu-bar",
           "keywords": [],
           "preferences": []
         }
@@ -200240,7 +200352,8 @@
         "iamyeizi",
         "aliaksandr_zhebit",
         "thewinger",
-        "esershnr"
+        "esershnr",
+        "0xdhrv"
       ],
       "categories": [
         "Communication",
@@ -216933,7 +217046,8 @@
       "icon": "icon.png",
       "author": "pernielsentikaer",
       "contributors": [
-        "nthnchng"
+        "nthnchng",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -216955,6 +217069,72 @@
           "name": "open-latest-url-from-clipboard",
           "title": "Open Latest URL from Clipboard",
           "description": "Opens the latest URL from your clipboard history",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "allowHttp",
+              "type": "checkbox",
+              "required": false,
+              "title": "Protocols to open",
+              "label": "HTTP",
+              "description": "Allow opening HTTP URLs",
+              "default": true
+            },
+            {
+              "name": "allowHttps",
+              "type": "checkbox",
+              "required": false,
+              "label": "HTTPS",
+              "description": "Allow opening HTTPS URLs",
+              "default": true
+            },
+            {
+              "name": "allowFtp",
+              "type": "checkbox",
+              "required": false,
+              "label": "FTP",
+              "description": "Allow opening FTP URLs",
+              "default": true
+            },
+            {
+              "name": "allowFile",
+              "type": "checkbox",
+              "required": false,
+              "label": "File",
+              "description": "Allow opening File URLs",
+              "default": true
+            },
+            {
+              "name": "allowMailto",
+              "type": "checkbox",
+              "required": false,
+              "label": "Mailto",
+              "description": "Allow opening Mailto URLs",
+              "default": true
+            },
+            {
+              "name": "allowTel",
+              "type": "checkbox",
+              "required": false,
+              "label": "Tel",
+              "description": "Allow opening Tel URLs",
+              "default": true
+            },
+            {
+              "name": "customSchemes",
+              "type": "textfield",
+              "required": false,
+              "title": "Custom URL Schemes",
+              "description": "Comma-separated app deep-link schemes to also allow, e.g. obsidian, slack, vscode",
+              "placeholder": "obsidian, slack, vscode"
+            }
+          ]
+        },
+        {
+          "name": "open-selected-url",
+          "title": "Open Selected URL",
+          "description": "Open the URL selected in the frontmost app",
           "mode": "no-view",
           "keywords": [],
           "preferences": [
@@ -224430,6 +224610,59 @@
           "required": false,
           "default": false,
           "label": "Paste Link into frontmost app"
+        }
+      ]
+    },
+    {
+      "name": "paced-email",
+      "title": "Paced Email",
+      "description": "Create email aliases, burner addresses, and newsletter digests that forward to your existing inbox daily, weekly, monthly, or immediately.",
+      "icon": "paced-email.png",
+      "author": "xmok",
+      "contributors": [],
+      "categories": [
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xmok/paced-email",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/paced-email",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "accounts-inboxes-users-domains",
+          "title": "Accounts, Inboxes, Users, Domains",
+          "subtitle": "Paced Email",
+          "description": "List all your accounts and manage inboxes",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "current-user",
+          "title": "Current User",
+          "subtitle": "Paced Email",
+          "description": "Fetch information about the current user",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "api_token",
+          "description": "API Token",
+          "title": "API Token",
+          "placeholder": "pt_secret_xx...xX",
+          "required": true,
+          "type": "password"
         }
       ]
     },
@@ -256737,7 +256970,8 @@
         "luiscarlospando",
         "janrokita",
         "lemikeone",
-        "twio142"
+        "twio142",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -256878,9 +257112,9 @@
           "type": "checkbox",
           "required": false,
           "title": "Collections",
-          "description": "Always use the last selected collection instead of All Bookmarks.",
+          "description": "Remember the last browsing filter and the last collection used to save bookmarks separately.",
           "default": false,
-          "label": "Use always the last selected collection"
+          "label": "Use the last selected collection"
         },
         {
           "name": "additionalItemToDisplayInList",
@@ -270228,7 +270462,9 @@
       "description": "Find and manage local Git repositories: open them in your editor, terminal or browser, mark favorites, and view commits, branches, contributors and status.",
       "icon": "extension-icon.png",
       "author": "francesco_mecchi",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Productivity",
         "Developer Tools"
@@ -270310,9 +270546,9 @@
         },
         {
           "type": "checkbox",
-          "label": "Enable Projects Caching",
+          "label": "Remember Repositories Between Launches",
           "name": "enableProjectsCaching",
-          "description": "Enable caching of projects to avoid scanning directories every time (you can clear it by using the \"Clear Cache\" command)",
+          "description": "Show the last known repositories and Git status instantly when the command opens, while they are refreshed in the background",
           "required": true,
           "default": true
         },
@@ -270337,6 +270573,22 @@
           "label": "Show Git Info",
           "name": "showGitInfoInList",
           "description": "Display Git status, ahead/behind, upstream, and recent-open indicators in the repository list. Filters still work when this is disabled.",
+          "required": false,
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "label": "Include Git Worktrees",
+          "name": "includeWorktrees",
+          "description": "Show Git worktrees (folders created with `git worktree add`) found in the projects folder, marked with their own icon and tag",
+          "required": false,
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "label": "Include Git Submodules",
+          "name": "includeSubmodules",
+          "description": "Look for checked-out submodules declared in each repository's .gitmodules and show them next to their superproject",
           "required": false,
           "default": true
         },
@@ -275604,7 +275856,8 @@
         "adrenalin",
         "jsonMartin",
         "Berenger",
-        "marckohlbrugge"
+        "marckohlbrugge",
+        "0xdhrv"
       ],
       "categories": [
         "Applications",
@@ -275728,6 +275981,15 @@
           "title": "Add to Reading List",
           "subtitle": "Safari",
           "description": "Add the current Safari tab to your Reading List",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-clipboard-to-reading-list",
+          "title": "Add Clipboard URL to Reading List",
+          "subtitle": "Safari",
+          "description": "Add a web address from the clipboard to your Reading List",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -278535,7 +278797,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "version": "1.1.0",
       "storeUrl": "https://www.raycast.com/bix/screen-sharing-recents",
       "source": {
@@ -289056,7 +289320,8 @@
       "author": "comoser",
       "contributors": [
         "pernielsentikaer",
-        "miguel-felix1"
+        "miguel-felix1",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -310588,10 +310853,12 @@
     {
       "name": "supernova",
       "title": "Supernova",
-      "description": "Search your Supernova design system tokens, components, assets and documentation, and switch between design systems.",
+      "description": "Access your design system and everything that comes with it - Tokens, Assets, Components, even your entire documentation site. Use what you find directly in your tools, without switching context.",
       "icon": "command-icon.png",
       "author": "JiriTrecak",
-      "contributors": [],
+      "contributors": [
+        "xmok"
+      ],
       "categories": [
         "Design Tools",
         "Developer Tools",
@@ -310599,7 +310866,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/JiriTrecak/supernova",
       "source": {
         "type": "github-monorepo",
@@ -366268,6 +366537,68 @@
       "preferences": []
     },
     {
+      "name": "yapkin",
+      "title": "Yapkin",
+      "description": "Save words and phrases as Yapkin language flashcards, browse your deck and see what's due, with a Yapkin account and API key.",
+      "icon": "extension-icon.png",
+      "author": "yapkin",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/yapkin/yapkin",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/yapkin",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "save-flashcard",
+          "title": "Save Flashcard",
+          "subtitle": "Yapkin",
+          "description": "Save a word or phrase with its meaning to your Yapkin flashcards. Selected text is filled in for you.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-flashcards",
+          "title": "Browse Flashcards",
+          "subtitle": "Yapkin",
+          "description": "Search the flashcards in your Yapkin deck.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "due-flashcards",
+          "title": "Due Flashcards",
+          "subtitle": "Yapkin",
+          "description": "See how many Yapkin flashcards are due for review.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "Create one at learn.yapkin.app, under Settings, then API keys.",
+          "type": "password",
+          "required": true,
+          "placeholder": "yk_live_..."
+        }
+      ]
+    },
+    {
       "name": "yaps",
       "title": "Yaps Memory",
       "description": "Search your local Yaps memory vault on Mac, view or copy notes, and save clipboard text as Markdown notes.",
@@ -368017,6 +368348,44 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "quick-search",
+          "title": "Quick Search",
+          "subtitle": "YouTube",
+          "description": "Search YouTube in your browser with suggestions and no API key",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "showSuggestions",
+              "title": "Search Suggestions",
+              "label": "Show Google Suggestions",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "description": "Send the text you type to Google for YouTube suggestions. Browser searches work without suggestions."
+            }
+          ]
+        },
+        {
+          "name": "search-selected-text",
+          "title": "Search Selected Text",
+          "subtitle": "YouTube",
+          "description": "Search YouTube in your browser using the selected text",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "useClipboardFallback",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "title": "Search Input",
+              "label": "Use Clipboard Fallback",
+              "description": "Read the clipboard only when no text is selected."
+            }
+          ]
         }
       ],
       "preferences": [
@@ -368025,8 +368394,8 @@
           "type": "password",
           "title": "API Key",
           "placeholder": "Your YouTube enabled Google API key",
-          "required": true,
-          "description": "YouTube enabled Google API key"
+          "required": false,
+          "description": "Required for video, channel, live stream and popular video commands and AI tools. Browser searches work without a key."
         },
         {
           "name": "view",
@@ -368102,6 +368471,15 @@
           "required": false,
           "default": true,
           "description": "Show recent channels in the channel search."
+        },
+        {
+          "name": "rememberSearchHistory",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Browser Search",
+          "label": "Remember Search History",
+          "description": "Save opened browser searches locally and show them in Quick Search."
         }
       ]
     },
