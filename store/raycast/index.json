@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T22:52:42.161Z",
+  "generatedAt": "2026-12-24T22:46:48.403Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "8fe58f6624e9fc39685d9729c4bc768818efb592"
+    "commit": "5a2f945e0a90333efadb897ece2d6c71bebdec82"
   },
-  "count": 3942,
+  "count": 3943,
   "extensions": [
     {
       "name": "0x0",
@@ -4790,7 +4790,8 @@
         "ridemountainpig",
         "baller_jay",
         "carneiro",
-        "dmitri_moscoglo"
+        "dmitri_moscoglo",
+        "Madamak"
       ],
       "categories": [
         "Productivity"
@@ -7347,7 +7348,9 @@
       "contributors": [],
       "categories": [],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/siddharthsharma94/airport",
       "source": {
         "type": "github-monorepo",
@@ -10091,7 +10094,8 @@
       "author": "gstvds",
       "contributors": [
         "mike_dloss",
-        "ceyhuncicek"
+        "ceyhuncicek",
+        "hugomarfani"
       ],
       "categories": [
         "System"
@@ -37501,7 +37505,7 @@
     {
       "name": "browser-history",
       "title": "Browser History",
-      "description": "Search browser history across Chrome, Firefox, Safari, Edge, Brave, Vivaldi, Arc, Opera, Orion and more, and open results in any browser.",
+      "description": "Search browser history across Chrome, Firefox, Safari, Edge, Brave, Vivaldi, Arc, Opera, Orion, Zen and more, and open results in any browser.",
       "icon": "icon.png",
       "author": "crisboarna",
       "contributors": [
@@ -37601,6 +37605,10 @@
                 {
                   "title": "ChatGPT Atlas",
                   "value": "ChatGPTAtlas"
+                },
+                {
+                  "title": "Zen",
+                  "value": "Zen"
                 }
               ]
             },
@@ -37678,6 +37686,10 @@
                 {
                   "title": "ChatGPT Atlas",
                   "value": "ChatGPTAtlas"
+                },
+                {
+                  "title": "Zen",
+                  "value": "Zen"
                 }
               ]
             },
@@ -37813,6 +37825,14 @@
               "label": "ChatGPT Atlas"
             },
             {
+              "name": "enableZen",
+              "type": "checkbox",
+              "required": false,
+              "description": "Enable Zen history to show up in results",
+              "default": false,
+              "label": "Zen"
+            },
+            {
               "name": "profilePathChrome",
               "type": "textfield",
               "required": false,
@@ -37931,6 +37951,13 @@
               "title": "ChatGPT Atlas Profile Path",
               "description": "Path to ChatGPT Atlas profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/com.openai.atlas/browser-data/host/Default",
               "placeholder": "/Users/username/Library/Application Support/com.openai.atlas/browser-data/host/Default"
+            },
+            {
+              "name": "profilePathZen",
+              "type": "directory",
+              "required": false,
+              "title": "Zen Profile Path",
+              "description": "Path to Zen profile folder. Leave empty to use the most recently updated default profile. Located in /Users/username/Library/Application Support/zen/Profiles"
             }
           ]
         }
@@ -47766,13 +47793,17 @@
       "description": "Convert Simplified Chinese to Traditional Chinese and back, or convert Chinese characters to Pinyin, from selected text or clipboard.",
       "icon": "extension-icon.png",
       "author": "koinzhang",
-      "contributors": [],
+      "contributors": [
+        "madeyexz"
+      ],
       "categories": [
         "Communication",
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/koinzhang/chinese-character",
       "source": {
         "type": "github-monorepo",
@@ -57468,6 +57499,14 @@
           "required": false,
           "default": false,
           "label": "Allow screen saver"
+        },
+        {
+          "name": "allowDisplaySleepWhenLocked",
+          "description": "Let the display sleep while the screen is locked, after the delay set in System Settings > Lock Screen. Only applies with Prevent display sleep. This option is not supported on Windows and will have no effect",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "label": "Allow display sleep when locked"
         },
         {
           "name": "preventSystem",
@@ -123914,10 +123953,19 @@
         {
           "name": "apiKey",
           "title": "Google Books API Key",
-          "description": "Optional API key for Google Books. Get one free at https://console.cloud.google.com/apis/credentials (enable the Books API). Without a key, requests share a global quota and may be rate-limited.",
+          "description": "A free key from Google Cloud with the Books API enabled.",
           "type": "password",
-          "required": false,
+          "required": true,
           "placeholder": "AIza..."
+        },
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -124871,7 +124919,8 @@
       "contributors": [
         "edomora97",
         "hisomura",
-        "m-gentil"
+        "m-gentil",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -138727,7 +138776,9 @@
       "description": "Browse your Hevy workouts and routines with their exercises and sets, and ask Raycast AI about your training.",
       "icon": "hevy.png",
       "author": "clins1994",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Data",
         "Fun",
@@ -139690,7 +139741,8 @@
       "contributors": [
         "pernielsentikaer",
         "dany",
-        "radouane-tamouss"
+        "radouane-tamouss",
+        "Go287"
       ],
       "categories": [
         "Productivity"
@@ -140769,7 +140821,8 @@
         "techmaved",
         "mattiacolombomc",
         "mateus_badalotti",
-        "tioan"
+        "tioan",
+        "0xdhrv"
       ],
       "categories": [
         "Other"
@@ -145827,7 +145880,8 @@
       "icon": "command-icon.png",
       "author": "mohamedk1",
       "contributors": [
-        "ridemountainpig"
+        "ridemountainpig",
+        "0xdhrv"
       ],
       "categories": [
         "Data"
@@ -146246,10 +146300,15 @@
       "description": "Search images on the web with the Google Custom Search API and preview, open or copy image results.",
       "icon": "extension-icon.png",
       "author": "talha_balaj",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/talha_balaj/image-search",
       "source": {
         "type": "github-monorepo",
@@ -146274,6 +146333,14 @@
           "required": true,
           "title": "API Key",
           "description": "API Key for Google Image Search (https://console.cloud.google.com/apis/credentials)"
+        },
+        {
+          "name": "searchOnEnter",
+          "type": "checkbox",
+          "required": false,
+          "label": "Search only when I press Enter",
+          "description": "Wait for Enter before using a Google search request.",
+          "default": false
         },
         {
           "name": "cxId",
@@ -171143,7 +171210,7 @@
     {
       "name": "lidnight",
       "title": "Lidnight",
-      "description": "Keep your Mac awake until AI tasks finish and see remaining Claude, Codex, Antigravity, and Kiro limits with reset times. Requires the Lidnight app.",
+      "description": "Keep your Mac awake until AI tasks finish and see remaining Claude, Codex, and Antigravity limits with reset times. Requires the Lidnight app.",
       "icon": "command-icon.png",
       "author": "dawon_lee",
       "contributors": [],
@@ -171167,7 +171234,7 @@
           "name": "view-ai-limits",
           "title": "View AI Limits",
           "subtitle": "Lidnight",
-          "description": "View remaining Claude, Codex, Antigravity, and Kiro limits and reset times from Lidnight",
+          "description": "View remaining Claude, Codex, and Antigravity limits and reset times from Lidnight",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -199644,7 +199711,9 @@
       "description": "Control Music Assistant players: play, skip, set volume, group speakers, browse your library and queue, and show the current song in the menu bar.",
       "icon": "logo.png",
       "author": "yoerivd",
-      "contributors": [],
+      "contributors": [
+        "tony_gauderman"
+      ],
       "categories": [
         "Media"
       ],
@@ -222137,7 +222206,7 @@
         {
           "name": "agentFilter",
           "title": "Agent Types",
-          "description": "Which panes count as agents, in List All Agents and in the root search subtitle alike.",
+          "description": "Which panes count as agents, in List All Agents, in the root search subtitle and in the widget alike.",
           "type": "dropdown",
           "required": false,
           "default": "all-agents",
@@ -222827,12 +222896,17 @@
       "description": "Search the Old School RuneScape (OSRS) Wiki and open relevant articles.",
       "icon": "extension-icon.png",
       "author": "luizkc",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/luizkc/osrs-wiki",
       "source": {
         "type": "github-monorepo",
@@ -237299,6 +237373,67 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "pknic",
+      "title": "PKNIC",
+      "description": "View your domains or run a lookup for a new domain in PKNIC.",
+      "icon": "extension_icon.png",
+      "author": "xmok",
+      "contributors": [],
+      "categories": [
+        "Data"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/xmok/pknic",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/pknic",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "lookup-domain",
+          "title": "Lookup Domain",
+          "subtitle": "PKNIC",
+          "description": "Search for a new domain, or check status of your domain",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "my-domains",
+          "title": "My Domains",
+          "subtitle": "PKNIC",
+          "description": "View your domains",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "username",
+          "title": "Username",
+          "placeholder": "username",
+          "type": "textfield",
+          "required": true,
+          "description": "PKNIC Username"
+        },
+        {
+          "name": "password",
+          "title": "Password",
+          "placeholder": "password",
+          "type": "password",
+          "required": true,
+          "description": "PKNIC Password"
+        }
+      ]
     },
     {
       "name": "placeholder",
@@ -263329,7 +263464,17 @@
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "verboseLogging",
+          "title": "Debug Logging",
+          "label": "Enable extra diagnostics in the console",
+          "description": "Show detailed logs in the console for debugging.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
     },
     {
       "name": "raydoom",
@@ -272185,7 +272330,6 @@
           "description": "Create a Rex session on this Mac or another host, in a folder you choose or a new one, and open it.",
           "mode": "view",
           "keywords": [],
-          "icon": "new-session.png",
           "preferences": []
         },
         {
@@ -272194,7 +272338,6 @@
           "description": "Open a tab in one of your Rex sessions, with the first of your New Tab Commands typed into it.",
           "mode": "view",
           "keywords": [],
-          "icon": "new-tab.png",
           "preferences": []
         },
         {
@@ -272203,7 +272346,6 @@
           "description": "Add another Mac's Rex server as a host, by address or pairing link.",
           "mode": "view",
           "keywords": [],
-          "icon": "add-remote-host.png",
           "preferences": []
         },
         {
@@ -272212,7 +272354,6 @@
           "description": "Preview Rex's themes and choose the ones it uses in light and dark appearance.",
           "mode": "view",
           "keywords": [],
-          "icon": "change-theme.png",
           "preferences": []
         },
         {
@@ -272221,7 +272362,6 @@
           "description": "Check that Rex is installed and running, and fix what is missing.",
           "mode": "view",
           "keywords": [],
-          "icon": "doctor.png",
           "preferences": []
         },
         {
@@ -281587,7 +281727,8 @@
         "ridemountainpig",
         "janosorcsik",
         "Spike_B",
-        "kidonng"
+        "kidonng",
+        "0xdhrv"
       ],
       "categories": [
         "Web"
@@ -292953,7 +293094,7 @@
     {
       "name": "slashtype",
       "title": "Slashtype",
-      "description": "Search, paste, and create Slashtype snippets or import Raycast snippets for free, with cross-Mac and team sync on paid plans.",
+      "description": "Search, paste, and create Slashtype snippets or import Raycast snippets for free, with cross-computer and team sync on paid plans.",
       "icon": "extension-icon.png",
       "author": "slashtype",
       "contributors": [],
@@ -292964,7 +293105,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/slashtype/slashtype",
       "source": {
@@ -292994,7 +293136,7 @@
           "name": "create-snippet",
           "title": "Create Snippet",
           "subtitle": "Slashtype",
-          "description": "Add a snippet to your Slashtype library, so every Mac you connected types it.",
+          "description": "Add a snippet to your Slashtype library, so every Mac or Windows PC you connected types it.",
           "mode": "view",
           "keywords": [
             "new snippet",
@@ -313357,7 +313499,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/loris/synology-download-station",
       "source": {
         "type": "github-monorepo",
@@ -328139,6 +328283,14 @@
           "preferences": []
         },
         {
+          "name": "customize-break-screen",
+          "title": "Customize Break Screen",
+          "description": "Change the colors, font and layout of the break screen with a live preview.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "toggle-pause",
           "title": "Pause or Resume Timeouts",
           "description": "Pause all breaks for the configured duration, or resume them.",
@@ -328277,14 +328429,18 @@
         "pernielsentikaer",
         "lokot0k",
         "mitchwu",
-        "a-laughlin"
+        "a-laughlin",
+        "madeyexz",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/ThatNerd/timers",
       "source": {
         "type": "github-monorepo",
@@ -328541,6 +328697,15 @@
           "description": "Whether or not to show the timer or stopwatch title in the menu bar.",
           "label": "Show title",
           "default": true
+        },
+        {
+          "name": "hideTimerSeconds",
+          "type": "checkbox",
+          "required": false,
+          "title": "Timer Menu Bar",
+          "description": "Show rounded-up minutes until less than one minute remains. Stopwatches are unaffected.",
+          "label": "Show seconds only in the final minute",
+          "default": false
         },
         {
           "name": "copyOnSwStop",
@@ -331054,6 +331219,14 @@
               "type": "checkbox",
               "label": "Hide menu bar count",
               "description": "When enabled, the number of tasks in the menu bar won't be shown.",
+              "default": false,
+              "required": false
+            },
+            {
+              "name": "showZeroCount",
+              "type": "checkbox",
+              "label": "Show zero instead of confetti",
+              "description": "Show 0 instead of 🎉 when the menu bar task count is visible and there are no tasks.",
               "default": false,
               "required": false
             },
@@ -363289,7 +363462,9 @@
       "description": "Open WordPress installations hosted on WP Engine using a WP Engine account with API access.",
       "icon": "extension-icon.png",
       "author": "dahirwarsame",
-      "contributors": [],
+      "contributors": [
+        "olafvanmidden"
+      ],
       "categories": [
         "Developer Tools",
         "Web"
