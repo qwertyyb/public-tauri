@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T22:46:48.403Z",
+  "generatedAt": "2026-12-25T22:47:08.270Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "5a2f945e0a90333efadb897ece2d6c71bebdec82"
+    "commit": "0e1b9f8115345d504a951a6684accab8d26a8207"
   },
-  "count": 3943,
+  "count": 3942,
   "extensions": [
     {
       "name": "0x0",
@@ -40181,7 +40181,8 @@
       "author": "fuksman",
       "contributors": [
         "pernielsentikaer",
-        "tonka3000"
+        "tonka3000",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -54369,7 +54370,8 @@
       "icon": "cloudinary-512x512-rounded.png",
       "author": "colbyfayock",
       "contributors": [
-        "xmok"
+        "xmok",
+        "0xdhrv"
       ],
       "categories": [
         "Media",
@@ -54377,7 +54379,9 @@
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/colbyfayock/cloudinary",
       "source": {
         "type": "github-monorepo",
@@ -54415,6 +54419,15 @@
         }
       ],
       "preferences": [
+        {
+          "name": "copyAfterUpload",
+          "title": "Uploads",
+          "type": "checkbox",
+          "label": "Copy URL after upload",
+          "description": "Copy the original secure URL after uploading an image from the clipboard or a URL.",
+          "required": false,
+          "default": false
+        },
         {
           "name": "cloudinaryCloudName",
           "title": "Cloudinary Cloud Name",
@@ -94034,7 +94047,8 @@
       "contributors": [
         "maxdavid",
         "sinasab",
-        "pernielsentikaer"
+        "pernielsentikaer",
+        "0xdhrv"
       ],
       "categories": [
         "System",
@@ -109013,13 +109027,17 @@
           "type": "checkbox"
         },
         {
-          "default": "newWindow",
-          "description": "Choose how folders open in Finder: a new window, a new tab of the frontmost window, or the current tab of the frontmost window",
+          "default": "system",
+          "description": "Open folders in the default macOS file manager or choose a specific Finder window or tab behavior.",
           "name": "openBehaviour",
           "required": false,
           "title": "Open Behavior",
           "type": "dropdown",
           "data": [
+            {
+              "title": "Open in Default File Manager",
+              "value": "system"
+            },
             {
               "title": "Open in New Finder Window",
               "value": "newWindow"
@@ -188224,11 +188242,20 @@
           ]
         },
         {
+          "name": "useCurrentLocation",
+          "type": "checkbox",
+          "label": "Use Current Location",
+          "title": "Location",
+          "description": "Use your approximate current location from macOS Location Services instead of the configured address or coordinates",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "cityName",
           "type": "textfield",
           "title": "Address",
-          "description": "Address. If you need more precise weather data, you can fill in the latitude and longitude in the Preferences Page of the command",
-          "required": true,
+          "description": "Used when Use Current Location is off. Optional latitude and longitude preferences take precedence when both are set.",
+          "required": false,
           "placeholder": "Pennsylvania Avenue NW, Washington, DC"
         },
         {
@@ -209244,85 +209271,6 @@
         }
       ],
       "preferences": []
-    },
-    {
-      "name": "notis",
-      "title": "Ask Notis",
-      "description": "Send messages to Notis, the AI assistant for your Notion workspace, view your message history and get answers in the menu bar.",
-      "icon": "icon.png",
-      "author": "mindtheflo",
-      "contributors": [],
-      "categories": [
-        "Productivity",
-        "Communication"
-      ],
-      "license": "MIT",
-      "platforms": [],
-      "storeUrl": "https://www.raycast.com/mindtheflo/notis",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/notis",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "send-message",
-          "title": "Send Messages to Notis",
-          "subtitle": "Notis",
-          "description": "Send a message to Notis",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "history",
-          "title": "View Notis Messages History",
-          "subtitle": "Notis",
-          "description": "See your past messages to Notis",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "menu-bar-command",
-          "title": "Notis Menu Bar",
-          "subtitle": "Notis",
-          "description": "Monitor Notis answer in the menu bar",
-          "mode": "menu-bar",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": [
-        {
-          "name": "apiKey",
-          "title": "API Key",
-          "description": "Ask Notis for your API key and enter it here",
-          "type": "password",
-          "required": true
-        },
-        {
-          "name": "autoPlayAudio",
-          "title": "Auto-play Audio Responses",
-          "label": "Auto-play Audio Responses",
-          "description": "You'll need FFmpeg installed to use this feature.",
-          "type": "checkbox",
-          "default": true,
-          "required": false,
-          "enablesPreferences": [
-            "ffmpegPath"
-          ]
-        },
-        {
-          "name": "ffmpegPath",
-          "title": "FFmpeg Path",
-          "description": "Custom path to FFmpeg executable if it's not in your system PATH. Leave empty to use default system installation.",
-          "type": "textfield",
-          "placeholder": "/usr/local/bin/ffmpeg",
-          "required": false
-        }
-      ]
     },
     {
       "name": "notra",
@@ -285907,7 +285855,8 @@
         "anirudh_gupta",
         "pernielsentikaer",
         "sataros",
-        "just_me"
+        "just_me",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools"
@@ -324063,7 +324012,8 @@
       "author": "ABukSwienty",
       "contributors": [
         "YourMCGeek",
-        "mbuvarp"
+        "mbuvarp",
+        "0xdhrv"
       ],
       "categories": [
         "Web",
@@ -324433,7 +324383,8 @@
         "janosorcsik",
         "faridrashidi",
         "pernielsentikaer",
-        "danielhaven"
+        "danielhaven",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -324503,7 +324454,17 @@
           "description": "Create to-dos in any list",
           "mode": "view",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "defaultToday",
+              "title": "New To-Dos",
+              "type": "checkbox",
+              "label": "Default to Today",
+              "description": "Select Today when no date or list was supplied.",
+              "required": false,
+              "default": false
+            }
+          ]
         },
         {
           "name": "add-new-project",
@@ -342773,7 +342734,8 @@
         "pernielsentikaer",
         "xilopaint",
         "xmok",
-        "muhammadrizo"
+        "muhammadrizo",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -345875,7 +345837,8 @@
       "author": "pernielsentikaer",
       "contributors": [
         "zhenpewu",
-        "xilopaint"
+        "xilopaint",
+        "0xdhrv"
       ],
       "categories": [
         "Web",
