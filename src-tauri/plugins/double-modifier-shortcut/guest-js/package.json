@@ -17,7 +17,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@tauri-apps/api": "^2.10.1"
+    "@tauri-apps/api": "^2.13.0"
   },
   "peerDependencies": {
     "@public-tauri/api": "workspace:^"

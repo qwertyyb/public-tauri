@@ -42,10 +42,21 @@ export default definePlugin(() => ({
     }
     console.log('webview set ignore cursor events and simple fullscreen');
     setTimeout(async () => {
-      console.log('destroying webview');
-      await instance.destroy();
-      webview = null;
-      console.log('webview destroyed');
+      console.log('closing webview');
+      try {
+        await instance.setSimpleFullscreen(false);
+      } catch (err) {
+        console.log('error exiting simple fullscreen', err);
+      }
+      const destroyed = new Promise<void>((resolve) => {
+        instance.once('tauri://destroyed', () => resolve());
+      });
+      await instance.close();
+      await destroyed;
+      if (webview === instance) {
+        webview = null;
+      }
+      console.log('webview closed');
     }, 6000);
   },
 }));
