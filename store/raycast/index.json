@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T01:47:17.431Z",
+  "generatedAt": "2026-12-29T23:32:26.339Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "92a26f6bd3c00427bc8f2eb950c7be054b77c5e6"
+    "commit": "1adfc303454bd229799c4da6ce096d21690eca1e"
   },
-  "count": 3988,
+  "count": 3989,
   "extensions": [
     {
       "name": "0x0",
@@ -32321,7 +32321,8 @@
         "edobry",
         "just_me",
         "zf_x",
-        "deivi_perdomo"
+        "deivi_perdomo",
+        "chupi"
       ],
       "categories": [
         "Security"
@@ -38002,6 +38003,14 @@
           "title": "Secondary Browser",
           "description": "Optional second browser. When set, an extra action (⌥ + ↵) opens the bookmark in this browser.",
           "required": false
+        },
+        {
+          "name": "faviconService",
+          "title": "Custom Favicon Service URL",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "https://icons.example.com/icon",
+          "description": "Optional Besticon endpoint. Sends complete public bookmark URLs, including query strings, to this service. Only use a service you trust."
         }
       ]
     },
@@ -42477,7 +42486,7 @@
     {
       "name": "capture-quick-notes",
       "title": "Capture - Quick Notes",
-      "description": "Add, search, archive and delete notes in the Capture app on Mac, save the clipboard as a note, and create lists. Requires Capture 3.4.1 or later.",
+      "description": "Add, search, restore and delete notes in the Capture app on Mac, save the clipboard as a note, and create lists. Requires Capture 3.11 or later.",
       "icon": "extension-icon.png",
       "author": "furkansimsir",
       "contributors": [],
@@ -42523,7 +42532,7 @@
         {
           "name": "search-captures",
           "title": "Search Captures",
-          "description": "Search, open, archive, and delete Capture items",
+          "description": "Search, open, restore, and delete Capture items",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -42541,7 +42550,7 @@
         {
           "name": "cliPath",
           "title": "CLI Path",
-          "description": "Path to the capture-cli executable bundled with Capture 3.4.1 or later.",
+          "description": "Path to the capture-cli executable bundled with Capture 3.11 or later.",
           "type": "textfield",
           "required": true,
           "default": "/Applications/Capture.app/Contents/Helpers/CaptureCLI.app/Contents/MacOS/capture-cli"
@@ -53770,7 +53779,8 @@
         "xmok",
         "pcamminadi",
         "riccardogiorato",
-        "tony_gauderman"
+        "tony_gauderman",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -55466,7 +55476,9 @@
       "description": "Search and switch cmux terminal workspaces and surfaces (tabs), create new workspaces and jump to the latest notification on your Mac.",
       "icon": "extension-icon.png",
       "author": "steve_occhipinti",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Developer Tools"
       ],
@@ -69818,13 +69830,17 @@
       "icon": "command-icon.png",
       "author": "mblode",
       "contributors": [
-        "karsten_brusch"
+        "karsten_brusch",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/mblode/cyberchef",
       "source": {
         "type": "github-monorepo",
@@ -83805,7 +83821,8 @@
       "icon": "command-icon.png",
       "author": "stelo",
       "contributors": [
-        "srikirank"
+        "srikirank",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools",
@@ -83813,7 +83830,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/stelo/diskutil",
       "source": {
         "type": "github-monorepo",
@@ -88665,6 +88684,14 @@
           "title": "Toggle Deletion Behavior",
           "description": "Toggle between moving downloads to Trash and permanently deleting them",
           "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "move-latest-download",
+          "title": "Move Latest Download",
+          "description": "Move the latest download to a folder you choose",
+          "mode": "view",
           "keywords": [],
           "preferences": []
         }
@@ -93741,7 +93768,7 @@
           "name": "open-project",
           "title": "Open Project",
           "subtitle": "Eidos MD",
-          "description": "The Eidos projects on this machine, opened in Eidos MD.",
+          "description": "The Eidos projects and workspaces on this machine, the ones you pin first, opened in Eidos MD.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -93769,8 +93796,8 @@
         {
           "name": "includeRecent",
           "title": "Recent Projects",
-          "label": "Include the projects Eidos knows on this computer",
-          "description": "Off, only your Project Folders and projects folder are listed: for screenshots, or sharing your screen.",
+          "label": "Include the projects and workspaces Eidos knows on this computer",
+          "description": "Off, only your Project Folders and projects folder are listed, and no workspaces: for screenshots, or sharing your screen.",
           "type": "checkbox",
           "required": false,
           "default": true
@@ -94060,7 +94087,8 @@
       "author": "lachie_james",
       "contributors": [
         "thierrygrimm",
-        "DaleSeo"
+        "DaleSeo",
+        "aivoicedb"
       ],
       "categories": [
         "Productivity",
@@ -94121,83 +94149,83 @@
           "default": "nPczCjzI2devNBz1zQrb",
           "data": [
             {
-              "title": "Brian (Deep, American, Narration)",
+              "title": "Sawyer (Brian until December 31, 2026)",
               "value": "nPczCjzI2devNBz1zQrb"
             },
             {
-              "title": "Alice (Confident, British)",
+              "title": "Alicia (Alice until December 31, 2026)",
               "value": "Xb7hH8MSUJpSbSDYk0k2"
             },
             {
-              "title": "Aria (Expressive, American)",
+              "title": "Zoe (formerly Aria)",
               "value": "9BWtsMINqrJLrRacOk9x"
             },
             {
-              "title": "Bill (Trustworthy, American)",
+              "title": "Wyatt (Bill until December 31, 2026)",
               "value": "pqHfZKP75CvOlQylNhV4"
             },
             {
-              "title": "Callum (Intense, Transatlantic)",
+              "title": "Callum (new version from December 31, 2026)",
               "value": "N2lVS1w4EtoT3dr4eOWO"
             },
             {
-              "title": "Charlie (Natural, Australian)",
+              "title": "Baxter (Charlie until December 31, 2026)",
               "value": "IKne3meq5aSn9XLyUdCD"
             },
             {
-              "title": "Charlotte (Seductive, Swedish)",
+              "title": "Helen (formerly Charlotte)",
               "value": "XB0fDUnXU5powFXDhCwa"
             },
             {
-              "title": "Chris (Casual, American)",
+              "title": "Caleb (Chris until December 31, 2026)",
               "value": "iP95p4xoKVk53GoZ742B"
             },
             {
-              "title": "Daniel (Authoritative, British)",
+              "title": "Finley (Daniel until December 31, 2026)",
               "value": "onwK4e9ZLuTAKqWW03F9"
             },
             {
-              "title": "Eric (Friendly, American)",
+              "title": "Eddie (Eric until December 31, 2026)",
               "value": "cjVigY5qzO86Huf0OWal"
             },
             {
-              "title": "George (Warm, British)",
+              "title": "Eldrin (George until December 31, 2026)",
               "value": "JBFqnCBsd6RMkjVDRZzb"
             },
             {
-              "title": "Jessica (Expressive, American)",
+              "title": "Jade (Jessica until December 31, 2026)",
               "value": "cgSgspJ2msm6clMCkdW9"
             },
             {
-              "title": "Laura (Upbeat, American)",
+              "title": "Elara (Laura until December 31, 2026)",
               "value": "FGY2WhTYpPnrIDTdsKH5"
             },
             {
-              "title": "Liam (Articulate, American)",
+              "title": "Lawrence (Liam until December 31, 2026)",
               "value": "TX3LPaxmHKxFdv7VOQHJ"
             },
             {
-              "title": "Lily (Warm, British)",
+              "title": "Florence (Lily until December 31, 2026)",
               "value": "pFZP5JQG7iQjIQuC4Bku"
             },
             {
-              "title": "Matilda (Friendly, American)",
+              "title": "Maisie (Matilda until December 31, 2026)",
               "value": "XrExE9yKIg1WjnnlVkGX"
             },
             {
-              "title": "River (Confident, American)",
+              "title": "Elowen (River until December 31, 2026)",
               "value": "SAz9YHcvj6GT2YYXdXww"
             },
             {
-              "title": "Roger (Confident, American)",
+              "title": "Darian (Roger until December 31, 2026)",
               "value": "CwhRBWXzGAHq8TQ4Fs17"
             },
             {
-              "title": "Sarah (Soft, American)",
+              "title": "Talia (Sarah until December 31, 2026)",
               "value": "EXAVITQu4vr4xnSDxMaL"
             },
             {
-              "title": "Will (Friendly, American)",
+              "title": "Warren (Will until December 31, 2026)",
               "value": "bIHbv24MWmeRgasZH58o"
             }
           ]
@@ -122174,6 +122202,28 @@
         }
       ],
       "preferences": [
+        {
+          "name": "cloneEditor",
+          "type": "dropdown",
+          "title": "Clone Editor",
+          "description": "Choose the editor to use when cloning a repository.",
+          "required": false,
+          "default": "vscode",
+          "data": [
+            {
+              "title": "VS Code",
+              "value": "vscode"
+            },
+            {
+              "title": "VS Code Insiders",
+              "value": "vscode-insiders"
+            },
+            {
+              "title": "Cursor",
+              "value": "cursor"
+            }
+          ]
+        },
         {
           "name": "token",
           "type": "password",
@@ -178552,7 +178602,8 @@
         "sawhney17",
         "hadret",
         "jonatan_petursson",
-        "talk2dc"
+        "talk2dc",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -178705,7 +178756,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/JulesMandoX/logsninja",
       "source": {
@@ -180641,58 +180693,6 @@
           "description": "Enter a custom lyrics provider search URL. Use * as a placeholder for the search term. (Overrides the lyrics provider setting)",
           "required": false,
           "placeholder": "https://www.google.com/search?q=*"
-        }
-      ]
-    },
-    {
-      "name": "m3o",
-      "title": "M3O",
-      "description": "M3O is deprecated and its commands no longer work; uninstall this extension from Raycast Settings.",
-      "icon": "command-icon.png",
-      "author": "andreaselia",
-      "contributors": [],
-      "categories": [
-        "Data",
-        "Web"
-      ],
-      "license": "MIT",
-      "platforms": [
-        "macOS"
-      ],
-      "storeUrl": "https://www.raycast.com/andreaselia/m3o",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/m3o",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "avatar",
-          "title": "Generate an Avatar",
-          "subtitle": "M3O",
-          "description": "Customise the output of a generated avatar via gender and format.",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "dns",
-          "title": "Get DNS for Domain",
-          "subtitle": "M3O",
-          "description": "Retrieve DNS over HTTPS (DoH) information for a given domain.",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": [
-        {
-          "name": "apiKey",
-          "type": "password",
-          "required": true,
-          "title": "API Key",
-          "description": "You can find this API Key in the M3O dashboard."
         }
       ]
     },
@@ -192689,12 +192689,14 @@
         "bromanko",
         "crisboarna",
         "xmok",
-        "CaffeineCat"
+        "CaffeineCat",
+        "rockschtar"
       ],
       "categories": [],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/KartikKumarSahoo/microsoft-edge",
       "source": {
@@ -195980,7 +195982,7 @@
           "required": false,
           "title": "Inactive Tools",
           "label": "Include inactive tools",
-          "description": "Also check tools with no active version. Upgrade All updates these separately and skips tools whose latest version is already installed.",
+          "description": "Also check tools with no active version, and check inactive installs for vulnerabilities (mise 2026.12.19 or later). Upgrade All updates these separately and skips tools whose latest version is already installed.",
           "default": false
         },
         {
@@ -211900,7 +211902,8 @@
         "pernielsentikaer",
         "0xdhrv",
         "ridemountainpig",
-        "alvesrafa"
+        "alvesrafa",
+        "geraldaddey"
       ],
       "categories": [
         "Applications",
@@ -215486,7 +215489,8 @@
         "moeyua",
         "iwex",
         "qfettes",
-        "victorcaz"
+        "victorcaz",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -215531,6 +215535,15 @@
         }
       ],
       "preferences": [
+        {
+          "name": "webSearchUrl",
+          "type": "textfield",
+          "title": "Web Search URL",
+          "placeholder": "https://duckduckgo.com/?q=%s",
+          "description": "HTTPS search URL with %s for the query. Used only when you choose Search the Web.",
+          "required": false,
+          "default": "https://duckduckgo.com/?q=%s"
+        },
         {
           "name": "vaultPath",
           "title": "Obsidian Vault Path",
@@ -225436,7 +225449,8 @@
       "author": "plonq",
       "contributors": [
         "gianni_sanrochman",
-        "ponyma"
+        "ponyma",
+        "0xdhrv"
       ],
       "categories": [
         "Web"
@@ -253405,6 +253419,94 @@
       ]
     },
     {
+      "name": "purept",
+      "title": "PurePT",
+      "description": "View PurePT speeds and H&R timers, diagnose tracker errors, toggle Turtle Mode, re-announce errored torrents, and add torrents.",
+      "icon": "command-icon.png",
+      "author": "qiangxu2",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/qiangxu2/purept",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/purept",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "status",
+          "title": "PurePT Status",
+          "subtitle": "PurePT",
+          "description": "View live speeds, PT Safe Mode status, error counts, and H&R timers.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "errors",
+          "title": "PurePT Tracker Errors",
+          "subtitle": "PurePT",
+          "description": "Inspect diagnosed tracker and local torrent errors with passkeys redacted.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-turtle",
+          "title": "Toggle PurePT Turtle Mode",
+          "subtitle": "PurePT",
+          "description": "Toggle daemon Alt-Speed (Turtle Mode) without altering PT Safe Mode flags.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "reannounce-errors",
+          "title": "Re-Announce Errored Torrents",
+          "subtitle": "PurePT",
+          "description": "Rate-limited tracker re-announce for errored torrents on the active server.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "add-torrent",
+          "title": "Add Torrent to PurePT",
+          "subtitle": "PurePT",
+          "description": "Add a magnet link or local .torrent file with PT Safe Mode verification.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "cliPath",
+          "type": "file",
+          "required": false,
+          "title": "purept CLI Path",
+          "placeholder": "/Applications/PurePT.app/Contents/Helpers/purept",
+          "description": "Optional path to the purept CLI binary (defaults to PurePT.app/Contents/Helpers/purept or PATH)."
+        },
+        {
+          "name": "defaultServer",
+          "type": "textfield",
+          "required": false,
+          "title": "Default Server",
+          "placeholder": "Active PurePT profile (optional)",
+          "description": "Optional server profile name or UUID to target by default."
+        }
+      ]
+    },
+    {
       "name": "purpleair",
       "title": "PurpleAir",
       "description": "Check air quality readings like AQI and PM2.5 from your PurpleAir sensor.",
@@ -260335,6 +260437,15 @@
           "title": "Quick Add Bookmark",
           "subtitle": "Raindrop.io",
           "description": "Quickly save a bookmark",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "random-bookmark",
+          "title": "Open Random Bookmark",
+          "subtitle": "Raindrop.io",
+          "description": "Open a random web bookmark from across your library.",
           "mode": "no-view",
           "keywords": [],
           "preferences": []
@@ -269439,7 +269550,7 @@
     {
       "name": "reassign",
       "title": "Reassign",
-      "description": "View your Reassign day planner agenda, add time blocks in plain words, check off your plan, and on macOS see the current block in the menu bar.",
+      "description": "View your Reassign day planner agenda, add activities in plain words, check off your plan, and on macOS see the current activity in the menu bar.",
       "icon": "icon.png",
       "author": "smuk3c",
       "contributors": [],
@@ -269462,17 +269573,22 @@
         {
           "name": "agenda",
           "title": "Agenda",
-          "description": "See your plan for the day or the week, and check off past blocks.",
+          "description": "See your plan for the day or the week, and check off past activities.",
           "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "add",
-          "title": "Add Block",
-          "description": "Capture an idea in your Inbox or schedule a block with a time or duration.",
+          "title": "Add Activity",
+          "description": "Save an activity to your Inbox, or schedule it with a time or duration.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "block",
+            "idea",
+            "task",
+            "event"
+          ],
           "preferences": []
         },
         {
@@ -269486,23 +269602,28 @@
         {
           "name": "inbox",
           "title": "Inbox",
-          "description": "See the ideas you saved without a time, and give them a slot.",
+          "description": "See the activities you saved without a time, and give them a slot.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "idea"
+          ],
           "preferences": []
         },
         {
           "name": "search",
-          "title": "Search Blocks",
-          "description": "Find blocks by name across your schedule.",
+          "title": "Search Activities",
+          "description": "Find activities by name across your schedule.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "block",
+            "event"
+          ],
           "preferences": []
         },
         {
           "name": "now",
           "title": "Now",
-          "description": "Show the current block and the next blocks in the menu bar. macOS only.",
+          "description": "Show the current activity and the next activities in the menu bar. macOS only.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -269512,8 +269633,8 @@
         {
           "name": "showBlockName",
           "title": "Menu Bar",
-          "label": "Show the block name in the menu bar",
-          "description": "Turn this off to show only the end time. Your block names stay hidden when you share your screen. macOS only.",
+          "label": "Show the activity name in the menu bar",
+          "description": "Turn this off to show only the end time. Your activity names stay hidden when you share your screen. macOS only.",
           "type": "checkbox",
           "default": false,
           "required": false
@@ -275426,7 +275547,8 @@
       "contributors": [
         "marckohlbrugge",
         "chrismessina",
-        "mattiacolombomc"
+        "mattiacolombomc",
+        "yanbing_hao"
       ],
       "categories": [
         "Developer Tools"
@@ -275542,6 +275664,41 @@
           "mode": "view",
           "keywords": [],
           "preferences": []
+        },
+        {
+          "name": "quick-new-session",
+          "title": "Quick New Session",
+          "description": "Create a Rex session on this Mac immediately without opening the form.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "open-with-rex",
+          "title": "Open with Rex",
+          "description": "Open the selected Finder items, active Finder folder, or home directory in Rex.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "openIn",
+              "title": "Open In",
+              "description": "Choose whether to open folders in a new tab or a new session.",
+              "type": "dropdown",
+              "required": false,
+              "default": "tab",
+              "data": [
+                {
+                  "title": "New Tab (Current Session)",
+                  "value": "tab"
+                },
+                {
+                  "title": "New Session",
+                  "value": "session"
+                }
+              ]
+            }
+          ]
         }
       ],
       "preferences": [
@@ -282984,7 +283141,8 @@
         "huzef_ansari",
         "duck69",
         "salman-ar-sar",
-        "muhammadrizo"
+        "muhammadrizo",
+        "dmitri_moscoglo"
       ],
       "categories": [
         "Productivity"
@@ -291105,15 +291263,199 @@
           "preferences": []
         },
         {
+          "name": "add-shortcut",
+          "title": "Add Shortcut",
+          "description": "Add a keyboard shortcut to your library",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "discover-shortcuts",
           "title": "Discover Shortcuts",
-          "description": "Scan macOS app menu shortcut customizations and import them",
+          "description": "Browse active app menu shortcuts and scan macOS menu shortcut customizations",
           "mode": "view",
           "keywords": [],
           "preferences": []
         }
       ],
-      "preferences": []
+      "preferences": [
+        {
+          "name": "appDisplay",
+          "title": "App: Display",
+          "description": "Icon and text shown for the app indicator on shortcut rows",
+          "type": "dropdown",
+          "required": false,
+          "default": "icon",
+          "data": [
+            {
+              "title": "Icon and Text",
+              "value": "icon-text"
+            },
+            {
+              "title": "Icon Only",
+              "value": "icon"
+            },
+            {
+              "title": "Text Only",
+              "value": "text"
+            },
+            {
+              "title": "Don't Show",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "appPosition",
+          "title": "App: Placement",
+          "description": "Before Title puts the app icon beside the title; Before/After Tags puts it on the right",
+          "type": "dropdown",
+          "required": false,
+          "default": "before-title",
+          "data": [
+            {
+              "title": "Before Title",
+              "value": "before-title"
+            },
+            {
+              "title": "Before Tags",
+              "value": "before-tags"
+            },
+            {
+              "title": "After Tags",
+              "value": "after-tags"
+            }
+          ]
+        },
+        {
+          "name": "tagsPlacement",
+          "title": "Tags: Placement",
+          "description": "Right shows tags on the right side; Left shows them as text beside the title",
+          "type": "dropdown",
+          "required": false,
+          "default": "right",
+          "data": [
+            {
+              "title": "Right",
+              "value": "right"
+            },
+            {
+              "title": "Left",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "name": "tagsDisplay",
+          "title": "Tags: Display",
+          "description": "Chips or plain text when tags are placed on the right",
+          "type": "dropdown",
+          "required": false,
+          "default": "chip",
+          "data": [
+            {
+              "title": "Chips",
+              "value": "chip"
+            },
+            {
+              "title": "Text",
+              "value": "text"
+            }
+          ]
+        },
+        {
+          "name": "keyDisplay",
+          "title": "Shortcuts: Display",
+          "description": "Plain text, per-key keycap chips, or one grouped chip per chord",
+          "type": "dropdown",
+          "required": false,
+          "default": "plain",
+          "data": [
+            {
+              "title": "Plain Text",
+              "value": "plain"
+            },
+            {
+              "title": "Keycap Chips",
+              "value": "keycaps"
+            },
+            {
+              "title": "Grouped Keycaps",
+              "value": "grouped"
+            }
+          ]
+        },
+        {
+          "name": "keycapColor",
+          "title": "Shortcuts: Color",
+          "description": "Color for keycap chips; No Color uses the default neutral style",
+          "type": "dropdown",
+          "required": false,
+          "default": "none",
+          "data": [
+            {
+              "title": "No Color",
+              "value": "none"
+            },
+            {
+              "title": "Teal",
+              "value": "teal"
+            },
+            {
+              "title": "Blue",
+              "value": "blue"
+            },
+            {
+              "title": "Purple",
+              "value": "purple"
+            },
+            {
+              "title": "Pink",
+              "value": "pink"
+            },
+            {
+              "title": "Orange",
+              "value": "orange"
+            },
+            {
+              "title": "Green",
+              "value": "green"
+            },
+            {
+              "title": "Yellow",
+              "value": "yellow"
+            }
+          ]
+        },
+        {
+          "name": "sectionOrder",
+          "title": "Sections: Order",
+          "description": "Order of the Pinned and Active App sections",
+          "type": "dropdown",
+          "required": false,
+          "default": "active-first",
+          "data": [
+            {
+              "title": "Active App First",
+              "value": "active-first"
+            },
+            {
+              "title": "Pinned First",
+              "value": "pinned-first"
+            }
+          ]
+        },
+        {
+          "name": "showActiveApp",
+          "title": "Active App",
+          "description": "Show shortcuts for the frontmost app at the top of the list",
+          "type": "checkbox",
+          "required": false,
+          "default": true,
+          "label": "Show Active App Section"
+        }
+      ]
     },
     {
       "name": "shortcut-vault",
@@ -305093,6 +305435,47 @@
       "preferences": []
     },
     {
+      "name": "spencer-workspaces",
+      "title": "Spencer",
+      "description": "Restore saved Spencer workspaces and create Raycast commands for workspace hotkeys.",
+      "icon": "spencer.png",
+      "author": "joemaffei",
+      "contributors": [],
+      "categories": [
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/joemaffei/spencer-workspaces",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/spencer-workspaces",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "restore-spencer-workspace",
+          "title": "Restore Workspace",
+          "description": "Search your saved Spencer workspaces and restore the selected one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "shortcutDirectory",
+          "type": "directory",
+          "title": "Shortcut Commands Folder",
+          "description": "Choose where to save Script Commands. The default is Spencer’s Raycast support folder.",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "spiceblow-database",
       "title": "Spiceblow - Sql Database Management",
       "description": "Search, insert, update and delete rows in PostgreSQL and MySQL databases, and query your data in natural language with AI.",
@@ -312288,51 +312671,6 @@
           "type": "textfield",
           "required": false,
           "placeholder": "^Docs$"
-        }
-      ]
-    },
-    {
-      "name": "storytime",
-      "title": "StoryTime",
-      "description": "Deprecated: StoryTime no longer generates stories and is being removed from the Raycast Store.",
-      "icon": "command-icon.png",
-      "author": "andreaselia",
-      "contributors": [
-        "pernielsentikaer"
-      ],
-      "categories": [
-        "Data",
-        "Fun",
-        "Applications",
-        "Productivity",
-        "Web"
-      ],
-      "license": "MIT",
-      "platforms": [],
-      "storeUrl": "https://www.raycast.com/andreaselia/storytime",
-      "source": {
-        "type": "github-monorepo",
-        "repo": "raycast/extensions",
-        "path": "extensions/storytime",
-        "ref": "main"
-      },
-      "commands": [
-        {
-          "name": "index",
-          "title": "Generate a Story",
-          "description": "Generate a story using OpenAI.",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        }
-      ],
-      "preferences": [
-        {
-          "name": "openai_api_key",
-          "type": "password",
-          "required": true,
-          "title": "OpenAI API Key",
-          "description": "You'll need this in order to send calls to the OpenAI."
         }
       ]
     },
@@ -335469,7 +335807,8 @@
         "ARui",
         "pernielsentikaer",
         "AdrianKokot",
-        "xmok"
+        "xmok",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -342257,6 +342596,15 @@
           "preferences": []
         },
         {
+          "name": "device-approval",
+          "title": "Device Approval",
+          "subtitle": "Tailscale (tscli)",
+          "description": "Approve devices awaiting tailnet access (when Device Approval is on)",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
           "name": "subnet-routes",
           "title": "Subnet Routes",
           "subtitle": "Tailscale (tscli)",
@@ -343852,7 +344200,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "version": "1.0.0",
       "storeUrl": "https://www.raycast.com/guy_scher/twingate",
       "source": {
@@ -349702,13 +350052,17 @@
       "author": "MarlburroW",
       "contributors": [
         "pernielsentikaer",
-        "xmok"
+        "xmok",
+        "0xdhrv"
       ],
       "categories": [
         "System"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/MarlburroW/uptime-kuma",
       "source": {
         "type": "github-monorepo",
@@ -353398,7 +353752,8 @@
         "showbiz0",
         "RUSRUSHB",
         "LagaV",
-        "victorhugoguimaraes"
+        "victorhugoguimaraes",
+        "0xdhrv"
       ],
       "categories": [
         "Applications",
@@ -353561,6 +353916,14 @@
               "value": "vivaldi"
             }
           ]
+        },
+        {
+          "name": "firefoxContainer",
+          "type": "textfield",
+          "title": "Firefox Container",
+          "placeholder": "Work",
+          "required": false,
+          "description": "Optional container name when importing cookies from Firefox. Leave blank to use the default browser behavior."
         },
         {
           "name": "useYtdlpConfig",
@@ -356375,6 +356738,47 @@
       "preferences": []
     },
     {
+      "name": "voice-memo-stt",
+      "title": "Voice Memos Transcription",
+      "description": "Search macOS Voice Memos recordings, transcribe them with ElevenLabs Scribe through vmt, and read, copy, or open the transcripts.",
+      "icon": "icon.png",
+      "author": "matsubokkuri",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/matsubokkuri/voice-memo-stt",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/voice-memo-stt",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-recordings",
+          "title": "Search Voice Memos",
+          "description": "Browse recordings, transcribe them, and read or copy the results.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "vmtPath",
+          "type": "file",
+          "required": false,
+          "title": "vmt Executable",
+          "description": "The vmt binary. Leave empty to look in the usual Homebrew locations."
+        }
+      ]
+    },
+    {
       "name": "voice-to-text-windows",
       "title": "Voice-to-Text for Windows",
       "description": "Dictate on Windows: record from your microphone, transcribe with OpenAI Whisper, clean up the text with AI and browse past dictations.",
@@ -358186,13 +358590,13 @@
     {
       "name": "ward-audit",
       "title": "Ward — AI Agent Audit",
-      "description": "Audit what Claude Code and Codex already did on your Mac for secret files, leaked keys, destructive and network commands using the ward CLI.",
+      "description": "Audit Claude Code and Codex session logs on your Mac for secret files, leaked keys, destructive commands, and network commands (requires the ward CLI).",
       "icon": "command-icon.png",
       "author": "dawon_lee",
       "contributors": [],
       "categories": [
         "Developer Tools",
-        "System"
+        "Security"
       ],
       "license": "MIT",
       "platforms": [
