@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T23:32:26.339Z",
+  "generatedAt": "2026-12-30T09:34:11.048Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "1adfc303454bd229799c4da6ce096d21690eca1e"
+    "commit": "c9a033b6bae9cc76e3186ca5850ba1196d1c087d"
   },
-  "count": 3989,
+  "count": 4004,
   "extensions": [
     {
       "name": "0x0",
@@ -445,6 +445,64 @@
           "title": "1Password SHELL path (macOS)",
           "type": "textfield",
           "default": "/bin/zsh"
+        }
+      ]
+    },
+    {
+      "name": "1remote",
+      "title": "1Remote",
+      "description": "Search, open, edit, duplicate and delete your 1Remote connections.",
+      "icon": "icon.png",
+      "author": "Botis",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/Botis/1remote",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/1remote",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-connections",
+          "title": "Search Connections",
+          "description": "Search your 1Remote connections, connect to them, or edit them.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "exePath",
+          "title": "1Remote.exe",
+          "description": "Optional. Leave empty to detect it automatically (autostart entry, install folders, running process, shortcuts, PATH).",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "dbPath",
+          "title": "Database Path",
+          "description": "Optional. Path to 1Remote.db. If empty, it is read from 1Remote.json (portable folder first, then %APPDATA%\\1Remote).",
+          "type": "file",
+          "required": false
+        },
+        {
+          "name": "showNoteDetail",
+          "title": "Detail Pane",
+          "label": "Show details by default",
+          "description": "Show the address, user and note side panel when the list opens.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
         }
       ]
     },
@@ -5607,7 +5665,7 @@
     {
       "name": "ai-by-vercel",
       "title": "AI by Vercel",
-      "description": "Ask AI models through the Vercel AI Gateway, compare answers from multiple models, and save your conversations.",
+      "description": "Ask questions, compare AI models, and check AI Gateway and Token Pass credits.",
       "icon": "extension-icon.png",
       "author": "ridemountainpig",
       "contributors": [
@@ -5631,26 +5689,29 @@
       },
       "commands": [
         {
-          "name": "refresh-models",
-          "title": "Refresh Vercel AI Models",
-          "description": "Reload AI Gateway models in Raycast AI after changing preferences",
-          "mode": "no-view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
           "name": "ask-vercel-ai",
-          "title": "Ask Vercel AI",
-          "description": "Ask questions using Vercel AI",
+          "title": "Ask Question",
+          "subtitle": "AI by Vercel",
+          "description": "Ask a question using a model from Vercel AI Gateway.",
           "mode": "view",
           "keywords": [],
           "preferences": []
         },
         {
           "name": "ask-compare-models",
-          "title": "Ask Compare Models",
-          "description": "Ask a question and compare responses from multiple AI models",
+          "title": "Compare AI Models",
+          "subtitle": "AI by Vercel",
+          "description": "Compare responses to the same question from multiple AI models.",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "refresh-models",
+          "title": "Refresh AI Models",
+          "subtitle": "AI by Vercel",
+          "description": "Refresh available AI Gateway models in Raycast AI.",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -15451,6 +15512,50 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "applaunchflow",
+      "title": "AppLaunchFlow Project Search",
+      "description": "Search AppLaunchFlow projects and check App Store and Google Play keyword rankings (requires a paid Pro or Growth plan).",
+      "icon": "icon.png",
+      "author": "ynnickw20",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/ynnickw20/applaunchflow",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/applaunchflow",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "projects",
+          "title": "Search App Projects",
+          "description": "Open an AppLaunchFlow project or inspect its tracked keywords",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "AppLaunchFlow API Key",
+          "type": "password",
+          "required": true,
+          "description": "Create a read-only key under Developer API on AppLaunchFlow Pro or Growth.",
+          "placeholder": "Read-only API key"
+        }
+      ]
     },
     {
       "name": "apple-books",
@@ -35542,7 +35647,8 @@
         "tleo19",
         "faridrashidi",
         "pernielsentikaer",
-        "muhammadrizo"
+        "muhammadrizo",
+        "0xdhrv"
       ],
       "categories": [
         "Applications",
@@ -35669,6 +35775,10 @@
             {
               "title": "Brave Browser Nightly",
               "value": "Brave Browser Nightly"
+            },
+            {
+              "title": "Brave Origin Beta",
+              "value": "Brave Origin Beta"
             }
           ]
         },
@@ -41733,6 +41843,14 @@
           "type": "textfield",
           "required": false,
           "placeholder": "https://your-company.atlassian.net"
+        },
+        {
+          "name": "slackChannel",
+          "title": "Slack Review Channel",
+          "description": "Optional. The Slack channel where Request Review posts the pull request: its name, ID or link. Use the ID or link for a private channel.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "#pull-requests or C0123ABCD"
         },
         {
           "name": "personalAccessToken",
@@ -67252,6 +67370,105 @@
       "preferences": []
     },
     {
+      "name": "crossly",
+      "title": "Crossly",
+      "description": "Search Crossly listings and inventory, create and crosspost listings, track sales, and answer offers with your Crossly account.",
+      "icon": "crossly-icon.png",
+      "author": "ethan_levine",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Finance"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/ethan_levine/crossly",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/crossly",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-listings",
+          "title": "Search Listings",
+          "subtitle": "Crossly",
+          "description": "Search your listings, see where each one is live, delist it or crosspost it to more marketplaces.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-inventory",
+          "title": "Search Inventory",
+          "subtitle": "Crossly",
+          "description": "Search your inventory items with quantity, cost and storage location.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "create-listing",
+          "title": "Create Listing",
+          "subtitle": "Crossly",
+          "description": "Create a listing and crosspost it to your connected marketplaces.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "recent-sales",
+          "title": "Recent Sales",
+          "subtitle": "Crossly",
+          "description": "Your sales for today, the last 7 days or the last 30 days, with revenue, fees and net profit.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "offers",
+          "title": "Offers",
+          "subtitle": "Crossly",
+          "description": "Accept, counter or decline buyer offers on your Crossly marketplace listings.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "todays-sales",
+          "title": "Today's Sales",
+          "subtitle": "Crossly",
+          "description": "Today's net profit and latest sales in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "Personal Access Token",
+          "description": "Create one at crossly.net under Settings → API & developers → Personal Access Tokens. Scopes: listings:read, listings:write, inventory:read, sales:read, inbox:read, inbox:write, accounts:read.",
+          "type": "password",
+          "required": true,
+          "placeholder": "crossly_pat_live_..."
+        },
+        {
+          "name": "baseUrl",
+          "title": "Crossly URL",
+          "description": "Only change this if you were given a different Crossly address. Defaults to https://crossly.net.",
+          "type": "textfield",
+          "required": false,
+          "default": "https://crossly.net",
+          "placeholder": "https://crossly.net"
+        }
+      ]
+    },
+    {
       "name": "crt-name",
       "title": "CRT Name",
       "description": "Find subdomains of a domain from crt.name's certificate transparency index and see when each hostname first appeared, on Mac and Windows.",
@@ -84335,7 +84552,7 @@
         "macOS",
         "Windows"
       ],
-      "version": "1.2.0",
+      "version": "1.2.1",
       "storeUrl": "https://www.raycast.com/JensAstrup/django-docs",
       "source": {
         "type": "github-monorepo",
@@ -86899,6 +87116,49 @@
       "preferences": []
     },
     {
+      "name": "domain-name-finder",
+      "title": "Project Name Check",
+      "description": "Compare up to four project names across npm, PyPI and six domain endings before naming your package.",
+      "icon": "extension-icon.png",
+      "author": "findadomain",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/findadomain/domain-name-finder",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/domain-name-finder",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "check-project-names",
+          "title": "Check Project Names",
+          "subtitle": "Findadomain.name",
+          "description": "Find matching domains and see which names already have a public package on npm or PyPI.",
+          "mode": "view",
+          "keywords": [
+            "shortlist",
+            "npm",
+            "PyPI",
+            "package",
+            "domain",
+            "availability"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "domainr",
       "title": "Fastly Domain Search",
       "description": "Search domain name availability and suggestions with the Fastly Domain Research API (formerly Domainr).",
@@ -87891,6 +88151,82 @@
           "title": "Search Documentation",
           "subtitle": ".NET",
           "description": "Search in .NET Documentation",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "dotquad",
+      "title": "Dotquad",
+      "description": "See your IP and VPN status, test your internet speed, look up any IP or domain, check links, and grade a domain.",
+      "icon": "icon.png",
+      "author": "dotquad",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Web",
+        "Security"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/dotquad/dotquad",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/dotquad",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "my-ip",
+          "title": "Show My IP",
+          "subtitle": "Dotquad",
+          "description": "Shows your public IP address and whether it belongs to a VPN, and this Mac's local IP, router and DNS servers.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "look-up",
+          "title": "Look up IP or Domain",
+          "subtitle": "Dotquad",
+          "description": "Looks up an IP address, domain, ASN or CIDR range. Also works as a fallback command.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "grade-domain",
+          "title": "Grade Domain",
+          "subtitle": "Dotquad",
+          "description": "Grades a domain from A+ to F on HTTPS, email, DNS, registration and DNSSEC, with a fix for each problem.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "test-speed",
+          "title": "Test Internet Speed",
+          "subtitle": "Dotquad",
+          "description": "Measures download, upload and latency, idle and under load. Takes about 20 seconds and uses up to 1.3 GB.",
+          "mode": "view",
+          "keywords": [
+            "speed test",
+            "bandwidth",
+            "latency"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "check-link",
+          "title": "Check Link",
+          "subtitle": "Dotquad",
+          "description": "Shows the warning signs of a scam in a link, and where it really goes, before you open it.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -101641,14 +101977,18 @@
       "contributors": [
         "kpa",
         "mike182uk",
-        "lucacome"
+        "lucacome",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
         "Web"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/LightQuantum/fastmail-masked-email",
       "source": {
         "type": "github-monorepo",
@@ -109120,6 +109460,78 @@
               "value": "fahrenheit"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "flyn",
+      "title": "Flyn",
+      "description": "Shorten URLs, search your Flyn short links, and see click analytics. Requires a Flyn account (the free plan is enough).",
+      "icon": "extension-icon.png",
+      "author": "flyn",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Web",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/flyn/flyn",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/flyn",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "shorten-url",
+          "title": "Shorten URL",
+          "subtitle": "Flyn",
+          "description": "Shorten the URL from the argument, the selected text, the clipboard or the active browser tab, then copy the short link.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-links",
+          "title": "Search Links",
+          "subtitle": "Flyn",
+          "description": "Search your Flyn short links by back-half, destination or title. Copy, open, or show a QR code.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "link-analytics",
+          "title": "Link Analytics",
+          "subtitle": "Flyn",
+          "description": "See your most clicked Flyn links and a breakdown of recent clicks for each one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "Optional. A Flyn API key (flyn_sk_live_...) from Settings > API Keys, available on Pro, Lifetime and Team. Leave empty to sign in with your Flyn account in the browser instead, which works on every plan.",
+          "type": "password",
+          "required": false,
+          "placeholder": "flyn_sk_live_..."
+        },
+        {
+          "name": "preferBrowserTab",
+          "title": "URL Source",
+          "label": "Prefer the active browser tab over the clipboard",
+          "description": "When Shorten URL gets no argument and no selected text, use the active browser tab before the clipboard. Reading the tab needs the Raycast browser extension.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
         }
       ]
     },
@@ -117944,7 +118356,8 @@
         "joaogf.dev",
         "pernielsentikaer",
         "addozhang",
-        "merchako"
+        "merchako",
+        "tofrankie"
       ],
       "categories": [
         "Productivity",
@@ -120818,7 +121231,6 @@
         "ryo.",
         "Undolog",
         "wonbywondev",
-        "SandeepBaskaran",
         "0xdhrv",
         "ernest0n",
         "raycast_0ukl",
@@ -122181,7 +122593,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/thomas/github-repository-search",
       "source": {
@@ -125871,7 +126284,8 @@
         "kirill-markin",
         "drs",
         "krantboy",
-        "tofrankie"
+        "tofrankie",
+        "beru"
       ],
       "categories": [],
       "license": "MIT",
@@ -146010,15 +146424,19 @@
     {
       "name": "iata-code-decoder",
       "title": "IATA Code Decoder",
-      "description": "Look up IATA codes for airports, airlines and aircraft, such as SFO for San Francisco or 738 for the Boeing 737-800.",
+      "description": "Look up IATA codes for airports and airlines, such as SFO for San Francisco or B6 for JetBlue.",
       "icon": "command-icon.png",
       "author": "timrogers",
-      "contributors": [],
+      "contributors": [
+        "riesinger"
+      ],
       "categories": [
         "Data"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/timrogers/iata-code-decoder",
       "source": {
         "type": "github-monorepo",
@@ -146030,7 +146448,7 @@
         {
           "name": "airports",
           "title": "Decode IATA Airport Code",
-          "description": "Identifies IATA airport codes (for example `SFO` refers to San Francisco International Airport)",
+          "description": "Look up an IATA airport code (for example `SFO` refers to San Francisco International Airport) or find a code by airport name, city, or ICAO code, offline",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -146038,15 +146456,7 @@
         {
           "name": "airlines",
           "title": "Decode IATA Airline Code",
-          "description": "Identifies IATA airline codes (for example `B6` refers to jetBlue)",
-          "mode": "view",
-          "keywords": [],
-          "preferences": []
-        },
-        {
-          "name": "aircraft",
-          "title": "Decode IATA Aircraft Code",
-          "description": "Identifies IATA aircraft codes (for example `738` refers to the Boeing 737-800)",
+          "description": "Look up an IATA airline code (for example `B6` refers to jetBlue) or find a code by airline name, ICAO code, or callsign, offline",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -153261,12 +153671,17 @@
       "description": "Convert English, German, Danish, Swedish or Czech text to the International Phonetic Alphabet (IPA) and copy the result.",
       "icon": "logo.png",
       "author": "BossElijah",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Fun"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/BossElijah/ipa-translator",
       "source": {
         "type": "github-monorepo",
@@ -160382,6 +160797,59 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "jump-desktop",
+      "title": "Jump Desktop",
+      "description": "Search your Jump Desktop computers and connect to them, or start an ad-hoc RDP or VNC connection.",
+      "icon": "extension-icon.png",
+      "author": "pedro_dcc",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/pedro_dcc/jump-desktop",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/jump-desktop",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-computers",
+          "title": "Search Computers",
+          "subtitle": "Jump Desktop",
+          "description": "Search your saved Jump Desktop computers and connect to one",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "quick-connect",
+          "title": "Quick Connect",
+          "subtitle": "Jump Desktop",
+          "description": "Connect to a computer that isn't saved in Jump Desktop",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "serversFolder",
+          "title": "Computers Folder",
+          "description": "Folder where Jump Desktop keeps its .jump files",
+          "type": "directory",
+          "required": false,
+          "default": "~/Documents/JumpDesktop/Viewer/Servers"
+        }
+      ]
     },
     {
       "name": "jumpseat",
@@ -171718,6 +172186,104 @@
           "subtitle": "leap.new",
           "description": "Quick access to leap.new from menu bar",
           "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "leapdeck",
+      "title": "Leapdeck",
+      "description": "Search your Mac's Spaces by name or app, switch to one and send windows between them (needs the Leapdeck app, and Leapdeck Pro to switch).",
+      "icon": "icon.png",
+      "author": "baris_celik",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/baris_celik/leapdeck",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/leapdeck",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "switch-space",
+          "title": "Switch Space",
+          "subtitle": "Leapdeck",
+          "description": "Search your Spaces by name, number or app, full-screen apps included, and go straight to one.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "send-window",
+          "title": "Send Window to Space",
+          "subtitle": "Leapdeck",
+          "description": "Send the front window to another Space, and go with it or stay.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "jump-back",
+          "title": "Jump Back",
+          "subtitle": "Leapdeck",
+          "description": "Return to the Space your last Leapdeck switch left. Run it again to go back.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "next-space",
+          "title": "Next Space",
+          "subtitle": "Leapdeck",
+          "description": "Go one Space to the right.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "previous-space",
+          "title": "Previous Space",
+          "subtitle": "Leapdeck",
+          "description": "Go one Space to the left.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "put-windows-back",
+          "title": "Put Windows Back",
+          "subtitle": "Leapdeck",
+          "description": "Return every window to the Space Leapdeck remembers for it.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "remember-windows",
+          "title": "Remember Window Arrangement",
+          "subtitle": "Leapdeck",
+          "description": "Remember the Space every window is on now as the one it belongs on.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "panic",
+          "title": "Panic",
+          "subtitle": "Leapdeck",
+          "description": "Jump to your Safe Space and run the shortcut you named Leapdeck Panic.",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -186365,18 +186931,18 @@
             {
               "name": "rememberProject",
               "type": "checkbox",
-              "title": "Remember Project",
-              "label": "Default to last used project",
+              "title": "Remember List",
+              "label": "Default to last used list",
               "required": false,
               "default": false,
-              "description": "Otherwise the project defaults to Inbox."
+              "description": "Otherwise the list defaults to Inbox."
             }
           ]
         },
         {
           "name": "viewTasksCommand",
           "title": "View Tasks",
-          "description": "Browse tasks across your tasks folder: switch between Today, Upcoming, Anytime, Inbox or any project.",
+          "description": "Browse tasks across your tasks folder: switch between Today, Upcoming, Anytime, Inbox or any area or project.",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -186386,7 +186952,7 @@
               "title": "Group By",
               "required": false,
               "default": "project",
-              "description": "Group tasks by project/note (like Things) or by date bucket. Upcoming always groups by day.",
+              "description": "Group tasks by area and project (like Things) or by date bucket. Upcoming always groups by day.",
               "data": [
                 {
                   "title": "Project",
@@ -186405,7 +186971,7 @@
               "label": "Show tasks completed today",
               "default": true,
               "required": false,
-              "description": "Shown in Today and when filtering by project."
+              "description": "Shown in Today and when filtering by area or project."
             }
           ]
         },
@@ -186438,7 +187004,7 @@
               "title": "Group By",
               "required": false,
               "default": "project",
-              "description": "Group tasks by project/note (like Things) or by date bucket. Upcoming always groups by day.",
+              "description": "Group tasks by area and project (like Things) or by date bucket. Upcoming always groups by day.",
               "data": [
                 {
                   "title": "Project",
@@ -186457,7 +187023,7 @@
               "label": "Show tasks completed today",
               "default": true,
               "required": false,
-              "description": "Shown in Today and when filtering by project."
+              "description": "Shown in Today and when filtering by area or project."
             }
           ]
         },
@@ -186474,7 +187040,7 @@
               "title": "Group By",
               "required": false,
               "default": "project",
-              "description": "Group tasks by project/note (like Things) or by date bucket. Upcoming always groups by day.",
+              "description": "Group tasks by area and project (like Things) or by date bucket. Upcoming always groups by day.",
               "data": [
                 {
                   "title": "Project",
@@ -186493,14 +187059,14 @@
               "label": "Show tasks completed today",
               "default": true,
               "required": false,
-              "description": "Shown in Today and when filtering by project."
+              "description": "Shown in Today and when filtering by area or project."
             }
           ]
         },
         {
           "name": "showAnytimeTasksCommand",
           "title": "Show Anytime",
-          "description": "Open tasks without a future date.",
+          "description": "Open tasks without a future date, except undated Inbox tasks.",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -186510,7 +187076,7 @@
               "title": "Group By",
               "required": false,
               "default": "project",
-              "description": "Group tasks by project/note (like Things) or by date bucket. Upcoming always groups by day.",
+              "description": "Group tasks by area and project (like Things) or by date bucket. Upcoming always groups by day.",
               "data": [
                 {
                   "title": "Project",
@@ -186529,7 +187095,7 @@
               "label": "Show tasks completed today",
               "default": true,
               "required": false,
-              "description": "Shown in Today and when filtering by project."
+              "description": "Shown in Today and when filtering by area or project."
             }
           ]
         },
@@ -186554,7 +187120,7 @@
               "title": "Group By",
               "required": false,
               "default": "project",
-              "description": "Group tasks by project/note (like Things) or by date bucket. Upcoming always groups by day.",
+              "description": "Group tasks by area and project (like Things) or by date bucket. Upcoming always groups by day.",
               "data": [
                 {
                   "title": "Project",
@@ -186573,7 +187139,7 @@
               "label": "Show tasks completed today",
               "default": true,
               "required": false,
-              "description": "Shown in Today and when filtering by project."
+              "description": "Shown in Today and when filtering by area or project."
             }
           ]
         },
@@ -186729,6 +187295,24 @@
           "description": "Where New Project creates notes, relative to the tasks folder. Leave empty for the top level."
         },
         {
+          "name": "areaProperty",
+          "placeholder": "area",
+          "type": "textfield",
+          "required": false,
+          "default": "area",
+          "description": "Frontmatter key that puts a project in an area, e.g. area: Work.",
+          "title": "Area Property"
+        },
+        {
+          "name": "areasFolder",
+          "type": "textfield",
+          "title": "Areas Folder",
+          "required": false,
+          "default": "Areas",
+          "placeholder": "Areas",
+          "description": "Where notes for an area's tasks with no project are created, relative to the tasks folder. Leave empty for the top level."
+        },
+        {
           "name": "taskTag",
           "type": "textfield",
           "title": "Task Tag",
@@ -186862,6 +187446,23 @@
           "placeholder": "Archive, Templates",
           "required": false,
           "description": "Folder names to skip, comma separated. Hidden folders like .git are always skipped."
+        },
+        {
+          "name": "focusCategories",
+          "type": "textfield",
+          "required": false,
+          "title": "Focus Categories",
+          "placeholder": "social, news",
+          "description": "Comma-separated Raycast Focus categories to block when you start a Focus session from a task, e.g. social, news."
+        },
+        {
+          "name": "focusLengths",
+          "type": "textfield",
+          "required": false,
+          "title": "Focus Lengths",
+          "default": "25, 50, 90",
+          "placeholder": "25, 50, 90",
+          "description": "Minutes, comma-separated. No Limit is always offered too."
         }
       ]
     },
@@ -201828,6 +202429,667 @@
       ]
     },
     {
+      "name": "multi-calendar-widget",
+      "title": "Multi-Calendar Widget",
+      "description": "View Persian (Jalali), Islamic (Hijri), and Gregorian dates and holidays in customizable widgets and calendars.",
+      "icon": "command-icon.png",
+      "author": "Mammad",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/Mammad/multi-calendar-widget",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/multi-calendar-widget",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "current-date",
+          "title": "Show Today's Date",
+          "subtitle": "Persian, Hijri & Gregorian",
+          "description": "Display today's active 1 to 3 calendars with holidays, seasonal themes, and instant copy actions.",
+          "mode": "view",
+          "keywords": [
+            "Calendar Mix",
+            "Multi-Calendar Widget",
+            "Jalali",
+            "Shamsi",
+            "امروز",
+            "تاریخ",
+            "شمسی",
+            "قمری"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "calendar-view",
+          "title": "View Calendar",
+          "subtitle": "Persian, Hijri & Gregorian",
+          "description": "View compact Auto/Seasonal/Light/Dark monthly cards, 3-month quarters, 7-column grids, and live holiday split-pane lists.",
+          "mode": "view",
+          "keywords": [
+            "Calendar Mix",
+            "Multi-Calendar Widget",
+            "Jalali",
+            "Shamsi",
+            "holidays",
+            "تقویم",
+            "شمسی",
+            "قمری"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "language",
+          "type": "dropdown",
+          "required": false,
+          "title": "Calendar Script & Labels",
+          "description": "Choose English, Persian, or Arabic for calendar month names, weekday headers, and date layout (menus stay in English).",
+          "default": "en",
+          "data": [
+            {
+              "title": "English (Default)",
+              "value": "en"
+            },
+            {
+              "title": "Persian (فارسی)",
+              "value": "fa"
+            },
+            {
+              "title": "Arabic (العربية)",
+              "value": "ar"
+            }
+          ]
+        },
+        {
+          "name": "numeralStyle",
+          "type": "dropdown",
+          "required": false,
+          "title": "Primary Numerals",
+          "description": "Customize digits for the primary calendar, or pick Auto (Match Calendar) to give every calendar its native digits.",
+          "default": "auto",
+          "data": [
+            {
+              "title": "Auto (Match Language)",
+              "value": "auto"
+            },
+            {
+              "title": "Auto (Match Calendar)",
+              "value": "calendar"
+            },
+            {
+              "title": "Latin (0-9)",
+              "value": "latin"
+            },
+            {
+              "title": "Persian (۰-۹)",
+              "value": "persian"
+            },
+            {
+              "title": "Eastern Arabic (٠-٩)",
+              "value": "arabic"
+            }
+          ]
+        },
+        {
+          "name": "theme",
+          "type": "dropdown",
+          "required": false,
+          "title": "Visual Theme",
+          "description": "Auto-match Raycast appearance, use Classic Seasonal Warm Cream palettes, or force Dark / Light.",
+          "default": "auto",
+          "data": [
+            {
+              "title": "Auto (Match Raycast Dark/Light)",
+              "value": "auto"
+            },
+            {
+              "title": "Classic Seasonal (Spring/Summer/Autumn/Winter)",
+              "value": "classic"
+            },
+            {
+              "title": "Raycast Obsidian (Dark)",
+              "value": "dark"
+            },
+            {
+              "title": "Raycast Crisp (Light)",
+              "value": "light"
+            }
+          ]
+        },
+        {
+          "name": "cardFont",
+          "type": "dropdown",
+          "required": false,
+          "title": "Calendar Card Font",
+          "description": "Choose the font family used for Persian/Arabic SVG calendar cards and day badges (falls back gracefully if not installed).",
+          "default": "vazir",
+          "data": [
+            {
+              "title": "Vazirmatn / IRANSans (Default)",
+              "value": "vazir"
+            },
+            {
+              "title": "System Default (Tahoma / Segoe UI / Geeza Pro)",
+              "value": "system"
+            },
+            {
+              "title": "B Yekan (Modern Persian)",
+              "value": "yekan"
+            },
+            {
+              "title": "B Nazanin (Classic Persian)",
+              "value": "nazanin"
+            },
+            {
+              "title": "B Mitra / B Zar",
+              "value": "mitra"
+            },
+            {
+              "title": "IranNastaliq",
+              "value": "nastaliq"
+            },
+            {
+              "title": "Noto Sans Arabic",
+              "value": "noto-arabic"
+            },
+            {
+              "title": "IBM Plex Sans Arabic",
+              "value": "ibm-arabic"
+            },
+            {
+              "title": "Tajawal (Modern Arabic)",
+              "value": "tajawal"
+            },
+            {
+              "title": "Cairo / Amiri (Arabic)",
+              "value": "arabic"
+            }
+          ]
+        },
+        {
+          "name": "primaryCalendar",
+          "type": "dropdown",
+          "required": false,
+          "title": "Primary Calendar",
+          "description": "Main calendar shown first in widgets and as the large center number in monthly calendar cells.",
+          "default": "persian",
+          "data": [
+            {
+              "title": "Persian (Solar Hijri)",
+              "value": "persian"
+            },
+            {
+              "title": "Islamic (Lunar Hijri)",
+              "value": "islamic"
+            },
+            {
+              "title": "Gregorian",
+              "value": "gregorian"
+            }
+          ]
+        },
+        {
+          "name": "secondaryCalendar",
+          "type": "dropdown",
+          "required": false,
+          "title": "Secondary Calendar",
+          "description": "Second calendar shown in widgets and bottom-left cell corner (choose None to hide).",
+          "default": "gregorian",
+          "data": [
+            {
+              "title": "Gregorian",
+              "value": "gregorian"
+            },
+            {
+              "title": "Islamic (Lunar Hijri)",
+              "value": "islamic"
+            },
+            {
+              "title": "Persian (Solar Hijri)",
+              "value": "persian"
+            },
+            {
+              "title": "None (Hidden)",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "tertiaryCalendar",
+          "type": "dropdown",
+          "required": false,
+          "title": "Tertiary Calendar",
+          "description": "Third calendar shown in widgets and bottom-right cell corner (choose None to hide).",
+          "default": "islamic",
+          "data": [
+            {
+              "title": "Islamic (Lunar Hijri)",
+              "value": "islamic"
+            },
+            {
+              "title": "Gregorian",
+              "value": "gregorian"
+            },
+            {
+              "title": "Persian (Solar Hijri)",
+              "value": "persian"
+            },
+            {
+              "title": "None (Hidden)",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "dropdown",
+          "required": false,
+          "title": "First Day of Week",
+          "description": "Choose which weekday starts the 7-column calendar table and Week Ribbon widget.",
+          "default": "saturday",
+          "data": [
+            {
+              "title": "Saturday",
+              "value": "saturday"
+            },
+            {
+              "title": "Sunday",
+              "value": "sunday"
+            },
+            {
+              "title": "Monday (ISO)",
+              "value": "monday"
+            },
+            {
+              "title": "Friday",
+              "value": "friday"
+            }
+          ]
+        },
+        {
+          "name": "weekendDays",
+          "type": "dropdown",
+          "required": false,
+          "title": "Weekend Days",
+          "description": "Choose which days are highlighted as weekly days off across commands and widgets.",
+          "default": "fri",
+          "data": [
+            {
+              "title": "Friday (Iran Default)",
+              "value": "fri"
+            },
+            {
+              "title": "Thursday & Friday",
+              "value": "thu-fri"
+            },
+            {
+              "title": "Friday & Saturday (Arab Default)",
+              "value": "fri-sat"
+            },
+            {
+              "title": "Saturday & Sunday (US / EU)",
+              "value": "sat-sun"
+            },
+            {
+              "title": "Sunday Only",
+              "value": "sun"
+            },
+            {
+              "title": "None",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "hijriOffset",
+          "type": "dropdown",
+          "required": false,
+          "title": "Hijri Moon Sighting Offset",
+          "description": "Adjust Lunar Hijri dates by +/- days based on regional moon sighting.",
+          "default": "0",
+          "data": [
+            {
+              "title": "-2 Days",
+              "value": "-2"
+            },
+            {
+              "title": "-1 Day",
+              "value": "-1"
+            },
+            {
+              "title": "0 Days (Standard Umm al-Qura)",
+              "value": "0"
+            },
+            {
+              "title": "+1 Day",
+              "value": "1"
+            },
+            {
+              "title": "+2 Days",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "holidayCountry",
+          "type": "dropdown",
+          "required": false,
+          "title": "Holiday Calendar Country",
+          "description": "Choose the country whose public holidays to show. Offline countries include built-in data and also support OpenWorkdays; online-only countries require a holiday download.",
+          "default": "IR",
+          "data": [
+            {
+              "title": "Iran (IR, Offline + OpenWorkdays)",
+              "value": "IR"
+            },
+            {
+              "title": "Saudi Arabia (SA, Offline + OpenWorkdays)",
+              "value": "SA"
+            },
+            {
+              "title": "Egypt (EG, Offline + Online)",
+              "value": "EG"
+            },
+            {
+              "title": "Iraq (IQ, Offline + Online)",
+              "value": "IQ"
+            },
+            {
+              "title": "Jordan (JO, Offline + OpenWorkdays)",
+              "value": "JO"
+            },
+            {
+              "title": "United Arab Emirates (AE, Offline + OpenWorkdays)",
+              "value": "AE"
+            },
+            {
+              "title": "Qatar (QA, Offline + OpenWorkdays)",
+              "value": "QA"
+            },
+            {
+              "title": "Kuwait (KW, Offline + OpenWorkdays)",
+              "value": "KW"
+            },
+            {
+              "title": "United States (US, Offline + Online)",
+              "value": "US"
+            },
+            {
+              "title": "United Kingdom (GB, Offline + Online)",
+              "value": "GB"
+            },
+            {
+              "title": "Argentina (AR, Online)",
+              "value": "AR"
+            },
+            {
+              "title": "Australia (AU, Online)",
+              "value": "AU"
+            },
+            {
+              "title": "Austria (AT, Online)",
+              "value": "AT"
+            },
+            {
+              "title": "Belgium (BE, Online)",
+              "value": "BE"
+            },
+            {
+              "title": "Brazil (BR, Online)",
+              "value": "BR"
+            },
+            {
+              "title": "Canada (CA, Online)",
+              "value": "CA"
+            },
+            {
+              "title": "Chile (CL, Online)",
+              "value": "CL"
+            },
+            {
+              "title": "China (CN, Online)",
+              "value": "CN"
+            },
+            {
+              "title": "Colombia (CO, Online)",
+              "value": "CO"
+            },
+            {
+              "title": "Czechia (CZ, Online)",
+              "value": "CZ"
+            },
+            {
+              "title": "Denmark (DK, Online)",
+              "value": "DK"
+            },
+            {
+              "title": "Finland (FI, Online)",
+              "value": "FI"
+            },
+            {
+              "title": "France (FR, Online)",
+              "value": "FR"
+            },
+            {
+              "title": "Germany (DE, Online)",
+              "value": "DE"
+            },
+            {
+              "title": "Greece (GR, Online)",
+              "value": "GR"
+            },
+            {
+              "title": "Hong Kong (HK, Online)",
+              "value": "HK"
+            },
+            {
+              "title": "India (IN, OpenWorkdays)",
+              "value": "IN"
+            },
+            {
+              "title": "Indonesia (ID, Online)",
+              "value": "ID"
+            },
+            {
+              "title": "Ireland (IE, Online)",
+              "value": "IE"
+            },
+            {
+              "title": "Israel (IL, OpenWorkdays)",
+              "value": "IL"
+            },
+            {
+              "title": "Italy (IT, Online)",
+              "value": "IT"
+            },
+            {
+              "title": "Japan (JP, Online)",
+              "value": "JP"
+            },
+            {
+              "title": "Mexico (MX, Online)",
+              "value": "MX"
+            },
+            {
+              "title": "Netherlands (NL, Online)",
+              "value": "NL"
+            },
+            {
+              "title": "New Zealand (NZ, Online)",
+              "value": "NZ"
+            },
+            {
+              "title": "Norway (NO, Online)",
+              "value": "NO"
+            },
+            {
+              "title": "Pakistan (PK, OpenWorkdays)",
+              "value": "PK"
+            },
+            {
+              "title": "Philippines (PH, Online)",
+              "value": "PH"
+            },
+            {
+              "title": "Poland (PL, Online)",
+              "value": "PL"
+            },
+            {
+              "title": "Portugal (PT, Online)",
+              "value": "PT"
+            },
+            {
+              "title": "Singapore (SG, Online)",
+              "value": "SG"
+            },
+            {
+              "title": "South Africa (ZA, Online)",
+              "value": "ZA"
+            },
+            {
+              "title": "South Korea (KR, Online)",
+              "value": "KR"
+            },
+            {
+              "title": "Spain (ES, Online)",
+              "value": "ES"
+            },
+            {
+              "title": "Sweden (SE, Online)",
+              "value": "SE"
+            },
+            {
+              "title": "Switzerland (CH, Online)",
+              "value": "CH"
+            },
+            {
+              "title": "Taiwan (TW, OpenWorkdays)",
+              "value": "TW"
+            },
+            {
+              "title": "Thailand (TH, OpenWorkdays)",
+              "value": "TH"
+            },
+            {
+              "title": "Türkiye (TR, Online)",
+              "value": "TR"
+            },
+            {
+              "title": "Vietnam (VN, Online)",
+              "value": "VN"
+            },
+            {
+              "title": "None (No Holidays)",
+              "value": "NONE"
+            }
+          ]
+        },
+        {
+          "name": "enableOnlineHolidaySync",
+          "type": "checkbox",
+          "required": false,
+          "title": "Online Holiday Sync",
+          "label": "Automatically download public holidays",
+          "description": "Download and cache holidays for supported country and source combinations. You can also sync manually from View Calendar.",
+          "default": false
+        },
+        {
+          "name": "holidayProvider",
+          "type": "dropdown",
+          "required": false,
+          "title": "Holiday Data Source",
+          "description": "Automatic picks Nager where available and OpenWorkdays for all other countries. Choose Offline Built-in Data Only to disable network sync. OpenWorkdays covers all 50 countries (2024–2030; UK covers England and Wales). Nager falls back to OpenWorkdays where Nager has no data. Neither online service needs a key or account.",
+          "default": "auto",
+          "data": [
+            {
+              "title": "Automatic (Recommended)",
+              "value": "auto"
+            },
+            {
+              "title": "Offline Built-in Data Only",
+              "value": "offline"
+            },
+            {
+              "title": "OpenWorkdays (All 50 Countries)",
+              "value": "openworkdays"
+            },
+            {
+              "title": "Nager.Holidays (OpenWorkdays Fallback)",
+              "value": "nager"
+            }
+          ]
+        },
+        {
+          "name": "defaultCalendarView",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Calendar View",
+          "description": "Remember your last active view in LocalStorage or force a fixed starting view.",
+          "default": "remember",
+          "data": [
+            {
+              "title": "Remember Last Used View",
+              "value": "remember"
+            },
+            {
+              "title": "Monthly Card",
+              "value": "table"
+            },
+            {
+              "title": "Quarter / 3-Month View",
+              "value": "season"
+            },
+            {
+              "title": "7-Column Grid",
+              "value": "grid"
+            },
+            {
+              "title": "Split-Pane Day List",
+              "value": "split"
+            },
+            {
+              "title": "Day List",
+              "value": "list"
+            }
+          ]
+        },
+        {
+          "name": "defaultTodayView",
+          "type": "dropdown",
+          "required": false,
+          "title": "Default Today Command View",
+          "description": "Remember your last view in Show Today's Date or force List / Cards.",
+          "default": "remember",
+          "data": [
+            {
+              "title": "Remember Last Used View",
+              "value": "remember"
+            },
+            {
+              "title": "Interactive List",
+              "value": "list"
+            },
+            {
+              "title": "Cards Overview",
+              "value": "cards"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "multi-force",
       "title": "MultiForce",
       "description": "Save and log in to Salesforce orgs with the SF CLI: authenticate new orgs, organize environments and open them in the browser.",
@@ -202219,9 +203481,12 @@
         "0xdhrv",
         "stillo",
         "shanto462",
-        "nilsingwersen"
+        "nilsingwersen",
+        "narallee"
       ],
-      "categories": [],
+      "categories": [
+        "Media"
+      ],
       "license": "MIT",
       "platforms": [
         "macOS"
@@ -206351,6 +207616,58 @@
       "preferences": []
     },
     {
+      "name": "nepalkit",
+      "title": "NepalKit - Nepali Dates and Festivals",
+      "description": "Convert Bikram Sambat (Nepali) and Gregorian dates, copy today's Nepali date, and find Nepal's upcoming festivals.",
+      "icon": "icon.png",
+      "author": "beru",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/beru/nepalkit",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/nepalkit",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "convert-date",
+          "title": "Convert Date",
+          "subtitle": "NepalKit",
+          "description": "Convert a date from Bikram Sambat to Gregorian or back",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "today",
+          "title": "Copy Today's Nepali Date",
+          "subtitle": "NepalKit",
+          "description": "Copy today's Bikram Sambat date, in Nepal Time",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "upcoming-festivals",
+          "title": "Upcoming Festivals",
+          "subtitle": "NepalKit",
+          "description": "Search Nepal's upcoming festivals and national days",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "nerd-font-picker",
       "title": "Nerd Font Picker",
       "description": "Search and copy Nerd Font icons and glyphs from your installed fonts offline, with codepoints and other details.",
@@ -206772,6 +208089,97 @@
         }
       ],
       "preferences": []
+    },
+    {
+      "name": "netfox",
+      "title": "Netfox",
+      "description": "See who is on your network, what is new, which ports are open and what your Mac exposes, with the free Netfox app for macOS.",
+      "icon": "extension-icon.png",
+      "author": "Undolog",
+      "contributors": [],
+      "categories": [
+        "System",
+        "Security",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Undolog/netfox",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/netfox",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "devices",
+          "title": "Devices",
+          "subtitle": "Netfox",
+          "description": "Search the devices on your network by name, IP, MAC or maker, with their services, their risk and when they were last seen",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "new-devices",
+          "title": "New Devices",
+          "subtitle": "Netfox",
+          "description": "The devices that joined your network since you last looked",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "New Devices Menu Bar",
+          "subtitle": "Netfox",
+          "description": "How many devices joined since you last looked, and Netfox's recent alerts, in the menu bar",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "onlyWhenNew",
+              "title": "Menu Bar",
+              "label": "Show only when a device is new",
+              "description": "Take the icon out of the menu bar while nothing has joined since you last looked",
+              "type": "checkbox",
+              "required": false,
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "exposed-services",
+          "title": "Exposed Services",
+          "subtitle": "Netfox",
+          "description": "The open ports found on your network, the devices that answer on them, and the risks with the reason",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "listeners",
+          "title": "This Mac's Listeners",
+          "subtitle": "Netfox",
+          "description": "The ports your programs listen on, and which ones other devices on the network can reach",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "sshUser",
+          "title": "SSH User",
+          "description": "The user name for Connect with SSH. Leave it empty to use your own, or what your SSH configuration says.",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "admin"
+        }
+      ]
     },
     {
       "name": "netlify",
@@ -251421,7 +252829,7 @@
     {
       "name": "proxy-manager",
       "title": "Proxy Manager",
-      "description": "Toggle routing, manage targets and set per-app rules in Proxy Manager. Requires the Proxy Manager app installed and running.",
+      "description": "Toggle routing, manage targets and set per-app rules with the Proxy Manager app, which must be installed and running.",
       "icon": "extension-icon.png",
       "author": "chaim-chv",
       "contributors": [],
@@ -252908,6 +254316,86 @@
           "placeholder": "https://mysci-hub.com/"
         }
       ]
+    },
+    {
+      "name": "pulli",
+      "title": "Pulli",
+      "description": "Add downloads, magnet links, and torrents to Pulli, then start, stop, open, or remove them and control when Pulli runs (requires Pulli Pro).",
+      "icon": "extension-icon.png",
+      "author": "kumamaki",
+      "contributors": [],
+      "categories": [
+        "Web",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/kumamaki/pulli",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/pulli",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "add-fetch",
+          "title": "Add Fetch",
+          "subtitle": "Pulli",
+          "description": "Add a URL, magnet link, or .torrent path to Pulli.",
+          "mode": "no-view",
+          "keywords": [
+            "download",
+            "url",
+            "magnet",
+            "torrent"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-fetches",
+          "title": "Show Fetches",
+          "subtitle": "Pulli",
+          "description": "Browse your downloads in Pulli. Start, stop, show files, or remove them from Pulli.",
+          "mode": "view",
+          "keywords": [
+            "downloads",
+            "queue",
+            "list"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "show-finished",
+          "title": "Show Finished",
+          "subtitle": "Pulli",
+          "description": "Browse finished fetches. Reveal, open, or remove completed items.",
+          "mode": "view",
+          "keywords": [
+            "completed",
+            "history",
+            "fetched"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "scheduler",
+          "title": "Scheduler",
+          "subtitle": "Pulli",
+          "description": "See whether Pulli may fetch right now, force it active or asleep, or edit your schedule.",
+          "mode": "view",
+          "keywords": [
+            "schedule",
+            "scheduled hours",
+            "work hours",
+            "sleep"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
     },
     {
       "name": "pulse",
@@ -280822,7 +282310,8 @@
       "icon": "say-icon.png",
       "author": "litomore",
       "contributors": [
-        "shanto462"
+        "shanto462",
+        "0xdhrv"
       ],
       "categories": [
         "Communication",
@@ -282064,12 +283553,16 @@
       "description": "Mirror your Android phone screen on your Mac with scrcpy and adb, choosing a connected device.",
       "icon": "icon.png",
       "author": "zcfan",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/zcfan/scrcpy",
       "source": {
         "type": "github-monorepo",
@@ -283559,7 +285052,8 @@
       "icon": "command-icon.png",
       "author": "Aayush9029",
       "contributors": [
-        "nirtamir2"
+        "nirtamir2",
+        "docmaddog"
       ],
       "categories": [
         "Productivity"
@@ -283612,6 +285106,16 @@
           "title": "Capture Window to Clipboard",
           "subtitle": "Screenshot",
           "description": "Capture App Window To Clipboard",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-window-to-clipboard.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-focused-window-to-clipboard",
+          "title": "Capture Focused Window to Clipboard",
+          "subtitle": "Screenshot",
+          "description": "Capture the focused app window to the clipboard without selecting it",
           "mode": "no-view",
           "keywords": [],
           "icon": "capture-window-to-clipboard.png",
@@ -295444,7 +296948,8 @@
         "patomos",
         "prince_gupta",
         "ridemountainpig",
-        "pernielsentikaer"
+        "pernielsentikaer",
+        "0xdhrv"
       ],
       "categories": [
         "Media",
@@ -295813,7 +297318,7 @@
         {
           "name": "optimize",
           "title": "Optimize Images",
-          "description": "Optimize images by compressing them",
+          "description": "Optimize images. Quality applies only to lossy encoding and defaults to 50.",
           "mode": "no-view",
           "keywords": [
             "compress",
@@ -323504,7 +325009,8 @@
         "xmok",
         "vatsalsanjay",
         "Hadi04",
-        "radouane-tamouss"
+        "radouane-tamouss",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -326585,7 +328091,7 @@
     {
       "name": "the-downloader",
       "title": "The Downloader",
-      "description": "Download videos and audio from the sites yt-dlp supports, image galleries and webpages, and chat with AI about any video or article.",
+      "description": "Download videos and audio from the sites yt-dlp supports, image galleries, webpages and files, and chat with AI about any video or article.",
       "icon": "icon.png",
       "author": "Stheno",
       "contributors": [],
@@ -326610,7 +328116,7 @@
           "name": "index",
           "title": "Download",
           "subtitle": "The Downloader",
-          "description": "Download video, audio, galleries, webpages, or transcripts",
+          "description": "Download video, audio, galleries, webpages, files, or transcripts",
           "mode": "view",
           "keywords": [],
           "preferences": [
@@ -326648,6 +328154,165 @@
           "preferences": []
         },
         {
+          "name": "download-links",
+          "title": "Download Links",
+          "subtitle": "The Downloader",
+          "description": "Download several links at once from your clipboard, selected text or browser tabs, and numbered ranges of files. Each one waits its turn in the queue as its own download; playlists and channels aren't taken.",
+          "mode": "view",
+          "keywords": [
+            "batch",
+            "multiple",
+            "several",
+            "queue"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-library",
+          "title": "Search Library",
+          "subtitle": "The Downloader",
+          "description": "Find what was said in the videos and recordings you downloaded, or written in the pages you saved, play it from that moment, or ask AI about all of it.",
+          "mode": "view",
+          "keywords": [
+            "find",
+            "library",
+            "transcript",
+            "said",
+            "moment",
+            "ask",
+            "ai"
+          ],
+          "preferences": [
+            {
+              "name": "aiEngine",
+              "title": "AI Engine",
+              "description": "Which AI answers Ask Library. Automatic: Raycast AI if you have Pro, then Apple Intelligence (on a Mac), then Ollama.",
+              "type": "dropdown",
+              "default": "auto",
+              "required": false,
+              "data": [
+                {
+                  "title": "Automatic",
+                  "value": "auto"
+                },
+                {
+                  "title": "Raycast AI",
+                  "value": "raycast"
+                },
+                {
+                  "title": "Apple Intelligence (On-Device, Mac Only)",
+                  "value": "apple"
+                },
+                {
+                  "title": "Ollama (Local)",
+                  "value": "ollama"
+                }
+              ]
+            },
+            {
+              "name": "raycastModel",
+              "title": "Raycast AI Model",
+              "description": "Model for Raycast AI answers. Default follows Raycast's own choice.",
+              "type": "dropdown",
+              "default": "",
+              "required": false,
+              "data": [
+                {
+                  "title": "Raycast Default",
+                  "value": ""
+                },
+                {
+                  "title": "Claude Sonnet 5.5",
+                  "value": "anthropic-claude-sonnet-5-5"
+                },
+                {
+                  "title": "Claude Haiku 5.5",
+                  "value": "anthropic-claude-haiku-5-5"
+                },
+                {
+                  "title": "GPT-6.2 Sol",
+                  "value": "openai-gpt-6.2-sol"
+                },
+                {
+                  "title": "GPT-6.1 Sol",
+                  "value": "openai-gpt-6.1-sol"
+                },
+                {
+                  "title": "GPT-5.4 mini",
+                  "value": "openai-gpt-5.4-mini"
+                },
+                {
+                  "title": "Gemini 3.8 Flash",
+                  "value": "google-gemini-3.8-flash"
+                },
+                {
+                  "title": "Gemini 4 Argon",
+                  "value": "google-gemini-4-argon"
+                }
+              ]
+            },
+            {
+              "name": "ollamaUrl",
+              "title": "Ollama URL",
+              "description": "Address of your Ollama server.",
+              "placeholder": "http://127.0.0.1:11434",
+              "type": "textfield",
+              "default": "http://127.0.0.1:11434",
+              "required": false
+            },
+            {
+              "name": "ollamaModel",
+              "title": "Ollama Model",
+              "description": "Model name, e.g. `llama3.2`. Empty: the first one installed.",
+              "placeholder": "First installed model",
+              "type": "textfield",
+              "default": "",
+              "required": false
+            },
+            {
+              "name": "ollamaContext",
+              "title": "Ollama Context Size",
+              "description": "Ollama context size (num_ctx) in tokens; bigger fits more text but needs more memory. Default 8192.",
+              "placeholder": "8192",
+              "type": "textfield",
+              "default": "8192",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "following",
+          "title": "Followed Channels",
+          "subtitle": "The Downloader",
+          "description": "Follow a YouTube channel or playlist, a TikTok or SoundCloud profile, or a podcast: everything new is downloaded by itself. Or download a whole channel.",
+          "mode": "view",
+          "keywords": [
+            "follow",
+            "subscribe",
+            "subscription",
+            "channel",
+            "playlist",
+            "podcast",
+            "rss",
+            "whole channel",
+            "new videos"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "check-follows",
+          "title": "Check Followed Channels",
+          "subtitle": "The Downloader",
+          "description": "Look for new videos of the channels you follow now. Raycast also runs it by itself in the background, once you have run it yourself.",
+          "mode": "no-view",
+          "keywords": [
+            "follow",
+            "refresh",
+            "new videos"
+          ],
+          "preferences": []
+        },
+        {
           "name": "history",
           "title": "Download History",
           "subtitle": "The Downloader",
@@ -326659,6 +328324,40 @@
             "library"
           ],
           "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Menu Bar Downloads",
+          "subtitle": "The Downloader",
+          "description": "macOS only: your downloads in the menu bar. Shows what downloads, waits and is paused, pauses, resumes and stops them, and opens your latest files.",
+          "mode": "menu-bar",
+          "keywords": [
+            "menu bar",
+            "menubar",
+            "progress",
+            "queue",
+            "status"
+          ],
+          "preferences": [
+            {
+              "name": "hideWhenIdle",
+              "title": "Hide When Idle",
+              "description": "Take the icon out of the menu bar while nothing downloads, waits or is paused.",
+              "type": "checkbox",
+              "label": "Hide the icon while nothing downloads",
+              "default": false,
+              "required": false
+            },
+            {
+              "name": "showProgress",
+              "title": "Show Progress in Menu Bar",
+              "description": "Next to the icon, the percentage of the one download running, or how many run and wait. Off: the icon only.",
+              "type": "checkbox",
+              "label": "Show progress next to the icon",
+              "default": true,
+              "required": false
+            }
+          ]
         },
         {
           "name": "doctor",
@@ -327118,15 +328817,110 @@
           "name": "videoCookies",
           "title": "Video: Browser Cookies",
           "label": "Use Cookies from Browser for Videos",
-          "description": "Give yt-dlp the browser chosen under Cookies from Browser too, for videos that need your login. Off by default: a site can limit an account that downloads a lot. A video on an image gallery site (an Instagram reel, a Reddit video) uses that browser without it.",
+          "description": "Use the browser chosen under Cookies from Browser for every video, from the start. Off by default: a video is then asked for without your login first, and with it only when the site wants one, since a site can limit an account that downloads a lot. A video on an image gallery site (an Instagram reel, a Reddit video) always uses it.",
           "type": "checkbox",
           "default": false,
           "required": false
         },
         {
+          "name": "videoFileName",
+          "title": "Video: File Name",
+          "description": "How video and audio files are named. Tokens: {title}, {id}, {uploader}, {date} (2026-12-20), {site}, {resolution} (1080p; nothing for audio); {title} or {id} must be in it. Example: {uploader} - {title} [{date}]. Without {id}, two videos with the same title get one name and the second is skipped. A playlist's files always end with the id in brackets. A token a site doesn't give is left out with the separator or [ ] next to it, but not with ( ). Not for galleries, webpages, transcripts or thumbnails. Text that can't be used (an unknown token, a /, neither {title} nor {id}) falls back to the default; Check Tools shows which applies.",
+          "placeholder": "{title} ({id})",
+          "type": "textfield",
+          "default": "{title} ({id})",
+          "required": false
+        },
+        {
+          "name": "liveMaxRecordingLength",
+          "title": "Live: Maximum Recording Length",
+          "description": "Most of a live stream one recording keeps, counted in recorded time. The recording is saved when it reaches it. With No Limit a recording runs until the stream ends or you stop it, and can fill the disk.",
+          "type": "dropdown",
+          "default": "4",
+          "required": false,
+          "data": [
+            {
+              "title": "1 Hour",
+              "value": "1"
+            },
+            {
+              "title": "2 Hours",
+              "value": "2"
+            },
+            {
+              "title": "4 Hours",
+              "value": "4"
+            },
+            {
+              "title": "5 Hours",
+              "value": "5"
+            },
+            {
+              "title": "8 Hours",
+              "value": "8"
+            },
+            {
+              "title": "12 Hours",
+              "value": "12"
+            },
+            {
+              "title": "No Limit",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "name": "transcriptLocal",
+          "title": "Transcript: Transcribe Locally Without Captions",
+          "label": "Transcribe Videos Without Captions on This Computer",
+          "description": "A video with no captions at all is transcribed on this computer from its audio: by Download's Transcript, and by Chat About Link and Raycast AI for videos up to 20 minutes. It costs one audio download from the site (counted in the YouTube hourly limit like any audio download). Windows: with Whisper, which is downloaded once on first use (0.6 GB, or 1.3 GB with an NVIDIA graphics card, which it then uses); nothing you transcribe leaves your PC. Mac with Apple Silicon: with desertant, a third-party tool you install yourself (brew install desert-ant-labs/tap/desertant); its first use downloads a speech model of about 700 MB, and it asks its maker for a license about once a month, sending a random install id. An Intel Mac can't do it.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "library",
+          "title": "Library: Make Downloads Searchable",
+          "label": "Search What Is Said in Downloads",
+          "description": "Search Library then finds any word said in the videos and recordings you download, or written in the pages and notes you save, and plays it from that moment. Each new download is read in the background: from the site's captions (one more request to the site), or, with Transcribe Locally Without Captions on, by speech recognition on this computer. The text stays on this computer.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "transcriptLocalMaxLength",
+          "title": "Transcript: Longest Video Transcribed Locally",
+          "description": "The longest video Transcribe Locally Without Captions takes: a longer one, or one whose length the site doesn't give, is not transcribed and nothing is downloaded. With No Limit any length is downloaded and transcribed. Not lifted by Disable Download Limits.",
+          "type": "dropdown",
+          "default": "4",
+          "required": false,
+          "data": [
+            {
+              "title": "1 Hour",
+              "value": "1"
+            },
+            {
+              "title": "2 Hours",
+              "value": "2"
+            },
+            {
+              "title": "4 Hours",
+              "value": "4"
+            },
+            {
+              "title": "8 Hours",
+              "value": "8"
+            },
+            {
+              "title": "No Limit",
+              "value": "none"
+            }
+          ]
+        },
+        {
           "name": "cookiesFromBrowser",
           "title": "Cookies from Browser",
-          "description": "Use this browser's logins for Instagram, Reddit and other sites that need one (Download and Chat) — and for videos too when Video: Browser Cookies is on.",
+          "description": "Ask sites as you, with the logins of this browser: for posts and galleries (Instagram, Reddit, X…), pages and files, and a video its site keeps from guests. Each site gets only its own cookies. On Windows choose Firefox, Zen, Floorp or LibreWolf: Chrome and most browsers built on it don't let other apps read their cookies there. Raycast AI reads pages and videos without your logins.",
           "type": "dropdown",
           "default": "",
           "required": false,
@@ -327264,6 +329058,24 @@
           "required": false
         },
         {
+          "name": "useYtdlpConfig",
+          "title": "Advanced: Use yt-dlp Config File",
+          "label": "Let yt-dlp read its configuration file",
+          "description": "Off (the default): The Downloader ignores yt-dlp's own configuration file and uses only its own settings. On: yt-dlp also reads that file (yt-dlp.conf or ~/.config/yt-dlp/config) for every run. Options in it that change where files go, how they are named or which format is taken (-o, -P, --restrict-filenames, -f, --no-part and the like) can break downloads here.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        },
+        {
+          "name": "notifyWhenFinished",
+          "title": "Advanced: Notify When Finished",
+          "label": "Show a notification when a download finishes after you left it",
+          "description": "Video and audio downloads keep running after you close Raycast. A system notification says when one finishes or fails, and when something new of a channel you follow is saved.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        },
+        {
           "name": "limitYouTubeGuestPerHour",
           "title": "Limits: YouTube Videos per Hour (Guest)",
           "description": "Most YouTube videos per rolling hour without a signed-in browser. Default 30; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
@@ -327307,6 +329119,71 @@
           "type": "textfield",
           "default": "60",
           "required": false
+        },
+        {
+          "name": "limitBatchLinks",
+          "title": "Limits: Links per Batch",
+          "description": "Most links Download Links queues at once. Default 20; 0 = no limit. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms). Mass downloading isn't recommended.",
+          "placeholder": "20",
+          "type": "textfield",
+          "default": "20",
+          "required": false
+        },
+        {
+          "name": "limitLiveRecordings",
+          "title": "Limits: Live Recordings at Once",
+          "description": "Most live streams recorded at the same time, a recording waiting for its stream to start included. Other downloads run beside them. At your own risk: you're responsible for any consequences (IP or account blocks, breaking a site's terms).",
+          "type": "dropdown",
+          "default": "1",
+          "required": false,
+          "data": [
+            {
+              "title": "1",
+              "value": "1"
+            },
+            {
+              "title": "2",
+              "value": "2"
+            },
+            {
+              "title": "3",
+              "value": "3"
+            },
+            {
+              "title": "5",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "name": "limitDownloadsAtOnce",
+          "title": "Limits: Downloads at Once",
+          "description": "How many downloads run at the same time. The rest wait in a queue and start by themselves. Live recordings have their own limit.",
+          "type": "dropdown",
+          "default": "3",
+          "required": false,
+          "data": [
+            {
+              "title": "1",
+              "value": "1"
+            },
+            {
+              "title": "2",
+              "value": "2"
+            },
+            {
+              "title": "3",
+              "value": "3"
+            },
+            {
+              "title": "5",
+              "value": "5"
+            },
+            {
+              "title": "No Limit",
+              "value": "unlimited"
+            }
+          ]
         },
         {
           "name": "disableDownloadLimits",
@@ -330854,6 +332731,212 @@
           "title": "Create TikZ",
           "description": "Create some TikZ diagram.",
           "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "tily",
+      "title": "Tily",
+      "description": "Snap windows, open the radial launcher, switch workspaces and keep your Mac awake with Tily.",
+      "icon": "icon.png",
+      "author": "superpig.app",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "System"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/superpig.app/tily",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/tily",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "snap-left-half",
+          "title": "Snap Left Half",
+          "subtitle": "Tily",
+          "description": "Snap Left Half with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-right-half",
+          "title": "Snap Right Half",
+          "subtitle": "Tily",
+          "description": "Snap Right Half with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-top-half",
+          "title": "Snap Top Half",
+          "subtitle": "Tily",
+          "description": "Snap Top Half with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-bottom-half",
+          "title": "Snap Bottom Half",
+          "subtitle": "Tily",
+          "description": "Snap Bottom Half with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-top-left",
+          "title": "Snap Top Left",
+          "subtitle": "Tily",
+          "description": "Snap Top Left with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-top-right",
+          "title": "Snap Top Right",
+          "subtitle": "Tily",
+          "description": "Snap Top Right with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-bottom-left",
+          "title": "Snap Bottom Left",
+          "subtitle": "Tily",
+          "description": "Snap Bottom Left with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "snap-bottom-right",
+          "title": "Snap Bottom Right",
+          "subtitle": "Tily",
+          "description": "Snap Bottom Right with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "maximize",
+          "title": "Maximize Window",
+          "subtitle": "Tily",
+          "description": "Maximize Window with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "almost-maximize",
+          "title": "Almost Maximize",
+          "subtitle": "Tily",
+          "description": "Almost Maximize with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "center",
+          "title": "Center Window",
+          "subtitle": "Tily",
+          "description": "Center Window with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "restore",
+          "title": "Restore Window",
+          "subtitle": "Tily",
+          "description": "Restore Window with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "next-screen",
+          "title": "Move to Next Screen",
+          "subtitle": "Tily",
+          "description": "Move to Next Screen with Tily",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "undo",
+          "title": "Undo Last Window Move",
+          "subtitle": "Tily",
+          "description": "Put the last window Tily moved back where it was",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "launcher",
+          "title": "Open Radial Launcher",
+          "subtitle": "Tily",
+          "description": "Open Tily's radial launcher",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "switcher",
+          "title": "Window Switcher",
+          "subtitle": "Tily",
+          "description": "Open Tily's ⌥⇥ window switcher",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "keep-awake",
+          "title": "Toggle Keep Awake",
+          "subtitle": "Tily",
+          "description": "Keep your Mac awake, or let it sleep again",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "toggle-tiling",
+          "title": "Toggle Tiling",
+          "subtitle": "Tily",
+          "description": "Turn auto-tiling on or off for the display in front",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "workspace",
+          "title": "Switch Workspace",
+          "subtitle": "Tily",
+          "description": "Go to a Tily workspace",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "apply-layout",
+          "title": "Apply Layout",
+          "subtitle": "Tily",
+          "description": "Apply a saved Tily layout by name",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         }
@@ -337097,7 +339180,8 @@
         "Saafo",
         "pernielsentikaer",
         "yakitrak",
-        "Podles"
+        "Podles",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools",
@@ -346384,6 +348468,41 @@
           "title": "Search Components",
           "subtitle": "UI Components",
           "description": "Search UI components across shadcn, PrimeNG, Angular Material, spartan, Taiga, React Spectrum, Chakra and more",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "ui-skills",
+      "title": "UI Skills",
+      "description": "Search curated design engineering skills from UI Skills, preview SKILL.md, and copy install commands.",
+      "icon": "icon.png",
+      "author": "inv1nc1ble",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Design Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/inv1nc1ble/ui-skills",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/ui-skills",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-skills",
+          "title": "Search UI Skills",
+          "description": "Search design engineering skills from ui-skills.com by task, keyword, or author.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -362638,6 +364757,45 @@
       ]
     },
     {
+      "name": "winc",
+      "title": "Winc",
+      "description": "Open recent Winc projects by alias, folder name, or path and check the Git branch and working tree before switching projects.",
+      "icon": "winc.png",
+      "author": "loveyu233",
+      "contributors": [],
+      "categories": [
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/loveyu233/winc",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/winc",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "search-recent-projects",
+          "title": "Search Recent Projects",
+          "description": "Find a recent Winc project by alias, name or path, check Git status and open it in Winc.",
+          "mode": "view",
+          "keywords": [
+            "winc",
+            "folders",
+            "alias",
+            "git",
+            "workspace"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
       "name": "windhawk",
       "title": "Windhawk",
       "description": "Search and install Windhawk mods for Windows, view details and changelogs, and manage or uninstall installed mods.",
@@ -372538,14 +374696,16 @@
       "icon": "icon.png",
       "author": "ricoberger",
       "contributors": [
-        "xmok"
+        "xmok",
+        "0xdhrv"
       ],
       "categories": [
         "Security"
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/ricoberger/yopass",
       "source": {
@@ -376519,6 +378679,15 @@
           "title": "Download Queue",
           "subtitle": "Z-Library",
           "description": "Review and bulk-download books you've saved for later",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "downloads",
+          "title": "Downloads",
+          "subtitle": "Z-Library",
+          "description": "See ongoing and completed downloads",
           "mode": "view",
           "keywords": [],
           "preferences": []
