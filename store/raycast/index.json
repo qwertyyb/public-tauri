@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T23:31:28.760Z",
+  "generatedAt": "2027-01-01T23:31:50.685Z",
   "source": {
     "repo": "raycast/extensions",
     "ref": "main",
-    "commit": "995949f35830750647c18fd70448cdc4c0298f5a"
+    "commit": "27f6de4ba59c6c061ca24c142e2ed2e07b98f82b"
   },
-  "count": 4005,
+  "count": 4012,
   "extensions": [
     {
       "name": "0x0",
@@ -1697,7 +1697,9 @@
         "Media"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/dch09/ableton-live",
       "source": {
         "type": "github-monorepo",
@@ -15546,16 +15548,7 @@
           "preferences": []
         }
       ],
-      "preferences": [
-        {
-          "name": "apiKey",
-          "title": "AppLaunchFlow API Key",
-          "type": "password",
-          "required": true,
-          "description": "Create a read-only key under Developer API on AppLaunchFlow Pro or Growth.",
-          "placeholder": "Read-only API key"
-        }
-      ]
+      "preferences": []
     },
     {
       "name": "apple-books",
@@ -18113,7 +18106,7 @@
     {
       "name": "arca",
       "title": "Arca",
-      "description": "Create Arca tasks and view tasks assigned to you or planned by date across all your workspaces.",
+      "description": "Create Arca tasks, view assigned and planned work, and see task summaries in Raycast widgets across all your workspaces.",
       "icon": "extension-icon.png",
       "author": "ghadeer",
       "contributors": [],
@@ -18718,7 +18711,8 @@
       "icon": "extension-icon.png",
       "author": "nikow",
       "contributors": [
-        "dargan_crowley-long"
+        "dargan_crowley-long",
+        "hinzed1127"
       ],
       "categories": [
         "Web",
@@ -38127,13 +38121,14 @@
     {
       "name": "browser-history",
       "title": "Browser History",
-      "description": "Search browser history across Chrome, Firefox, Safari, Edge, Brave, Vivaldi, Arc, Opera, Orion, Zen and more, and open results in any browser.",
+      "description": "Search browser history across Chrome, Firefox, Safari, Edge, Brave and more, open results in any browser, or type part of an address to open a site.",
       "icon": "icon.png",
       "author": "crisboarna",
       "contributors": [
         "tkdkid1000",
         "mikugeek",
-        "ridemountainpig"
+        "ridemountainpig",
+        "allnightlong"
       ],
       "categories": [
         "Applications",
@@ -38143,7 +38138,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/crisboarna/browser-history",
       "source": {
@@ -38475,7 +38471,7 @@
               "type": "textfield",
               "required": false,
               "title": "Chrome Profile Path",
-              "description": "Path to Chrome profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Google/Chrome/Default",
+              "description": "Path to Chrome profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Google/Chrome/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data",
               "placeholder": "/Users/username/Library/Application Support/Google/Chrome/Default"
             },
             {
@@ -38483,7 +38479,7 @@
               "type": "textfield",
               "required": false,
               "title": "Firefox Profile Path",
-              "description": "Path to Firefox profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Firefox/Profiles/xxxxxxxx.default-release",
+              "description": "Path to Firefox profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Firefox/Profiles/xxxxxxxx.default-release. On Windows: the default profile in C:\\Users\\username\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles",
               "placeholder": "/Users/username/Library/Application Support/Firefox/Profiles/xxxxxxxx.default-release"
             },
             {
@@ -38499,7 +38495,7 @@
               "type": "textfield",
               "required": false,
               "title": "Edge Profile Path",
-              "description": "Path to Edge profile folder. Leave empty to use default profile. /Users/username/Library/Application Support/Microsoft Edge/Default",
+              "description": "Path to Edge profile folder. Leave empty to use default profile. /Users/username/Library/Application Support/Microsoft Edge/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\Microsoft\\Edge\\User Data",
               "placeholder": "/Users/username/Library/Application Support/Microsoft Edge/Default"
             },
             {
@@ -38507,7 +38503,7 @@
               "type": "textfield",
               "required": false,
               "title": "Brave Profile Path",
-              "description": "Path to Brave profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/BraveSoftware/Brave-Browser/Default",
+              "description": "Path to Brave profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/BraveSoftware/Brave-Browser/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data",
               "placeholder": "/Users/username/Library/Application Support/BraveSoftware/Brave-Browser/Default"
             },
             {
@@ -38515,7 +38511,7 @@
               "type": "textfield",
               "required": false,
               "title": "Vivaldi Profile Path",
-              "description": "Path to Vivaldi profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Vivaldi/Default",
+              "description": "Path to Vivaldi profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Vivaldi/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\Vivaldi\\User Data",
               "placeholder": "/Users/username/Library/Application Support/Vivaldi/Default"
             },
             {
@@ -38531,7 +38527,7 @@
               "type": "textfield",
               "required": false,
               "title": "Opera Profile Path",
-              "description": "Path to Opera profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/com.operasoftware.Opera",
+              "description": "Path to Opera profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/com.operasoftware.Opera. On Windows: the last used profile in C:\\Users\\username\\AppData\\Roaming\\Opera Software\\Opera Stable",
               "placeholder": "/Users/username/Library/Application Support/com.operasoftware.Opera"
             },
             {
@@ -38571,7 +38567,7 @@
               "type": "textfield",
               "required": false,
               "title": "Helium Profile Path",
-              "description": "Path to Helium profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Helium/Default",
+              "description": "Path to Helium profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Helium/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\imput\\Helium\\User Data",
               "placeholder": "/Users/username/Library/Application Support/Helium/Default"
             },
             {
@@ -38579,7 +38575,7 @@
               "type": "textfield",
               "required": false,
               "title": "Comet Profile Path",
-              "description": "Path to Comet profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Comet/Default",
+              "description": "Path to Comet profile folder. Leave empty to use default profile. Default at /Users/username/Library/Application Support/Comet/Default. On Windows: the last used profile in C:\\Users\\username\\AppData\\Local\\Perplexity\\Comet\\User Data",
               "placeholder": "/Users/username/Library/Application Support/Comet/Default"
             },
             {
@@ -38595,7 +38591,7 @@
               "type": "directory",
               "required": false,
               "title": "Zen Profile Path",
-              "description": "Path to Zen profile folder. Leave empty to use the most recently updated default profile. Located in /Users/username/Library/Application Support/zen/Profiles"
+              "description": "Path to Zen profile folder. Leave empty to use the most recently updated default profile. Located in /Users/username/Library/Application Support/zen/Profiles. On Windows: the default profile in C:\\Users\\username\\AppData\\Roaming\\zen\\Profiles"
             },
             {
               "name": "profilePathRoar",
@@ -38603,6 +38599,36 @@
               "required": false,
               "title": "Roar Profile Path",
               "description": "Path to Roar profile folder. Leave empty to use the first space. Default at /Users/username/Library/Application Support/Roar/Default"
+            }
+          ]
+        },
+        {
+          "name": "open-site",
+          "title": "Open Site",
+          "subtitle": "Browser History",
+          "description": "Type part of a site you visited in a Chromium browser and press Enter; addresses open directly, anything else is searched on the web.",
+          "mode": "view",
+          "keywords": [
+            "omnibox",
+            "address bar",
+            "url",
+            "chrome",
+            "edge",
+            "brave",
+            "yandex",
+            "vivaldi",
+            "opera",
+            "chromium"
+          ],
+          "preferences": [
+            {
+              "name": "searchEngine",
+              "type": "textfield",
+              "required": false,
+              "title": "Search Engine",
+              "description": "Search engine for text that is not an address. Use {{query}} where the search text goes.",
+              "placeholder": "https://www.google.com/search?q={{query}}",
+              "default": "https://www.google.com/search?q={{query}}"
             }
           ]
         }
@@ -47762,7 +47788,7 @@
     {
       "name": "cheatsheets-remastered",
       "title": "Cheatsheets Remastered",
-      "description": "Browse DevHints developer cheatsheets offline, write your own Markdown cheatsheets and sync cheatsheets from GitHub repositories.",
+      "description": "Browse, search, and organize bundled cheatsheets, personal Markdown files, and synced GitHub references offline.",
       "icon": "logo.png",
       "author": "smcnab1",
       "contributors": [],
@@ -47773,7 +47799,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/smcnab1/cheatsheets-remastered",
       "source": {
@@ -50941,7 +50968,8 @@
       "author": "qazi0",
       "contributors": [
         "roderickjdunn",
-        "user_675a985a803f8cc8105b"
+        "user_675a985a803f8cc8105b",
+        "0xdhrv"
       ],
       "categories": [
         "Developer Tools",
@@ -54794,7 +54822,8 @@
       "author": "erayack",
       "contributors": [
         "xmok",
-        "parterburn"
+        "parterburn",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -54802,7 +54831,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/erayack/cloudflare-email-routing",
       "source": {
@@ -61686,6 +61716,96 @@
               "value": "descType"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "conqueror",
+      "title": "Conqueror SEO",
+      "description": "Research keywords, domain traffic, rankings, backlinks and AI search visibility with Conqueror (requires a paid Conqueror account).",
+      "icon": "extension-icon.png",
+      "author": "biny001",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Developer Tools"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/biny001/conqueror",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/conqueror",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "research-keywords",
+          "title": "Research Keywords",
+          "subtitle": "Conqueror",
+          "description": "Find related keywords for a seed keyword with search volume, difficulty and CPC.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "analyze-domain",
+          "title": "Analyze Domain",
+          "subtitle": "Conqueror",
+          "description": "See a domain's organic traffic, keyword count, backlinks and the keywords it ranks for.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "check-ai-visibility",
+          "title": "Check AI Search Visibility",
+          "subtitle": "Conqueror",
+          "description": "See how often a brand is mentioned in ChatGPT and Google AI Overviews.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-saved-keywords",
+          "title": "Search Saved Keywords",
+          "subtitle": "Conqueror",
+          "description": "Browse the keywords saved in your Conqueror projects.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "search-projects",
+          "title": "Search Projects",
+          "subtitle": "Conqueror",
+          "description": "Browse your Conqueror projects and open them in the browser.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "apiKey",
+          "title": "API Key",
+          "description": "Your Conqueror API key. Create one in Conqueror under Developers → API keys.",
+          "type": "password",
+          "required": true,
+          "placeholder": "cq_..."
+        },
+        {
+          "name": "baseUrl",
+          "title": "Server URL",
+          "description": "Only change this if you self-host Conqueror.",
+          "type": "textfield",
+          "required": false,
+          "default": "https://winwith.conquerorapp.com",
+          "placeholder": "https://winwith.conquerorapp.com"
         }
       ]
     },
@@ -87898,6 +88018,98 @@
       "preferences": []
     },
     {
+      "name": "dot",
+      "title": "Dot - Delegate Your Tasks to Dot",
+      "description": "Send selected text or a screenshot to your ChatGPT dot via Apple Mail. Both commands require an eligible paid ChatGPT plan with Dot email.",
+      "icon": "icon.png",
+      "author": "ViGeng",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ViGeng/dot",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/dot",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "selection-to-dot",
+          "title": "Selection to Dot",
+          "subtitle": "ChatGPT",
+          "description": "Review selected text, choose a quick action, and send both to your dot through Apple Mail.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-to-dot",
+          "title": "Screenshot to Dot",
+          "subtitle": "ChatGPT",
+          "description": "Select a screen region, choose a quick action, and email the screenshot and request to your dot.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "dotEmail",
+          "title": "Dot Email",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "your-dot@dotmail.com",
+          "description": "Enter the full address from your dot’s profile in ChatGPT. If you don’t see an address, check that your plan and workspace allow Dot email."
+        },
+        {
+          "name": "senderEmail",
+          "title": "Send From",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "you@example.com",
+          "description": "Enter the email address you use to sign in to ChatGPT. It must already be set up in Apple Mail."
+        },
+        {
+          "name": "replyChannel",
+          "title": "Preferred Reply Channel",
+          "type": "dropdown",
+          "required": false,
+          "default": "chatgpt",
+          "description": "Choose where Dot should reply, or select Silent to request no feedback. Apple Mail still sends the task. Dot may not honor this preference.",
+          "data": [
+            {
+              "title": "ChatGPT",
+              "value": "chatgpt"
+            },
+            {
+              "title": "Email",
+              "value": "email"
+            },
+            {
+              "title": "Silent",
+              "value": "silent"
+            }
+          ]
+        },
+        {
+          "name": "reminderTime",
+          "title": "Reminder Time",
+          "type": "textfield",
+          "required": false,
+          "placeholder": "Friday at 3 PM",
+          "default": "Tomorrow at 9 AM",
+          "description": "Specify when Dot should remind you, relative to the time you captured the text or screenshot."
+        }
+      ]
+    },
+    {
       "name": "dot-new",
       "title": "dot-new",
       "description": "Search and open .new shortcut links to start something new on your favorite websites, like a new doc, repo or design.",
@@ -106107,6 +106319,84 @@
       ]
     },
     {
+      "name": "findergit",
+      "title": "FinderGit",
+      "description": "See which of your Git repositories have changes to commit, push or pull, and where checks fail. Needs the free FinderGit app for macOS.",
+      "icon": "extension-icon.png",
+      "author": "Undolog",
+      "contributors": [],
+      "categories": [
+        "Developer Tools",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/Undolog/findergit",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/findergit",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "repositories",
+          "title": "Repositories",
+          "subtitle": "FinderGit",
+          "description": "Search your Git repositories, with their branch, their changes, what is to push or pull and their checks, and open one",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Waiting Repositories Menu Bar",
+          "subtitle": "FinderGit",
+          "description": "How many repositories have something to commit, push or pull, and which, in the menu bar",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "onlyWhenWaiting",
+              "title": "Menu Bar",
+              "label": "Show only when something waits",
+              "description": "Take the icon out of the menu bar while nothing waits. It stays while that is not known, as with no FinderGit window open.",
+              "type": "checkbox",
+              "required": false,
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "title": "Open in FinderGit",
+          "subtitle": "FinderGit",
+          "description": "Open what is selected in the Finder, the folder in front, or a path you type",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "editor",
+          "title": "Editor",
+          "description": "The app for Open in Editor. Leave it empty to choose one each time with Open With.",
+          "type": "appPicker",
+          "required": false
+        },
+        {
+          "name": "terminal",
+          "title": "Terminal",
+          "description": "The app for Open in Terminal. Leave it empty to choose one each time with Open With.",
+          "type": "appPicker",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "finderutils",
       "title": "Finder Utilities",
       "description": "Create a new file in the active Finder window and open files or folders by path in the default or a chosen app.",
@@ -111031,11 +111321,10 @@
       "preferences": [
         {
           "name": "helperPath",
-          "title": "Helper Path",
-          "description": "Only if Folnaro is not in Applications: the full path of folnaro-mcp inside Folnaro.app.",
-          "type": "textfield",
-          "required": false,
-          "placeholder": "/Applications/Folnaro.app/Contents/MacOS/folnaro-mcp"
+          "title": "Folnaro App",
+          "description": "Only if Raycast does not find Folnaro by itself: choose Folnaro.app.",
+          "type": "file",
+          "required": false
         }
       ]
     },
@@ -111099,11 +111388,12 @@
     {
       "name": "font-search",
       "title": "Font Search",
-      "description": "Search fonts installed on your Mac, as listed in Font Book, and preview them.",
+      "description": "Search and preview installed fonts, browse their styles, and copy font or PostScript names.",
       "icon": "extension-icon.png",
       "author": "tnixc",
       "contributors": [
-        "mindprint"
+        "mindprint",
+        "just_me"
       ],
       "categories": [
         "Design Tools",
@@ -111111,7 +111401,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/tnixc/font-search",
       "source": {
@@ -125038,7 +125329,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/gbgk/glyph-search",
       "source": {
         "type": "github-monorepo",
@@ -127691,7 +127984,8 @@
         "alexi.build",
         "tofrankie",
         "chrismessina",
-        "yashdoescode"
+        "yashdoescode",
+        "0xdhrv"
       ],
       "categories": [
         "Web"
@@ -127733,6 +128027,14 @@
           "mode": "no-view",
           "keywords": [],
           "preferences": [
+            {
+              "name": "openSearchWhenEmpty",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "label": "Open Google Search When Empty",
+              "description": "Open the regular Google Search command when there is no selected text or enabled clipboard fallback text."
+            },
             {
               "name": "useClipboardFallback",
               "type": "checkbox",
@@ -132685,7 +132987,7 @@
     {
       "name": "gradient-generator",
       "title": "Gradient Generator",
-      "description": "Create, preview and save color gradients, copy CSS, Tailwind or SwiftUI code, or export PNG and SVG files.",
+      "description": "Create, preview, and save gradients, copy CSS, Tailwind, or SwiftUI code, and export PNG or SVG files.",
       "icon": "icon.png",
       "author": "smcnab1",
       "contributors": [],
@@ -132695,7 +132997,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "version": "1.2.0",
       "storeUrl": "https://www.raycast.com/smcnab1/gradient-generator",
@@ -132740,7 +133043,7 @@
           "type": "directory",
           "required": true,
           "title": "SVG Export Directory",
-          "description": "Choose the directory where SVG files will be saved",
+          "description": "Choose where to save SVG files.",
           "default": "~/Downloads"
         },
         {
@@ -132748,7 +133051,7 @@
           "type": "directory",
           "required": true,
           "title": "PNG Export Directory",
-          "description": "Choose the directory where PNG files will be saved",
+          "description": "Choose where to save PNG files.",
           "default": "~/Downloads"
         },
         {
@@ -132756,7 +133059,7 @@
           "type": "dropdown",
           "required": false,
           "title": "Tailwind Output Mode",
-          "description": "Choose default Tailwind output format",
+          "description": "Choose the default Tailwind output format.",
           "default": "utility",
           "data": [
             {
@@ -133008,7 +133311,17 @@
           "description": "Opens the currently selected Finder item in Gram",
           "mode": "no-view",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "openInNewWindow",
+              "type": "checkbox",
+              "title": "Window",
+              "required": false,
+              "label": "Open in New Window",
+              "default": false,
+              "description": "Open selected items in a new Gram window"
+            }
+          ]
         },
         {
           "name": "search",
@@ -133016,7 +133329,17 @@
           "description": "Search and open recent projects in Gram",
           "mode": "view",
           "keywords": [],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "openInNewWindow",
+              "type": "checkbox",
+              "title": "Window",
+              "required": false,
+              "label": "Open in New Window",
+              "default": false,
+              "description": "Open local projects in a new Gram window (closed SSH projects always open a new window via URI)"
+            }
+          ]
         },
         {
           "name": "manage-extensions",
@@ -181089,7 +181412,7 @@
     {
       "name": "luxafor-controller",
       "title": "Luxafor Controller",
-      "description": "Change your Luxafor LED busy light color, set busy, available or a custom HEX color, turn it off, and control it from the menu bar.",
+      "description": "Set colors, blink, or turn off your Luxafor LED device.",
       "icon": "logo.png",
       "author": "smcnab1",
       "contributors": [],
@@ -181098,7 +181421,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "version": "1.1.0",
       "storeUrl": "https://www.raycast.com/smcnab1/luxafor-controller",
@@ -181120,7 +181444,7 @@
         {
           "name": "luxafor-status",
           "title": "Luxafor Menu Bar",
-          "description": "View the last API-accepted command and send light changes; physical state is unknown",
+          "description": "Change the light and view the last API-accepted request in the macOS menu bar.",
           "mode": "menu-bar",
           "keywords": [],
           "preferences": []
@@ -181192,7 +181516,7 @@
           "type": "dropdown",
           "required": false,
           "title": "Menubar Layout",
-          "description": "Choose Busy/Available actions or all seven base colors",
+          "description": "Choose Busy and Available actions or all seven base colors for the macOS menu bar.",
           "default": "simple",
           "label": "Menubar Layout",
           "data": [
@@ -193535,7 +193859,8 @@
       "icon": "msoffice.png",
       "author": "tonka3000",
       "contributors": [
-        "firewall-code"
+        "firewall-code",
+        "just_me"
       ],
       "categories": [
         "Productivity"
@@ -201745,7 +202070,8 @@
         "Laptop765",
         "kud",
         "BryanG02",
-        "rockschtar"
+        "rockschtar",
+        "0xdhrv"
       ],
       "categories": [
         "Applications",
@@ -201849,6 +202175,10 @@
             {
               "title": "Firefox Developer Edition",
               "value": "Firefox Developer Edition"
+            },
+            {
+              "title": "LibreWolf",
+              "value": "LibreWolf"
             }
           ]
         },
@@ -203510,6 +203840,98 @@
           "type": "textfield",
           "required": false,
           "default": "http://localhost:10101/api/graphql"
+        }
+      ]
+    },
+    {
+      "name": "muse",
+      "title": "Muse - Delegate Your Tasks to Muse",
+      "description": "Send selected text or a screenshot to your Meta Muse assistant via Apple Mail.",
+      "icon": "icon.png",
+      "author": "ViGeng",
+      "contributors": [],
+      "categories": [
+        "Productivity",
+        "Communication"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/ViGeng/muse",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/muse",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "selection-to-muse",
+          "title": "Selection to Muse",
+          "subtitle": "Meta",
+          "description": "Review selected text, choose a quick action, and send both to Muse through Apple Mail.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "screenshot-to-muse",
+          "title": "Screenshot to Muse",
+          "subtitle": "Meta",
+          "description": "Select a screen region, choose a quick action, and email the screenshot and request to Muse.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "museEmail",
+          "title": "Muse Email",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "your-muse@muse.ai",
+          "description": "Enter the full @muse.ai address that you set up for your personal Muse assistant."
+        },
+        {
+          "name": "senderEmail",
+          "title": "Send From",
+          "type": "textfield",
+          "required": true,
+          "placeholder": "you@example.com",
+          "description": "Enter an email address you verified with Muse. The same address must be enabled in Apple Mail."
+        },
+        {
+          "name": "replyChannel",
+          "title": "Preferred Reply Channel",
+          "type": "dropdown",
+          "required": false,
+          "default": "muse",
+          "description": "Choose where Muse should reply, or select Silent to skip routine replies. Requested reminders and monitoring alerts still apply. Muse may use a different channel.",
+          "data": [
+            {
+              "title": "Muse",
+              "value": "muse"
+            },
+            {
+              "title": "Email",
+              "value": "email"
+            },
+            {
+              "title": "Silent",
+              "value": "silent"
+            }
+          ]
+        },
+        {
+          "name": "reminderTime",
+          "title": "Reminder Time",
+          "type": "textfield",
+          "required": false,
+          "default": "Tomorrow at 9 AM",
+          "description": "Specify when Muse should remind you, relative to the time you captured the text or screenshot.",
+          "placeholder": "Friday at 3 PM"
         }
       ]
     },
@@ -225573,6 +225995,568 @@
       ]
     },
     {
+      "name": "opentodo",
+      "title": "OpenTodo",
+      "description": "Manage tasks, notes, habits, routines, objectives, and timers for self-hosted OpenTodo workspaces.",
+      "icon": "extension-icon.png",
+      "author": "sibbl",
+      "contributors": [],
+      "categories": [
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/sibbl/opentodo",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/opentodo",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "my-tasks",
+          "title": "My Tasks",
+          "subtitle": "OpenTodo",
+          "description": "View Today, Inbox, Upcoming, Anytime, Time Sectors, Someday, Projects, Labels, Saved Views, Completed, and Trash.",
+          "mode": "view",
+          "keywords": [
+            "today",
+            "inbox",
+            "upcoming",
+            "tasks",
+            "todo",
+            "someday",
+            "sectors",
+            "views"
+          ],
+          "preferences": [
+            {
+              "name": "defaultView",
+              "type": "dropdown",
+              "required": false,
+              "default": "today",
+              "title": "Default View",
+              "description": "Which built-in view opens by default.",
+              "data": [
+                {
+                  "title": "Today",
+                  "value": "today"
+                },
+                {
+                  "title": "Inbox",
+                  "value": "inbox"
+                },
+                {
+                  "title": "Upcoming",
+                  "value": "upcoming"
+                },
+                {
+                  "title": "Anytime (Available)",
+                  "value": "anytime"
+                },
+                {
+                  "title": "Time Sectors",
+                  "value": "sectors"
+                },
+                {
+                  "title": "Someday",
+                  "value": "someday"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "quick-add",
+          "title": "Quick Add Task",
+          "subtitle": "OpenTodo",
+          "description": "Quickly capture a task with OpenTodo's 10-language natural language parser (dates, #project, @label, p1-p4, +duration, ~energy, reminders, recurrence).",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "closeMainWindow",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "title": "Close Window",
+              "label": "Close Raycast immediately after triggering",
+              "description": "Close the Raycast window while the task is created in the background."
+            }
+          ]
+        },
+        {
+          "name": "create-task",
+          "title": "Create Task",
+          "subtitle": "OpenTodo",
+          "description": "Create a task with a workspace, project, section, due date and time, hard deadline, start date and time or Someday, day part, time sector, energy, estimate, recurrence, and labels.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "defaultTitle",
+              "type": "dropdown",
+              "required": false,
+              "default": "none",
+              "title": "Prefill Title From",
+              "description": "Optionally prefill the task title from your clipboard or current selection.",
+              "data": [
+                {
+                  "title": "None",
+                  "value": "none"
+                },
+                {
+                  "title": "Clipboard",
+                  "value": "clipboard"
+                },
+                {
+                  "title": "Selected Text",
+                  "value": "selection"
+                }
+              ]
+            },
+            {
+              "name": "shouldCloseMainWindow",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "title": "Close Window on Submit",
+              "label": "Close Raycast after the task is saved",
+              "description": "When disabled, the form resets after saving so you can capture multiple tasks in a row."
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "title": "Projects & Reusable Lists",
+          "subtitle": "OpenTodo",
+          "description": "Browse, create, and manage workspace-scoped projects, sub-projects, sections, project notes, and reusable lists.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "notes",
+          "title": "Notes & Daily Note",
+          "subtitle": "OpenTodo",
+          "description": "Browse, preview, edit, append, and convert standalone notes, daily notes, templates, and backlinks in your active workspace.",
+          "mode": "view",
+          "keywords": [
+            "daily",
+            "journal",
+            "markdown",
+            "templates",
+            "wiki",
+            "notes"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "quick-note",
+          "title": "Quick Capture Note",
+          "subtitle": "OpenTodo",
+          "description": "Instantly create a standalone note in your active workspace, or type 'daily' as the title to append to today's Daily Note.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "habits",
+          "title": "Habits",
+          "subtitle": "OpenTodo",
+          "description": "Track OpenTodo habits with streaks, strength, tiny versions, flexible targets, countable amounts, and check-in notes.",
+          "mode": "view",
+          "keywords": [
+            "streak",
+            "routine",
+            "daily",
+            "tiny",
+            "tracker"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "time-tracker",
+          "title": "Time Tracking & Focus",
+          "subtitle": "OpenTodo",
+          "description": "View running timers and Focus sessions, start/stop time tracking, log manual entries, and inspect daily totals.",
+          "mode": "view",
+          "keywords": [
+            "timer",
+            "pomodoro",
+            "focus",
+            "stopwatch",
+            "hours"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "toggle-timer",
+          "title": "Stop / Start Timer",
+          "subtitle": "OpenTodo",
+          "description": "Stop the currently running OpenTodo timer immediately, or open Time Tracking to start one.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "objectives",
+          "title": "Objectives, Review & Away",
+          "subtitle": "OpenTodo",
+          "description": "Manage Quarterly and Weekly Objectives, view workspace activity and quick stats, and toggle Away mode.",
+          "mode": "view",
+          "keywords": [
+            "goals",
+            "quarter",
+            "week",
+            "review",
+            "stats",
+            "away",
+            "vacation"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "routines",
+          "title": "Routines & Automations",
+          "subtitle": "OpenTodo",
+          "description": "Trigger OpenTodo multi-step routines, review or apply AI proposals, and undo recent routine runs.",
+          "mode": "view",
+          "keywords": [
+            "automation",
+            "rules",
+            "proposals",
+            "ai",
+            "undo"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search",
+          "title": "Search Everywhere",
+          "subtitle": "OpenTodo",
+          "description": "Search across tasks, notes, projects, labels, and saved views, or run live OpenTodo filter queries.",
+          "mode": "view",
+          "keywords": [
+            "find",
+            "filter",
+            "query",
+            "search"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Menu Bar Tasks & Timer",
+          "subtitle": "OpenTodo",
+          "description": "Show customizable OpenTodo lists, saved views, projects, habits, running timers, and workspace switcher in the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": [
+            {
+              "name": "hideCount",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "title": "Hide Task Count",
+              "label": "Hide count in the menu bar",
+              "description": "Only show the OpenTodo icon unless a timer is running or a task is pinned."
+            },
+            {
+              "name": "showNextTask",
+              "type": "checkbox",
+              "required": false,
+              "default": false,
+              "title": "Show Next Task Title",
+              "label": "Display the top item from your primary section in the menu bar",
+              "description": "Shows the first task/habit title from your active title-count section instead of just a number."
+            },
+            {
+              "name": "maxTaskWidth",
+              "type": "textfield",
+              "required": false,
+              "default": "38",
+              "title": "Max Title Width",
+              "placeholder": "38",
+              "description": "Maximum character width for task titles in the menu bar."
+            }
+          ]
+        },
+        {
+          "name": "configure-menu-bar",
+          "title": "Customize Menu Bar Sections",
+          "subtitle": "OpenTodo",
+          "description": "Enable, disable, reorder, and add OpenTodo projects, saved views, labels, or custom filters to your macOS menu bar.",
+          "mode": "view",
+          "keywords": [
+            "menu bar",
+            "menubar",
+            "sections",
+            "order",
+            "layout",
+            "customize"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "switch-workspace",
+          "title": "Switch Workspace",
+          "subtitle": "OpenTodo",
+          "description": "Switch the active OpenTodo workspace, inspect feature toggles, and keep workspaces cleanly separated.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "serverUrl",
+          "type": "textfield",
+          "required": true,
+          "title": "OpenTodo Server URL",
+          "description": "Base URL of your OpenTodo instance (e.g. https://todo.example.com)",
+          "placeholder": "https://todo.example.com"
+        },
+        {
+          "name": "apiToken",
+          "type": "password",
+          "required": true,
+          "title": "API Token",
+          "description": "Start with a workspace-scoped token (otw_…) from OpenTodo Settings → Integrations → API tokens. Use an account-wide token only for features that require it.",
+          "placeholder": "otw_..."
+        },
+        {
+          "name": "defaultWorkspace",
+          "type": "textfield",
+          "required": false,
+          "title": "Default Workspace (Optional)",
+          "description": "Workspace name or ID to activate by default. Leave empty to remember the last switched workspace.",
+          "placeholder": "Personal"
+        },
+        {
+          "name": "enableConfetti",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Celebration Confetti",
+          "label": "Celebrate task & habit completions with confetti",
+          "description": "Show Raycast confetti when completing tasks or logging habits."
+        },
+        {
+          "name": "showUrgencyScores",
+          "type": "checkbox",
+          "required": false,
+          "default": false,
+          "title": "Show Urgency Scores",
+          "label": "Display OpenTodo urgency scores on tasks",
+          "description": "Show the computed OpenTodo urgency score badge on task list items."
+        }
+      ]
+    },
+    {
+      "name": "opentodo-read",
+      "title": "OpenTodo Read",
+      "description": "Read and search feeds and articles from your self-hosted OpenTodo Read server, save pages, and ask AI about what you read.",
+      "icon": "extension-icon.png",
+      "author": "tms",
+      "contributors": [],
+      "categories": [
+        "News",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "storeUrl": "https://www.raycast.com/tms/opentodo-read",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/opentodo-read",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "todays-five",
+          "title": "Show Today's Five",
+          "subtitle": "OpenTodo Read",
+          "description": "Read the five articles chosen for today, see why they were chosen, and correct the choice.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "browse-articles",
+          "title": "Browse Articles",
+          "subtitle": "OpenTodo Read",
+          "description": "Browse and search articles by list, folder, source, label, or watcher.",
+          "mode": "view",
+          "keywords": [
+            "feeds",
+            "rss",
+            "news",
+            "podcasts"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "search-memory",
+          "title": "Search Memory",
+          "subtitle": "OpenTodo Read",
+          "description": "Search the articles you kept, with their highlights and notes.",
+          "mode": "view",
+          "keywords": [
+            "highlights",
+            "kept"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "manage-sources",
+          "title": "Manage Sources",
+          "subtitle": "OpenTodo Read",
+          "description": "Refresh, rename, move, weigh, and unfollow the sources you follow.",
+          "mode": "view",
+          "keywords": [
+            "feeds",
+            "rss"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "follow-source",
+          "title": "Follow Source",
+          "subtitle": "OpenTodo Read",
+          "description": "Preview a site or feed and follow it.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "save-page",
+          "title": "Save Page",
+          "subtitle": "OpenTodo Read",
+          "description": "Save a web page to Later or to your memory. Fills in the address from the clipboard.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "ask-read",
+          "title": "Ask Your Articles",
+          "subtitle": "OpenTodo Read",
+          "description": "Ask a question and get an answer that cites the articles you follow or kept.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "manage-rules",
+          "title": "Manage Rules, Mutes, and Watchers",
+          "subtitle": "OpenTodo Read",
+          "description": "Pause or remove rules, mute subjects, and watch for words in new articles.",
+          "mode": "view",
+          "keywords": [
+            "filter",
+            "alert"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "statistics",
+          "title": "Show Reading Statistics",
+          "subtitle": "OpenTodo Read",
+          "description": "See what came in, what you opened, and what you kept.",
+          "mode": "view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "menu-bar",
+          "title": "Today's Five in Menu Bar",
+          "subtitle": "OpenTodo Read",
+          "description": "Show how many of today's five articles are left, and open them from the menu bar.",
+          "mode": "menu-bar",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "api-explorer",
+          "title": "Explore API",
+          "subtitle": "OpenTodo Read",
+          "description": "Find and run any REST API operation of your OpenTodo Read server.",
+          "mode": "view",
+          "keywords": [
+            "openapi",
+            "rest",
+            "request"
+          ],
+          "preferences": []
+        }
+      ],
+      "preferences": [
+        {
+          "name": "serverUrl",
+          "type": "textfield",
+          "required": true,
+          "title": "Server URL",
+          "description": "Base URL of your OpenTodo Read server. Use https://; http:// works only for local addresses.",
+          "placeholder": "https://read.example.com"
+        },
+        {
+          "name": "apiToken",
+          "type": "password",
+          "required": true,
+          "title": "API Token",
+          "description": "Create it in OpenTodo Read under Settings → Connected apps.",
+          "placeholder": "otr_…"
+        },
+        {
+          "name": "aiLanguage",
+          "type": "dropdown",
+          "required": false,
+          "title": "AI Language",
+          "description": "Language of summaries and translations.",
+          "default": "en",
+          "data": [
+            {
+              "title": "English",
+              "value": "en"
+            },
+            {
+              "title": "German",
+              "value": "de"
+            },
+            {
+              "title": "French",
+              "value": "fr"
+            },
+            {
+              "title": "Italian",
+              "value": "it"
+            },
+            {
+              "title": "Spanish",
+              "value": "es"
+            },
+            {
+              "title": "Ukrainian",
+              "value": "uk"
+            },
+            {
+              "title": "Russian",
+              "value": "ru"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "openverse",
       "title": "Openverse",
       "description": "Search openly licensed images on Openverse, view license and creator details, and copy, download or copy the attribution.",
@@ -245200,7 +246184,8 @@
         "meganpearson",
         "alastairsounds",
         "dangkhoipro",
-        "cblokkeel"
+        "cblokkeel",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -245316,6 +246301,14 @@
           "label": "Do Not Disturb while focused",
           "required": false,
           "description": "Uses the do-not-disturb extension to enable Do Not Disturb mode when starting a focus interval. Disables Do Not Disturb mode when the focus interval ends."
+        },
+        {
+          "name": "additionalFocusDurations",
+          "type": "textfield",
+          "required": false,
+          "title": "Additional Focus Durations",
+          "description": "Extra focus options in whole minutes (1–1440), separated by commas. Your usual focus duration stays first.",
+          "placeholder": "15, 50, 90"
         },
         {
           "name": "focusIntervalDuration",
@@ -256815,6 +257808,15 @@
           "default": false
         },
         {
+          "name": "previewUrl",
+          "title": "URL Preview",
+          "label": "Show URL Preview",
+          "description": "Show the full scanned URL after copying it. This takes priority over automatic opening.",
+          "required": false,
+          "type": "checkbox",
+          "default": false
+        },
+        {
           "name": "openUrlAfterScan",
           "title": "Open URL After Scan",
           "label": "Open URL Automatically",
@@ -257969,7 +258971,8 @@
         "bascomb",
         "Whitespace",
         "ridemountainpig",
-        "madeyexz"
+        "madeyexz",
+        "0xdhrv"
       ],
       "categories": [],
       "license": "MIT",
@@ -265701,7 +266704,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/xvvhang/raycast-ia-writer",
       "source": {
         "type": "github-monorepo",
@@ -265740,7 +266745,7 @@
       "preferences": [
         {
           "name": "authToken",
-          "description": "Auth Token is required to run Quick Note command.",
+          "description": "Auth Token is required to run Quick Note command. Find it in iA Writer under Settings → General → Shortcuts → Enable URL Commands → Manage.",
           "type": "textfield",
           "required": false,
           "title": "Auth Token",
@@ -279227,7 +280232,7 @@
     {
       "name": "roon",
       "title": "Roon",
-      "description": "Play music from your Roon Server, manage the queue, volume and zones, and see the current track in a widget and the menu bar (requires a paid Roon plan).",
+      "description": "Play music from your Roon Server by search, Quicklink or AI, control queue, volume and zones, and see the current track (requires a paid Roon plan).",
       "icon": "extension-icon.png",
       "author": "haminchoi",
       "contributors": [],
@@ -279252,7 +280257,10 @@
           "subtitle": "Roon",
           "description": "See the current track with its cover, full title and progress, and control it.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "current track",
+            "song"
+          ],
           "preferences": []
         },
         {
@@ -279287,6 +280295,17 @@
           "subtitle": "Roon",
           "description": "Play one of your Roon live radio stations.",
           "mode": "view",
+          "keywords": [
+            "station"
+          ],
+          "preferences": []
+        },
+        {
+          "name": "play-quicklink",
+          "title": "Play Quicklink",
+          "subtitle": "Roon",
+          "description": "Run a saved Roon Quicklink. Create one with ⌘K on an album, one of your playlists or a station. While this command is turned off, your Quicklinks do not work.",
+          "mode": "no-view",
           "keywords": [],
           "preferences": []
         },
@@ -279296,7 +280315,9 @@
           "subtitle": "Roon",
           "description": "See what plays next, and jump to any track in the queue.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "up next"
+          ],
           "preferences": []
         },
         {
@@ -279305,7 +280326,10 @@
           "subtitle": "Roon",
           "description": "Choose the zone to control, or move the music to another zone.",
           "mode": "view",
-          "keywords": [],
+          "keywords": [
+            "room",
+            "speaker"
+          ],
           "preferences": []
         },
         {
@@ -279333,7 +280357,10 @@
           "subtitle": "Roon",
           "description": "Play or pause the current zone.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "resume",
+            "stop"
+          ],
           "preferences": []
         },
         {
@@ -279342,7 +280369,9 @@
           "subtitle": "Roon",
           "description": "Skip to the next track.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "skip"
+          ],
           "preferences": []
         },
         {
@@ -279351,7 +280380,9 @@
           "subtitle": "Roon",
           "description": "Go back to the previous track.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "back"
+          ],
           "preferences": []
         },
         {
@@ -279360,7 +280391,10 @@
           "subtitle": "Roon",
           "description": "Rewind the current track by 15 seconds.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "seek",
+            "skip back"
+          ],
           "preferences": []
         },
         {
@@ -279369,7 +280403,10 @@
           "subtitle": "Roon",
           "description": "Fast forward the current track by 15 seconds.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "seek",
+            "skip ahead"
+          ],
           "preferences": []
         },
         {
@@ -279418,7 +280455,10 @@
           "subtitle": "Roon",
           "description": "Mute or unmute the current zone.",
           "mode": "no-view",
-          "keywords": [],
+          "keywords": [
+            "unmute",
+            "silence"
+          ],
           "preferences": []
         },
         {
@@ -282856,7 +283896,7 @@
     {
       "name": "scapecast",
       "title": "Scapecast for RuneScape",
-      "description": "Check Old School RuneScape Grand Exchange prices, look up player stats and search the wiki, with widgets and AI tools.",
+      "description": "Check Old School RuneScape Grand Exchange prices, look up player stats, and search the wiki, with widgets and AI tools.",
       "icon": "icon.png",
       "author": "jakebrehm",
       "contributors": [],
@@ -282866,7 +283906,8 @@
       ],
       "license": "MIT",
       "platforms": [
-        "macOS"
+        "macOS",
+        "Windows"
       ],
       "storeUrl": "https://www.raycast.com/jakebrehm/scapecast",
       "source": {
@@ -282880,7 +283921,7 @@
           "name": "search-grand-exchange",
           "title": "Search Grand Exchange",
           "subtitle": "Old School RuneScape",
-          "description": "Look up live Grand Exchange prices, margins, volumes and price history.",
+          "description": "Look up live Grand Exchange prices, margins, volumes, and price history.",
           "mode": "view",
           "keywords": [
             "osrs",
@@ -282941,13 +283982,23 @@
             "boss",
             "item"
           ],
-          "preferences": []
+          "preferences": [
+            {
+              "name": "searchSelectedText",
+              "type": "checkbox",
+              "required": false,
+              "title": "Selected Text",
+              "label": "Search selected text",
+              "description": "Start the search with any short text selected in another app. The search is sent to the OSRS Wiki.",
+              "default": false
+            }
+          ]
         },
         {
           "name": "lookup-player",
           "title": "Look up Player",
           "subtitle": "Old School RuneScape",
-          "description": "Show a player's skills, boss kills, activities and weekly gains from Wise Old Man.",
+          "description": "Show a player's skills, boss kills, activities, and weekly gains from Wise Old Man.",
           "mode": "view",
           "keywords": [
             "osrs",
@@ -292776,7 +293827,9 @@
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/Yukai/shortcut",
       "source": {
         "type": "github-monorepo",
@@ -293208,6 +294261,333 @@
           "description": "Copy the current application identifier for this platform",
           "mode": "no-view",
           "keywords": [],
+          "preferences": []
+        }
+      ],
+      "preferences": []
+    },
+    {
+      "name": "shotbolt",
+      "title": "Shotbolt",
+      "description": "Capture screenshots, extract text, record screens and step guides, browse history, annotate or pin images, and run presets and workflows with Shotbolt.",
+      "icon": "shotbolt.png",
+      "author": "rymoio",
+      "contributors": [],
+      "categories": [
+        "Applications",
+        "Productivity"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "macOS"
+      ],
+      "storeUrl": "https://www.raycast.com/rymoio/shotbolt",
+      "source": {
+        "type": "github-monorepo",
+        "repo": "raycast/extensions",
+        "path": "extensions/shotbolt",
+        "ref": "main"
+      },
+      "commands": [
+        {
+          "name": "all-in-one",
+          "title": "All in One",
+          "subtitle": "Shotbolt",
+          "description": "Open Shotbolt’s capture toolbar.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "record"
+          ],
+          "icon": "all-in-one.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-area",
+          "title": "Capture Area",
+          "subtitle": "Shotbolt",
+          "description": "Capture a selected area of the screen.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "selection"
+          ],
+          "icon": "capture-area.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-window",
+          "title": "Capture Window",
+          "subtitle": "Shotbolt",
+          "description": "Capture a window.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot"
+          ],
+          "icon": "capture-window.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-fullscreen",
+          "title": "Capture Fullscreen",
+          "subtitle": "Shotbolt",
+          "description": "Capture the full screen.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "display"
+          ],
+          "icon": "capture-fullscreen.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-previous-area",
+          "title": "Capture Previous Area",
+          "subtitle": "Shotbolt",
+          "description": "Capture the last selected area again.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "repeat"
+          ],
+          "icon": "capture-previous-area.png",
+          "preferences": []
+        },
+        {
+          "name": "self-timer",
+          "title": "Self Timer",
+          "subtitle": "Shotbolt",
+          "description": "Take a delayed area, window, or fullscreen screenshot.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "delay"
+          ],
+          "icon": "self-timer.png",
+          "preferences": []
+        },
+        {
+          "name": "scrolling-capture",
+          "title": "Scrolling Capture",
+          "subtitle": "Shotbolt",
+          "description": "Capture content that extends beyond the visible area.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "scroll"
+          ],
+          "icon": "scrolling-capture.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-text",
+          "title": "Capture Text (OCR)",
+          "subtitle": "Shotbolt",
+          "description": "Copy text from a selected area of the screen.",
+          "mode": "no-view",
+          "keywords": [
+            "ocr",
+            "recognize"
+          ],
+          "icon": "capture-text.png",
+          "preferences": []
+        },
+        {
+          "name": "record-screen",
+          "title": "Record Screen",
+          "subtitle": "Shotbolt",
+          "description": "Open Shotbolt’s screen recording controls.",
+          "mode": "no-view",
+          "keywords": [
+            "video",
+            "screencast"
+          ],
+          "icon": "record-screen.png",
+          "preferences": []
+        },
+        {
+          "name": "record-step-guide",
+          "title": "Record Step Guide",
+          "subtitle": "Shotbolt",
+          "description": "Start a Shotbolt step guide that captures a screenshot for each click. Requires Shotbolt Pro.",
+          "mode": "no-view",
+          "keywords": [
+            "steps",
+            "tutorial",
+            "walkthrough",
+            "how-to"
+          ],
+          "icon": "record-step-guide.png",
+          "preferences": []
+        },
+        {
+          "name": "open-history",
+          "title": "Open History",
+          "subtitle": "Shotbolt",
+          "description": "Open the full Shotbolt capture history.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshots",
+            "recent"
+          ],
+          "icon": "open-history.png",
+          "preferences": []
+        },
+        {
+          "name": "open-settings",
+          "title": "Open Settings",
+          "subtitle": "Shotbolt",
+          "description": "Open Shotbolt settings.",
+          "mode": "no-view",
+          "keywords": [
+            "preferences",
+            "automation"
+          ],
+          "icon": "open-settings.png",
+          "preferences": []
+        },
+        {
+          "name": "restore-recently-closed",
+          "title": "Restore Recently Closed",
+          "subtitle": "Shotbolt",
+          "description": "Restore the last dismissed Shotbolt Quick Access card.",
+          "mode": "no-view",
+          "keywords": [
+            "screenshot",
+            "overlay"
+          ],
+          "icon": "restore-recently-closed.png",
+          "preferences": []
+        },
+        {
+          "name": "annotate",
+          "title": "Annotate Image",
+          "subtitle": "Shotbolt",
+          "description": "Open an image file or the current Finder selection in Shotbolt’s editor.",
+          "mode": "no-view",
+          "keywords": [
+            "edit",
+            "finder",
+            "markup"
+          ],
+          "icon": "annotate.png",
+          "preferences": []
+        },
+        {
+          "name": "annotate-clipboard",
+          "title": "Annotate Clipboard Image",
+          "subtitle": "Shotbolt",
+          "description": "Open the clipboard image in Shotbolt’s editor.",
+          "mode": "no-view",
+          "keywords": [
+            "open from clipboard",
+            "edit",
+            "markup"
+          ],
+          "icon": "annotate-clipboard.png",
+          "preferences": []
+        },
+        {
+          "name": "pin-clipboard",
+          "title": "Pin Clipboard Image",
+          "subtitle": "Shotbolt",
+          "description": "Pin the clipboard image above your windows.",
+          "mode": "no-view",
+          "keywords": [
+            "pin screenshot",
+            "overlay"
+          ],
+          "icon": "pin-clipboard.png",
+          "preferences": []
+        },
+        {
+          "name": "ask-shotbolt",
+          "title": "Ask Shotbolt Help",
+          "subtitle": "Shotbolt",
+          "description": "Open the question panel in the Shotbolt app. Requires Shotbolt 1.6 or later from shotbolt.app.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "ask-shotbolt.png",
+          "preferences": []
+        },
+        {
+          "name": "pin-image-file",
+          "title": "Pin Image File",
+          "subtitle": "Shotbolt",
+          "description": "Open Shotbolt’s file picker to pin an image.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "pin-image-file.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-table",
+          "title": "Capture Table",
+          "subtitle": "Shotbolt",
+          "description": "Extract a table from the screen. Requires Shotbolt Pro.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-table.png",
+          "preferences": []
+        },
+        {
+          "name": "capture-multiple-areas",
+          "title": "Capture Multiple Areas",
+          "subtitle": "Shotbolt",
+          "description": "Take several screenshots in one area selection session.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "capture-multiple-areas.png",
+          "preferences": []
+        },
+        {
+          "name": "copy-last-capture",
+          "title": "Copy Last Capture",
+          "subtitle": "Shotbolt",
+          "description": "Copy the most recent capture using Shotbolt.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "copy-last-capture.png",
+          "preferences": []
+        },
+        {
+          "name": "configure-presets",
+          "title": "Configure Shotbolt Presets",
+          "subtitle": "Shotbolt",
+          "description": "Set up, edit, and clear your three Shotbolt presets.",
+          "mode": "view",
+          "keywords": [],
+          "icon": "configure-presets.png",
+          "preferences": []
+        },
+        {
+          "name": "preset-1",
+          "title": "Shotbolt Preset 1",
+          "subtitle": "Shotbolt",
+          "description": "Run your saved Shotbolt preset in slot 1.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "preset-1.png",
+          "preferences": []
+        },
+        {
+          "name": "preset-2",
+          "title": "Shotbolt Preset 2",
+          "subtitle": "Shotbolt",
+          "description": "Run your saved Shotbolt preset in slot 2.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "preset-2.png",
+          "preferences": []
+        },
+        {
+          "name": "preset-3",
+          "title": "Shotbolt Preset 3",
+          "subtitle": "Shotbolt",
+          "description": "Run your saved Shotbolt preset in slot 3.",
+          "mode": "no-view",
+          "keywords": [],
+          "icon": "preset-3.png",
           "preferences": []
         }
       ],
@@ -296373,7 +297753,8 @@
       "icon": "simplelogin_logo.png",
       "author": "adrian-schnell",
       "contributors": [
-        "marcelruhf"
+        "marcelruhf",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity"
@@ -323151,7 +324532,7 @@
       "platforms": [
         "macOS"
       ],
-      "version": "1.1.0",
+      "version": "1.1.5",
       "storeUrl": "https://www.raycast.com/praveenjuge/teak-raycast",
       "source": {
         "type": "github-monorepo",
@@ -323164,7 +324545,7 @@
           "name": "quick-save",
           "title": "Quick Save",
           "subtitle": "Capture text or links to Teak",
-          "description": "Save text or URLs to Teak, with optional tags and a note, without leaving your workflow",
+          "description": "Save text or a URL to Teak with optional tags and a note",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -323236,7 +324617,7 @@
           "name": "tags",
           "title": "Browse Tags",
           "subtitle": "List your tags with card counts",
-          "description": "Browse every tag in your Teak vault with card counts and drill into any tag",
+          "description": "See the card count for each tag and open a tag to browse its cards",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -338729,7 +340110,9 @@
       "description": "Count tokens in selected text or clipboard content with OpenAI encodings like o200k_base (GPT-4o) and cl100k_base (GPT-4).",
       "icon": "extension-icon.png",
       "author": "ashleymavericks",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Developer Tools"
       ],
@@ -356482,7 +357865,8 @@
         "pernielsentikaer",
         "talk2dc",
         "zayadur",
-        "xmok"
+        "xmok",
+        "0xdhrv"
       ],
       "categories": [
         "Productivity",
@@ -356520,7 +357904,9 @@
       "description": "Launch apps, open URLs and run commands with Vim-style leader key shortcut sequences in nested groups, with Leader Key config import.",
       "icon": "icon.png",
       "author": "akshay_k",
-      "contributors": [],
+      "contributors": [
+        "0xdhrv"
+      ],
       "categories": [
         "Productivity",
         "System"
@@ -357476,7 +358862,8 @@
         "muhammadrizo",
         "Tambouil",
         "alexi.build",
-        "madeyexz"
+        "madeyexz",
+        "olileung"
       ],
       "categories": [
         "Developer Tools"
@@ -368563,14 +369950,18 @@
       "icon": "command-icon.png",
       "author": "tillkruss",
       "contributors": [
-        "KevinBatdorf"
+        "KevinBatdorf",
+        "just_me"
       ],
       "categories": [
         "Documentation",
         "Developer Tools"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
       "storeUrl": "https://www.raycast.com/tillkruss/wordpress-docs",
       "source": {
         "type": "github-monorepo",
@@ -373230,16 +374621,18 @@
     },
     {
       "name": "yamli",
-      "title": "Yamli",
-      "description": "Convert Arabic typed in Latin letters (Arabizi) into Arabic script with Yamli, and copy or paste the result.",
-      "icon": "extension_icon.png",
+      "title": "Yomli",
+      "description": "Type Arabic with Latin letters (Arabizi, Franco), then copy it or paste it into any app, offline.",
+      "icon": "icon.png",
       "author": "menisy",
       "contributors": [],
       "categories": [
         "Productivity"
       ],
       "license": "MIT",
-      "platforms": [],
+      "platforms": [
+        "macOS"
+      ],
       "storeUrl": "https://www.raycast.com/menisy/yamli",
       "source": {
         "type": "github-monorepo",
@@ -373250,9 +374643,91 @@
       "commands": [
         {
           "name": "yamli",
-          "title": "Yamli",
-          "subtitle": "English to Arabic Transliteration",
-          "description": "Convert English-Arabic transliteration to Arabic text using Yamli",
+          "title": "Type Arabic",
+          "subtitle": "Yomli",
+          "description": "Type with Latin letters, pick the Arabic, then copy it or paste it into the front app.",
+          "mode": "view",
+          "keywords": [
+            "yamli",
+            "yomli",
+            "arabizi",
+            "franco",
+            "transliteration"
+          ],
+          "preferences": [
+            {
+              "name": "spaceCommits",
+              "type": "checkbox",
+              "title": "Space Bar",
+              "label": "Space writes the first choice",
+              "description": "When off, Space keeps the word as typed and ↵ picks.",
+              "required": false,
+              "default": true
+            },
+            {
+              "name": "candidateCount",
+              "type": "dropdown",
+              "title": "Number of Choices",
+              "description": "How many choices are listed for a word",
+              "required": false,
+              "default": "9",
+              "data": [
+                {
+                  "title": "5",
+                  "value": "5"
+                },
+                {
+                  "title": "7",
+                  "value": "7"
+                },
+                {
+                  "title": "9",
+                  "value": "9"
+                }
+              ]
+            },
+            {
+              "name": "showShortcuts",
+              "type": "checkbox",
+              "title": "Shortcut Hints",
+              "label": "Show ⌘0 to ⌘8 next to the choices",
+              "description": "Whether each choice shows its shortcut",
+              "required": false,
+              "default": true
+            },
+            {
+              "name": "ollamaModel",
+              "type": "textfield",
+              "title": "Local AI Model",
+              "placeholder": "qwen3:8b",
+              "description": "Optional. The name of an Ollama model on this Mac, for Polish with Local AI. Leave empty to turn it off.",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "transliterate-selection",
+          "title": "Transliterate Selection",
+          "subtitle": "Yomli",
+          "description": "Replace the selected Latin text with Arabic.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "transliterate-clipboard",
+          "title": "Transliterate Clipboard",
+          "subtitle": "Yomli",
+          "description": "Turn the Latin text on the clipboard into Arabic, ready to paste.",
+          "mode": "no-view",
+          "keywords": [],
+          "preferences": []
+        },
+        {
+          "name": "dictionary",
+          "title": "Yomli Dictionary",
+          "subtitle": "Yomli",
+          "description": "See, change, back up and delete the words Yomli has learned from your picks.",
           "mode": "view",
           "keywords": [],
           "preferences": []
@@ -373260,13 +374735,26 @@
       ],
       "preferences": [
         {
-          "name": "display_number_shortcuts",
-          "title": "Display Number Shortcuts",
-          "label": "Display (⌘ 1, ⌘ 2, etc.) next to suggestions",
-          "description": "Display (⌘ 1, ⌘ 2, etc.) next to suggestions",
-          "type": "checkbox",
+          "name": "dialect",
+          "type": "dropdown",
+          "title": "Dialect",
+          "description": "Which Arabic is suggested first",
           "required": false,
-          "default": false
+          "default": "egyptian",
+          "data": [
+            {
+              "title": "Egyptian first",
+              "value": "egyptian"
+            },
+            {
+              "title": "Standard Arabic (MSA) first",
+              "value": "msa"
+            },
+            {
+              "title": "Both equally",
+              "value": "both"
+            }
+          ]
         }
       ]
     },
